@@ -1,0 +1,48 @@
+.simple-link {
+    color: var(--color-brand);
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--color-surface-soft); /* Une petite ligne très discrète en bas pour l'accessibilité */
+    transition: all 0.3s ease;
+}
+
+.simple-link:hover {
+    border-bottom: 1px solid var(--color-brand); /* Soulignement qui apparaît doucement au survol */
+    letter-spacing: 0.5px;
+}
+
+/* Style "Ghost" pour un bouton aérien */
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 2rem;
+    
+    background-color: transparent; /* Fond transparent */
+    border: 1px solid var(--color-brand); /* Bordure fine */
+    color: var(--color-brand);
+    
+    border-radius: 50px; /* Arrondi complet pour la douceur */
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    margin-top: 1.5rem;
+}
+
+.btn-ghost:hover {
+    background-color: var(--color-brand);
+    color: white; /* Au survol, il se remplit doucement */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 102, 47, 0.15);
+}
+
+/* Optionnel : Icône animée au survol */
+.btn-ghost i {
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+.btn-ghost:hover i {
+    transform: translateX(-3px);
+}

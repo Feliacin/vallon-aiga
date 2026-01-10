@@ -1,0 +1,67 @@
+.soft-title {
+    position: relative;
+    display: inline-block;
+    font-size: 2.4rem;
+    color: var(--color-brand);
+    margin: 0 0 2rem;
+    padding: 0 70px;
+}
+
+.soft-title::before,
+.soft-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 50px;
+    height: 1px;
+    background: var(--color-brand);
+    opacity: 0.4;
+}
+.soft-title::before { left: 0; }
+.soft-title::after  { right: 0; }
+
+/* --- 1. Le Texte d'Intro --- */
+.intro-fade-in {
+    opacity: 0;
+    /* On ajoute un léger décalage vers le bas au départ */
+    transform: translateY(20px); 
+    
+    /* Durée réduite à 0.8s pour plus de dynamisme */
+    animation: fadeUpAppear 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    animation-delay: 0.1s;
+}
+
+@keyframes fadeUpAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Le texte remonte à sa place */
+    }
+}
+
+/* --- 2. Le Séparateur --- */
+.separator-horizontal {
+    /* ... tes styles existants ... */
+    width: 300px;
+    height: 3px;
+    background-color: var(--color-brand);
+    margin: var(--space-lg) auto 0;
+    border-radius: 2px;
+    opacity: 0.6;
+    transform-origin: center;
+    
+    /* État initial */
+    transform: scaleX(0);
+
+    /* TIMING CLÉ : 
+       Le texte commence à 0.1s et dure 0.8s.
+       Le trait commence à 0.4s (quand le texte est à moitié visible).
+       Cela crée un enchaînement fluide. 
+    */
+    animation: expand-line 0.6s ease-out forwards;
+    animation-delay: 0.4s; 
+}
+
+@keyframes expand-line {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}

@@ -1,0 +1,69 @@
+/* =========================================
+   DÉCORATIONS VÉGÉTALES
+   ========================================= */
+
+/* 1. Autoriser le débordement entre les sections */
+section {
+    position: relative;
+    overflow: visible; 
+    z-index: 1; /* S'assure que le contenu reste gérable */
+}
+
+/* 2. Style de base */
+.deco-icon {
+    position: absolute;
+    z-index: -1;          /* Derrière le texte, mais attention aux fonds */
+    pointer-events: none; /* On clique à travers */
+    line-height: 1;
+}
+
+/* 3. RÉGLAGE DES COULEURS (La clé est ici) */
+
+/* LE VERT : Base foncée, donc opacité très faible */
+.deco-green { 
+    color: var(--color-brand); 
+    opacity: 0.06; 
+}
+
+/* L'OCRE : Base plus soutenue + Opacité plus forte pour être visible */
+.deco-warm  { 
+    /* Code Hex "Terracotta" (#c47c55). 
+       Une fois transparent, il deviendra un beau pastel pêche/orange */
+    color: #c47c55; 
+    opacity: 0.18; 
+}
+
+/* 4. TAILLES */
+.size-lg { font-size: 20rem; } /* Très grand pour déborder franchement */
+.size-md { font-size: 12rem; } 
+.size-sm { font-size: 8rem; }
+
+/* 5. POSITIONS TYPES */
+
+/* Bas droite */
+.pos-bottom-right {
+    bottom: -40px;
+    right: -40px;
+    transform: rotate(-10deg);
+}
+
+/* Haut gauche */
+.pos-top-left {
+    top: -40px;
+    left: -40px;
+    transform: rotate(15deg);
+}
+
+/* Bas gauche */
+.pos-bottom-left {
+    bottom: -40px;
+    left: -40px;
+    transform: rotate(10deg);
+}
+
+/* Haut droite */
+.pos-top-right {
+    top: -30px;
+    right: -30px;
+    transform: rotate(-15deg);
+}

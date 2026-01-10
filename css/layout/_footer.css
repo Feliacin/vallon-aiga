@@ -1,0 +1,199 @@
+footer {
+  background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-brand) 50%, var(--color-brand-dark) 100%);
+  color: var(--text-inverse);
+  opacity: 0.85;
+  padding: var(--space-md) 0 var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+footer .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+footer a {
+  color: var(--text-inverse);
+  opacity: 0.9;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--color-surface-soft);
+}
+
+/* Colonne Contact */
+.footer-column .contact-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-column .contact-item i {
+  color: var(--color-surface-soft);
+  font-size: 1.1rem;
+  min-width: 20px;
+}
+
+.footer-column .hours {
+  margin-top: var(--space-md);
+  font-size: 0.9rem;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+/* Minimal alignment for hours: keep layout simple and responsive */
+.hours-day {
+  display: inline-block;
+  min-width: 7rem; /* adjust this value if you want more/less space */
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--color-surface-soft);
+  color: var(--color-brand);
+  transform: translateY(-2px);
+}
+
+/* Colonne Accès */
+.access-section {
+  text-align: center;
+}
+
+.access-icons {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.access-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-surface-soft);
+  border-radius: 50%;
+  font-size: 2rem;
+  color: var(--color-surface-soft);
+}
+
+.access-title {
+  color: var(--color-surface-soft);
+  font-size: 1.1rem;
+  margin: var(--space-gutter) 0 var(--space-xs);
+  font-weight: 500;
+}
+
+.access-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.access-list li {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* Colonne CTA */
+.cta-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+}
+
+.cta-text {
+  line-height: 1.6;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.cta-column a {
+  text-decoration: none;
+  display: inline-block;
+  padding: var(--space-sm);
+  cursor: pointer;
+}
+
+.cta-title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-surface-soft);
+  font-family: var(--font-artistic);
+  letter-spacing: 1px;
+  line-height: 1.3;
+  font-style: normal;
+  margin: 0;
+  
+  position: relative; /* Nécessaire pour placer le trait (::after) */
+  display: inline-block; /* Important pour que le trait fasse la taille du texte, pas du bloc */
+  transition: all 0.4s ease; /* On anime tout (couleur et déplacement) */
+}
+
+.cta-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0px; /* Ajustez si vous voulez le trait plus bas (ex: -5px) */
+  width: 0%; /* Au début, le trait est invisible (largeur 0) */
+  height: 1px; /* Épaisseur du trait */
+  background-color: var(--text-inverse); /* Couleur du trait */
+  opacity: 0.9;
+  transition: width 0.4s ease-in-out; /* Animation fluide du tracé */
+}
+
+/* 3. L'effet au survol */
+.cta-column a:hover .cta-title {
+  color: var(--text-inverse);
+  opacity: 0.9;
+  transform: translateX(15px); /* Décalage vers la droite de 15px */
+}
+
+.cta-column a:hover .cta-title::after {
+  width: 100%; /* Le trait se dessine jusqu'à 100% de la largeur */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  footer .container {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  
+  footer {
+    padding: var(--space-lg) 0 var(--space-md);
+  }
+  
+  .cta-title {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,3519 @@
+=== ARBORESCENCE DU PROJET ===
+. (Racine)
+├── assets/
+│   ├── docs/
+│   └── images/
+│       ├── alentours/
+│       ├── caroussel/
+│       ├── equipe/
+│       ├── kpsens/
+│       ├── partenaires/
+│       └── public/
+├── css/
+│   ├── base/
+│   │   ├── _reset.css
+│   │   └── _variables.css
+│   ├── components/
+│   │   ├── _buttons.css
+│   │   ├── _cards.css
+│   │   ├── _decorations.css
+│   │   ├── _lists.css
+│   │   ├── _quote.css
+│   │   ├── _swiper.css
+│   │   └── _titles.css
+│   ├── layout/
+│   │   ├── _footer.css
+│   │   ├── _grid.css
+│   │   ├── _header.css
+│   │   └── _zigzag.css
+│   ├── pages/
+│   │   ├── _adherer.css
+│   │   ├── _ethique.css
+│   │   ├── _evenements.css
+│   │   └── _services.css
+│   └── style.css
+├── data/
+│   └── events-data.js
+├── js/
+│   ├── aos.js
+│   └── events-script.js
+├── adherer.html
+├── alentours.html
+├── ethique.html
+├── evenements.html
+├── index.html
+├── intro.html
+├── kpsens.html
+└── services.html
+
+
+=== CONTENU DES FICHIERS ===
+
+==================================================
+CHEMIN : adherer.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenir Sociétaire</title>
+    
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html">
+                <img src="assets/images/logo.avif" alt="Logo du Vallon d'Aïga">
+            </a>
+            <div style="text-align:right;">
+                <h2>Se ressourcer au cœur des Pyrénées</h2>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Nos services</a></li>
+                        <li><a href="ethique.html">Notre éthique</a></li>
+                        <li><a href="alentours.html">Autour du centre</a></li>
+                        <li><a href="evenements.html">Événements</a></li>
+                        <li><a href="kpsens.html">L'association</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section>
+            <div class="container">
+                <div class="text-block intro-fade-in">
+                    <h1>Rejoindre l'aventure</h1>
+                    <p>
+                        Replacer l'économie au service de l'Humain et du Vivant. C'est l'ambition qui nous anime depuis 2013, et que votre engagement rend chaque jour plus concrète.
+                    </p>
+                    <div class="separator-horizontal"></div>
+                </div>
+            </div>
+        </section>
+
+<section>
+            <div class="container">
+                
+                <div class="zigzag-row" data-aos="fade-up">
+                    <div class="zigzag-content">
+                        <h2>De l'association à la coopérative</h2>
+                        <p>
+                            Depuis sa fondation en 2013, l'association <strong>Kpsens</strong> portait le projet d'un centre d'accueil. Ce rêve est aujourd'hui réalité. 
+                            Pour gérer cette nouvelle activité marchande, nous avons dû créer une structure distincte, la SCIC <strong>Kpcentre</strong>. 
+                        </p>
+                        <p>
+                            Fille de l'association, la coopérative a hérité de sa vision et mène sa mission à ses côtés, main dans la main.
+                    </div>
+                    
+                    <div class="zigzag-visual">
+                        <div class="quote-visual">
+                            <p class="quote-text">
+                                Rêver seul ne reste qu'un rêve.<br>Rêver ensemble devient la réalité.
+                            </p>
+                            <span class="quote-author">John Lennon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zigzag-row reverse" data-aos="fade-up">
+                    <div class="zigzag-content">
+                        <h2>Qu'est-ce qu'une SCIC ?</h2>
+                        <p>
+                            Une société Coopérative d'Intérêt Collectif a pour but de produire des biens ou services d'utilité sociale.
+                            C'est une structure hybride qui allie l'efficacité économique à l'éthique associative. 
+                        </p>
+                        <ul class="custom-list">
+                            <li>
+                                <strong>Démocratie :</strong> 1 personne = 1 voix. Quel que soit le capital apporté, chaque sociétaire pèse le même poids dans les décisions.
+                            </li>
+                            <li>
+                                <strong>Désintéressement :</strong> Les bénéfices de l'entreprise sont réinvestis dans le projet, ils ne servent pas à enrichir des actionnaires.
+                            </li>
+                            <li>
+                                <strong>Multi-sociétariat :</strong> C'est un projet de territoire : salariés, clients, fournisseurs et collectivités locales sont invités à devenir sociétaires.
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="zigzag-visual">
+                        <div class="quote-visual">
+                            <p class="quote-text">
+                                Replacer l'économie au service de l'Humain doit plus que jamais être réaffirmé et repensé.
+                            </p>
+                            <span class="quote-author">Manifeste des SCIC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zigzag-row" data-aos="fade-up">
+                    <div class="zigzag-content">
+                        <h2>La philosophie</h2>
+                        <p>
+                            Nous proposons bien plus qu'un hébergement : un espace de vie, de rencontre et de partage. Un lieu pour favoriser les interactions avec soi-même, avec les autres et avec la nature.
+                        </p>
+                        <p>Étymologiquement, environnement signifie « ce qui est autour de soi ». Cela comprend la nature, mais aussi les personnes, la culture, les institutions. 
+                   <strong>Apaiser et enrichir notre relation au monde</strong>, voilà la raison d'être du Vallon d'Aïga.
+                        </p>
+                    </div>
+
+                    <div class="zigzag-visual">
+                        <div class="quote-visual">
+                            <p class="quote-text">
+                                Nos rêves semblent d ’abord impossibles, puis improbables et enfin ils deviennent inévitables.
+                            </p>
+                            <span class="quote-author">Christopher Reeve</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section style="background-color: var(--color-surface-pale);">
+            <div class="container">                
+                <div class="poetic-block" data-aos="fade-up">
+                    
+                    <p>
+                        <strong>Depuis longtemps déjà nous rêvons,</strong>
+                        Nous rêvons un lieu inspiré et inspirant, porteur de sens,<br>
+                        Nous rêvons un lieu rayonnant qui, au-delà des frontières, participe à l’éveil des consciences,<br>
+                        Nous rêvons un lieu d’unité où les contraires s’épousent, où Nature et Culture cheminent ensemble tels deux amants,<br>
+                        Nous rêvons un lieu d’accueil du pèlerin dans sa quête, celui qui aspire à être, celui qui Est mais ne le sait pas encore,<br>
+                        Nous rêvons un lieu de transmission, ouvert à l’intériorité, à l’altérité,<br>
+                        Nous rêvons un lieu de partage où chacun est invité à œuvrer,<br>
+                        Nous rêvons simplement un lieu qui insuffle la Vie.
+                    </p>
+
+                    <p>
+                        <strong>Depuis longtemps déjà nous rêvons,</strong>
+                        Notre rêve a franchi le seuil du non manifesté, pénétrant la matière avec douceur et légèreté.<br>
+                        Dans une réalité jamais conquise l’exquise saveur de la vie s’est offerte à nous :<br>
+                        La saveur de l’expérience inconnue, celle qui nous appelle à de nouveaux horizons,<br>
+                        Celle qui nous invite à grandir, à oser rêver, oser créer, oser expérimenter,<br>
+                        Celle de vivre ce lieu, nommé et situé, ici et maintenant.
+                    </p>
+                    <div style="margin: var(--space-lg) 0; opacity: 0.5;">
+                        <i class="fas fa-leaf"></i> &bull; <i class="fas fa-leaf"></i> &bull; <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section style="text-align: center;">
+            <div class="container">
+                <div class="text-block" data-aos="fade-up">                    
+                    <p style="font-size: 1.1rem; color: var(--text-muted);">
+                        Devenir sociétaire, c'est prendre part aux décisions, soutenir l'éthique du lieu et ancrer votre épargne dans l'économie réelle.
+                    </p>
+                    
+                    <a href="assets/docs/bulletin-souscription.pdf" target="_blank" class="btn-ghost">
+                        <i class="fas fa-arrow-down"></i> Bulletin d'adhésion
+                    </a>
+
+                    <p style="margin-top: var(--space-md); font-size: 0.95rem; color: var(--text-muted);">
+                        Des questions avant de vous lancer ? <br>
+                        <a href="mailto:contact@vallon-aiga.com" class="simple-link">Écrivez-nous</a>
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+<footer>
+    <div class="container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <div class="social-links">
+                <a href="https://www.facebook.com/CentreVallonai/" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/vallon_aiga/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:contact@vallon-aiga.com">contact@vallon-aiga.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+33053242951">(+33) 05 32 42 95 10</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <a href="https://maps.app.goo.gl/2nZMWepbRaYmRn2d6" target="_blank">
+                    2 chemin du col d'Ussat<br>09400 Ornolac-Ussat-les-Bains
+                </a>
+            </div>
+            
+            <p class="hours">
+                Horaires secrétariat :<br>
+                <span class="hours-day">Mardi</span> 9h-13h<br>
+                <span class="hours-day">Mercredi</span> 9h-17h<br>
+                <span class="hours-day">Jeudi</span> 9h-13h<br>
+                <span class="hours-day">Vendredi</span> 9h-13h
+            </p>
+        </div>
+        
+        <!-- Colonne 2 : Accès -->
+        <div class="footer-column">
+            <div class="access-section">
+                <div class="access-icons">
+                    <div class="access-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="access-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                </div>
+                <h3 class="access-title">Accès routier</h3>
+                <ul class="access-list">
+                    <li>Route d'Andorre</li>
+                    <li>1h15 de Toulouse</li>
+                    <li>30 mn de Foix</li>
+                    <li>20mn d'Ax-les-Thermes</li>
+                    <li>5mn de Tarascon-sur-Ariège</li>
+                </ul>
+                <h3 class="access-title">Gare</h3>
+                <ul class="access-list">
+                    <li>Tarascon-sur-Ariège</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Colonne 3 : CTA -->
+        <div class="footer-column cta-column">
+            <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
+             <a href="adherer.html">
+                <h2 class="cta-title">Devenez sociétaire</h2>
+            </a>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/aos.js"></script>
+</body>
+</html>
+
+==================================================
+CHEMIN : alentours.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autour du centre</title>
+    <meta name="description" content="Découvrez le patrimoine historique millénaire et la nature sauvage de l'Ariège, point de départ idéal pour vos randonnées pyrénéennes.">
+    
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+ </head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html">
+                <img src="assets/images/logo.avif" alt="Logo du Vallon d'Aïga">
+            </a>
+            <div style="text-align:right;">
+                <h2>Se ressourcer au cœur des Pyrénées</h2>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Nos services</a></li>
+                        <li><a href="ethique.html">Notre éthique</a></li>
+                        <li><a href="alentours.html">Autour du centre</a></li>
+                        <li><a href="evenements.html">Événements</a></li>
+                        <li><a href="kpsens.html">L'association</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+<section>
+    <div class="container">
+        <div class="text-block intro-fade-in">
+            <h1>Autour du centre</h1>
+            <p>
+                En Ariège, la nature sauvage des Pyrénées rencontre un patrimoine historique millénaire. 
+                À la croisée des vallées, le Vallon d'Aïga est le point de départ idéal pour explorer l'une des régions les plus préservées du sud de la France.
+            </p>
+        </div>
+        <div class="separator-horizontal"></div>
+    </div>
+</section>
+<section>
+    <i class="fas fa-tree deco-icon deco-green size-lg pos-bottom-left"></i>
+    <div class="container">
+        <div class="zigzag-row" data-aos="fade-up">
+            <div class="zigzag-content">
+                <h2>Voyage au centre de la Terre</h2>
+                <p>
+                    À seulement 5 minutes du centre, enfoncez-vous dans les profondeurs de la <a href="#" class="simple-link"><strong>grotte de Lombrives</strong></a>, la plus vaste d'Europe. Ses immenses voûtes de calcaire abritent d'antiques légendes.
+                </p>
+                <p>
+                    Pour une émotion plus artistique, direction la <strong><a href="#" class="simple-link">grotte de Niaux</a></strong>. À la lueur des torches, les peintures magdaléniennes vieilles de 14 000 ans surgissent de l'obscurité.
+                </p>
+            </div>
+            <div class="zigzag-visual">
+                <img src="assets/images/alentours/Lombrives.avif" alt="Intérieur d'une grotte" class="photo-card">
+            </div>
+        </div>
+
+        <div class="zigzag-row reverse" data-aos="fade-up">
+            <div class="zigzag-content">
+                <h2>Sur la trace des Cathares</h2>
+                <p>
+                    L'histoire de la région est gravée dans la pierre. Perchés sur leur éperon rocheux, les châteaux de <strong>Montségur</strong> et de <strong>Roquefixade</strong> perpétuent le souvenir de l'histoire tragique des Cathares.
+                </p>
+                <p>
+                    Ne manquez pas de visiter l'orgueilleux <a href="#" class="simple-link"><strong>château des comtes de Foix</strong></a> qui domine la ville, ou les églises romanes plus discrètes qui jalonnent nos vallées.
+                </p>
+            </div>
+            <div class="zigzag-visual">
+                <img src="assets/images/alentours/Chateau.avif" alt="Ruines de château médiéval" class="photo-card">
+            </div>
+        </div>
+
+        <div class="zigzag-row" data-aos="fade-up">
+            <div class="zigzag-content">
+                <h2>L'eau thermale d'Ax-les-Thermes</h2>
+                <p>
+                    À 20 minutes en voiture, découvrez la jolie ville d’<strong>Ax-les-thermes</strong>. Ce village de montagne est célèbre pour ses sources chaudes naturelles.
+                </p>
+                <p>
+                    C'est l'endroit rêvé pour profiter des <a href="#" class="simple-link"><strong>Bains du Couloubret</strong></a> : une expérience de relaxation et de bien-être très appréciée pour délasser les muscles après une journée de randonnée.
+                </p>
+            </div>
+            <div class="zigzag-visual">
+                <img src="assets/images/alentours/Bains.avif" alt="Détente spa et eau" class="photo-card">
+            </div>
+        </div>
+
+        <div class="text-block" data-aos="fade-up">
+            <h2>L'appel des sommets</h2>
+            <p>
+                Cette région offre un terrain de jeu infini. Les plus sportifs viseront la <strong>Pique d’Estats</strong> (3143 m) ou le <strong>Pic du Montcalm</strong>. Mais pour commencer en douceur, voici trois randonnées accessibles directement <strong> depuis le centre</strong> :
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <i class="fas fa-sun deco-icon deco-warm size-md pos-top-right"></i>
+    <div class="container">
+        <div class="cards-grid" style="margin-top: 0;">
+            
+            <article class="visual-card" data-aos="fade-up">
+                <img src="assets/images/alentours/Carbonniere.avif" 
+                     alt="Vue du Clôt de la Carbonnière" 
+                     class="card-image">
+                
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> 1h30</span>
+                        <span><i class="fas fa-mountain"></i> 300m</span>
+                    </div>
+
+                    <h3>Le Clôt de la Carbonnière</h3>
+                    
+                    <p class="card-desc">
+                        Une petite boucle offrant des panoramas sur la vallée. Possibilité de rejoindre à pied par le col d’Ussat le Mont Fourcat.
+                    </p>
+                    </div>
+            </article>
+
+            <article class="visual-card" data-aos="fade-up" data-aos-delay="150">
+                <img src="assets/images/alentours/Lugeat.avif" 
+                     alt="Chapelle de Lugeat" 
+                     class="card-image">
+                
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> 3h00</span>
+                        <span><i class="fas fa-mountain"></i> 570m</span>
+                    </div>
+
+                    <h3>La chapelle de Lugeat</h3>
+                    
+                    <p class="card-desc">
+                        Boucle passant par le col d’Ussat et le col de Faboscur. Possibilité de rejoindre à pied les randonnées de la route des corniches.
+                    </p>
+                </div>
+            </article>
+
+            <article class="visual-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="assets/images/alentours/Arnave.avif" 
+                     alt="Chapelle d'Arnave" 
+                     class="card-image">
+                
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> 3h30</span>
+                        <span><i class="fas fa-mountain"></i> 570m</span>
+                    </div>
+
+                    <h3>La chapelle d'Arnave</h3>
+                    
+                    <p class="card-desc">
+                        Un bijou d'art roman accessible via le col d’Ussat, le col de Bazech et le col de Martel.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+    </main>
+
+<footer>
+    <div class="container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <div class="social-links">
+                <a href="https://www.facebook.com/CentreVallonai/" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/vallon_aiga/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:contact@vallon-aiga.com">contact@vallon-aiga.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+33053242951">(+33) 05 32 42 95 10</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <a href="https://maps.app.goo.gl/2nZMWepbRaYmRn2d6" target="_blank">
+                    2 chemin du col d'Ussat<br>09400 Ornolac-Ussat-les-Bains
+                </a>
+            </div>
+            
+            <p class="hours">
+                Horaires secrétariat :<br>
+                <span class="hours-day">Mardi</span> 9h-13h<br>
+                <span class="hours-day">Mercredi</span> 9h-17h<br>
+                <span class="hours-day">Jeudi</span> 9h-13h<br>
+                <span class="hours-day">Vendredi</span> 9h-13h
+            </p>
+        </div>
+        
+        <!-- Colonne 2 : Accès -->
+        <div class="footer-column">
+            <div class="access-section">
+                <div class="access-icons">
+                    <div class="access-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="access-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                </div>
+                <h3 class="access-title">Accès routier</h3>
+                <ul class="access-list">
+                    <li>Route d'Andorre</li>
+                    <li>1h15 de Toulouse</li>
+                    <li>30 mn de Foix</li>
+                    <li>20mn d'Ax-les-Thermes</li>
+                    <li>5mn de Tarascon-sur-Ariège</li>
+                </ul>
+                <h3 class="access-title">Gare</h3>
+                <ul class="access-list">
+                    <li>Tarascon-sur-Ariège</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Colonne 3 : CTA -->
+        <div class="footer-column cta-column">
+            <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
+             <a href="adherer.html">
+                <h2 class="cta-title">Devenez sociétaire</h2>
+            </a>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/aos.js"></script>
+</body>
+</html>
+
+==================================================
+CHEMIN : ethique.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Éthique</title>
+    <meta name="description" content="Découvrez les valeurs, l'équipe et les partenaires du Vallon d'Aïga : écologie, solidarité et bien-être.">
+    
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html">
+                <img src="assets/images/logo.avif" alt="Logo du Vallon d'Aïga">
+            </a>
+            <div style="text-align:right;">
+                <h2>Se ressourcer au cœur des Pyrénées</h2>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Nos services</a></li>
+                        <li><a href="ethique.html">Notre éthique</a></li> 
+                        <li><a href="alentours.html">Autour du centre</a></li>
+                        <li><a href="evenements.html">Événements</a></li>
+                        <li><a href="kpsens.html">L'association</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+    <section>
+        <div class="container">
+            <div class="text-block intro-fade-in">
+                <h1>Notre éthique</h1>
+                <p>Le Vallon d'Aïga n'est pas seulement un lieu d'accueil, c'est un projet vivant. Découvrez ce qui nous anime au quotidien : un mode d'organisation durable, le respect du vivant et la culture de l'intériorité.</p>
+            </div>
+
+            <div class="separator-horizontal"></div>
+        </div>
+    </section>
+
+    <section style="padding-bottom: var(--space-xl);">
+        <i class="fas fa-seedling deco-icon deco-green size-md pos-top-left"></i>
+        <div class="container">
+            <div class="zigzag-row" data-aos="fade-up">
+                <div class="zigzag-content">
+                    <h2>Un mode d'organisation durable</h2>
+                    <p>Nous privilégions une gouvernance partagée où la parole de chacun compte. Notre structure repose sur une économie solidaire, favorisant les circuits courts et l'humain avant le profit.</p>
+                </div>
+                <div class="zigzag-visual">
+                    <div class="icon-circle">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zigzag-row" data-aos="fade-up">
+                <div class="zigzag-content">
+                    <h2>Une raison d'être forte</h2>
+                    <p>Notre mission est d'offrir un espace où la transition écologique se vit concrètement. Chaque séjour participe à soutenir ce projet de résilience locale.</p>
+                </div>
+                <div class="zigzag-visual">
+                    <div class="icon-circle">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zigzag-row" data-aos="fade-up">
+                <div class="zigzag-content">
+                    <h2>L'environnement au cœur</h2>
+                    <p>De la rénovation écologique de nos bâtiments à la gestion de l'eau et des déchets, tout est pensé pour minimiser notre impact et protéger la biodiversité de l'Ariège.</p>
+                </div>
+                <div class="zigzag-visual">
+                    <div class="icon-circle">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zigzag-row" data-aos="fade-up">
+                <div class="zigzag-content">
+                    <h2>L'intériorité, ça se cultive</h2>
+                    <p>Le calme du vallon invite au retour à soi. Nous offrons le cadre propice à la déconnexion, à la méditation et au ressourcement profond.</p>
+                </div>
+                <div class="zigzag-visual">
+                    <div class="icon-circle">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="statuts-wrapper" data-aos="fade-up">
+                <i class="fas fa-feather-alt decoration-icon"></i>
+                <p class="statuts-text">Notre structure est transparente par nature.</p>
+                
+                <a href="assets/docs/statuts-kpcentre.pdf" target="_blank" class="simple-link">
+                    Consulter nos statuts
+                </a>
+            </div>
+
+
+        </div>
+    </section>
+
+    <section style="background-color: #fcfdfb; padding-bottom: var(--space-xl);">
+        <div class="container" style="text-align:center; position: relative;" data-aos="fade-up">
+            <i class="fas fa-feather-alt deco-icon deco-warm size-lg pos-bottom-right"></i>
+            <h2 class="soft-title">L'équipe du Vallon</h2>
+            <div class="team-grid">
+                
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="assets/images/equipe/Charlotte.avif" alt="Portrait">
+                    </div>
+                    <h3>Charlotte</h3>
+                    <span class="role">Directrice</span>
+                    <p class="member-bio">
+                        Profondément humaniste, ce qui m’anime au quotidien c’est l’humain; l’humain dans son environnement, cette nature à qui nous devons vie. Chaque jour je remercie la vie, joie de vivre ce moment présent, de partager cette aventure qui me construit.
+<br>Bonheur de le faire collectivement, de faire vibrer ensemble une raison d’être commune, de faire vibrer ensemble ce lieu Vallon d'Aïga. Un lieu que l’on retrouve en nous, cet être intérieur qui nous lie et nous relie. Cet être dont chacun à la charge de sublimer et d’ouvrir au monde pour qu’ils se rencontrent et se racontent que nous sommes qu’un, qu’une humanité.
+</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="assets/images/equipe/Laure.avif" alt="Portrait">
+                    </div>
+                    <h3>Laure</h3>
+                    <span class="role">Administratrice</span>
+                    <p class="member-bio">
+                        Au vallon, je jongle avec les chiffres et les mots pour vous offrir le séjour que vous souhaitez, en harmonie avec le lieu.
+                    </p>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="assets/images/equipe/Mika.avif" alt="Portrait">
+                    </div>
+                    <h3>Mika</h3>
+                    <span class="role">Cuisinier</span>
+                    <p class="member-bio">
+                        Chef cuisinier du Vallon d'Aïga, je m'applique à révéler toutes les saveurs de notre belle Ariège, je ravis vos papilles grâce à une cuisine locale et bio où nos légumes sont acheminés par brouette à quelques mètres de ma cuisine. Entre cuisine moderne et traditionnelle, toujours prêt à vous surprendre !                    
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+<section>
+    <div class="container" style="text-align:center;" data-aos="fade-up">
+        <h2 class="soft-title">Un réseau solidaire</h2>
+        
+        <p class="text-block" style="margin-bottom: 3rem;">
+            Nous avançons ensemble. Découvrez les acteurs locaux et nationaux qui partagent notre route.
+        </p>
+
+        <div class="services-grid partners-text-grid">
+            
+            <a class="partner" href="https://monnaie09.fr/" target="_blank">
+                <div class="logo-wrapper">
+                    <img src="assets/images/partenaires/logo-pyrene.svg" alt="La Pyrène">
+                </div>
+                <p>Ici vous pouvez payez votre séjour en Pyrène et échanger vos euros en Pyrène.</p>
+            </a>
+
+            <a class="partner" href="https://graine-occitanie.org/" target="_blank">
+                <div class="logo-wrapper">
+                    <img src="assets/images/partenaires/logo-graine.avif" alt="Graine Occitanie">
+                </div>
+                <p> Réseau régional d'éducation à l’environnement.</p>
+            </a>
+
+            <a class="partner" href="https://www.le-mes.org/" target="_blank">
+                <div class="logo-wrapper">
+                    <img src="assets/images/partenaires/logo-MES.avif" alt="MES">
+                </div>
+                <p>Relais local du MES, ici vous pourrez trouver toutes les informations sur ce qu'est l'économie solidaire, comment la créer et la développer. </p>
+            </a>
+
+            <a class="partner" href="https://assoce.fr/waldec/W091002478/CLUB-DES-ENTREPRISES-DES-PYRENEES-ARIEGEOISES" target="_blank">
+                <div class="logo-wrapper">
+                    <img src="assets/images/partenaires/logo-departement.avif" alt="Département de l'Ariège">
+                </div>
+                <p>A la co-présidence du club, la SCIC s'engage pour soutenir les entreprises du territoire et l'accueil de nouveaux entrepreneurs.</p>
+            </a>
+
+            <a class="partner" href="https://www.natura2000.fr/" target="_blank">
+                <div class="logo-wrapper">
+                    <img src="assets/images/partenaires/logo-natura2000.avif" alt="Natura 2000">
+                </div>
+                <p>Nous travaillons en partenariat étroit avec les agents de l'ONF pour protéger et sensibiliser notre public à la zone Natura 2000 sur laquelle le lieu réside.</p>
+            </a>
+
+            <a class="partner" href="https://ariegenature.fr/" target="_blank">
+                <div class="logo-wrapper">
+                    <img src="assets/images/partenaires/logo-Ana.avif" alt="Natura 2000">
+                </div>
+                <p>L'Ana s'engage avec nous pour vous faire découvrir le milieu naturel exceptionnel sur lequel le site réside.</p>
+            </a>
+
+            <a class="partner" href="https://www.leslacets.fr/" target="_blank">
+                <div class="logo-wrapper">
+                    <img src="assets/images/partenaires/logo-lacets.avif" alt="Les Lacets">
+                </div>
+                <p>Les Lacets est une association proposant des sorties en montagne pour des enfants ou des adultes en situation de fragilité. Nous les accueillons tout au long de l'année.</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+    </main>
+
+<footer>
+    <div class="container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <div class="social-links">
+                <a href="https://www.facebook.com/CentreVallonai/" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/vallon_aiga/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:contact@vallon-aiga.com">contact@vallon-aiga.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+33053242951">(+33) 05 32 42 95 10</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <a href="https://maps.app.goo.gl/2nZMWepbRaYmRn2d6" target="_blank">
+                    2 chemin du col d'Ussat<br>09400 Ornolac-Ussat-les-Bains
+                </a>
+            </div>
+            
+            <p class="hours">
+                Horaires secrétariat :<br>
+                <span class="hours-day">Mardi</span> 9h-13h<br>
+                <span class="hours-day">Mercredi</span> 9h-17h<br>
+                <span class="hours-day">Jeudi</span> 9h-13h<br>
+                <span class="hours-day">Vendredi</span> 9h-13h
+            </p>
+        </div>
+        
+        <!-- Colonne 2 : Accès -->
+        <div class="footer-column">
+            <div class="access-section">
+                <div class="access-icons">
+                    <div class="access-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="access-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                </div>
+                <h3 class="access-title">Accès routier</h3>
+                <ul class="access-list">
+                    <li>Route d'Andorre</li>
+                    <li>1h15 de Toulouse</li>
+                    <li>30 mn de Foix</li>
+                    <li>20mn d'Ax-les-Thermes</li>
+                    <li>5mn de Tarascon-sur-Ariège</li>
+                </ul>
+                <h3 class="access-title">Gare</h3>
+                <ul class="access-list">
+                    <li>Tarascon-sur-Ariège</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Colonne 3 : CTA -->
+        <div class="footer-column cta-column">
+            <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
+             <a href="adherer.html">
+                <h2 class="cta-title">Devenez sociétaire</h2>
+            </a>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/aos.js"></script>
+</body>
+</html>
+
+==================================================
+CHEMIN : evenements.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements</title>
+    
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html">
+                <img src="assets/images/logo.avif" alt="Logo du Vallon d'Aïga">
+            </a>
+            <div style="text-align:right;">
+                <h2>Se ressourcer au cœur des Pyrénées</h2>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Nos services</a></li>
+                        <li><a href="ethique.html">Notre éthique</a></li> 
+                        <li><a href="alentours.html">Autour du centre</a></li>
+                        <li><a href="evenements.html">Événements</a></li>
+                        <li><a href="kpsens.html">L'association</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="text-block intro-fade-in">
+                    <h1>Événements</h1>
+                    <p>Nous recevons des stages, des spectacles, des conférences tout au long de l'année. Retrouvez ici les prochains événements ouverts au public.</p>
+                </div>
+                
+                <div class="separator-horizontal"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div id="events-container" class="cards-grid">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="event-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <img src="" id="modal-img" class="modal-header-img" alt="">
+            <div class="modal-body">
+                <span id="modal-date" style="color:var(--color-brand); font-weight:bold; display:block; margin-bottom:0.5rem;"></span>
+                <h2 id="modal-title" style="margin-top:0;"></h2>
+                <div id="modal-desc" style="line-height:1.6; color:var(--text-main);"></div>
+                
+                <br>
+                <a href="#" id="modal-link" class="simple-link" style="margin-top:1rem; display:inline-block;">S'inscrire / Réserver</a>
+            </div>
+        </div>
+    </div>
+
+
+<footer>
+    <div class="container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <div class="social-links">
+                <a href="https://www.facebook.com/CentreVallonai/" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/vallon_aiga/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:contact@vallon-aiga.com">contact@vallon-aiga.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+33053242951">(+33) 05 32 42 95 10</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <a href="https://maps.app.goo.gl/2nZMWepbRaYmRn2d6" target="_blank">
+                    2 chemin du col d'Ussat<br>09400 Ornolac-Ussat-les-Bains
+                </a>
+            </div>
+            
+            <p class="hours">
+                Horaires secrétariat :<br>
+                <span class="hours-day">Mardi</span> 9h-13h<br>
+                <span class="hours-day">Mercredi</span> 9h-17h<br>
+                <span class="hours-day">Jeudi</span> 9h-13h<br>
+                <span class="hours-day">Vendredi</span> 9h-13h
+            </p>
+        </div>
+        
+        <!-- Colonne 2 : Accès -->
+        <div class="footer-column">
+            <div class="access-section">
+                <div class="access-icons">
+                    <div class="access-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="access-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                </div>
+                <h3 class="access-title">Accès routier</h3>
+                <ul class="access-list">
+                    <li>Route d'Andorre</li>
+                    <li>1h15 de Toulouse</li>
+                    <li>30 mn de Foix</li>
+                    <li>20mn d'Ax-les-Thermes</li>
+                    <li>5mn de Tarascon-sur-Ariège</li>
+                </ul>
+                <h3 class="access-title">Gare</h3>
+                <ul class="access-list">
+                    <li>Tarascon-sur-Ariège</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Colonne 3 : CTA -->
+        <div class="footer-column cta-column">
+            <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
+             <a href="adherer.html">
+                <h2 class="cta-title">Devenez sociétaire</h2>
+            </a>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="data/events-data.js"></script>
+    <script src="js/events-script.js"></script>
+</body>
+</html>
+
+==================================================
+CHEMIN : index.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <meta name="description" content="Le Vallon d'Aïga, lieu insolite au cœur de l'Ariège, hébergement, restauration et activités nature">
+    
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <a href="index.html">
+                <img src="assets/images/logo.avif" alt="Logo du Vallon d'Aïga">
+            </a>
+            <div style="text-align:right;">
+                <h2>Se ressourcer au cœur des Pyrénées</h2>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Nos services</a></li>
+                        <li><a href="ethique.html">Notre éthique</a></li>
+                        <li><a href="alentours.html">Autour du centre</a></li>
+                        <li><a href="evenements.html">Événements</a></li>
+                        <li><a href="kpsens.html">L'association</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Carrousel présentation -->
+        <section>
+            <div class="container">
+                <div class="swiper presentation-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_1.avif" alt="Hébergement Vallon d'Aïga">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_2.avif" alt="Restauration locale">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_3.avif" alt="Bien-être et nature">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_4.avif" alt="Activités nature">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_5.avif" alt="Séminaires et événements">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_6.avif" alt="Séminaires et événements">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_7.avif" alt="Séminaires et événements">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/images/caroussel/photo_8.avif" alt="Séminaires et événements">
+                        </div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section texte de présentation -->
+        <section>
+            <div class="container">
+                <i class="fas fa-mountain deco-icon deco-warm size-md pos-top-left"></i>
+
+                <div class="text-block" data-aos="fade-up">
+                    <h2 class="soft-title">Un gîte en nature</h2>
+                    <p>Au cœur des Pyrénées ariégeoises, le <strong>Vallon d'Aïga</strong> présente un cadre exceptionnel inondé de nature et de tranquillité. Classé Natura 2000 faune et flore, l'endroit a su garder ses attraits sauvages tout en s'embellissant par le soin des habitants.</p>
+                    <p>Le Vallon d'Aïga, c'est le lieu idéal pour sillonner l'Ariège à la recherche de ses trésors, mais c'est aussi le plaisir d'oublier sa voiture, de se reposer et prendre le bon air en parcourant les multiples sentiers de randonnées qui entourent le domaine.</p>
+                    <p>Se ressourcer en famille ou entre amis ? Une réception pour un événement ? Un séminaire, un stage à organiser ? Notre équipe s'adapte à vos envies.</p>
+                </div>
+
+                <!-- Nos services -->
+                <div class="cards-grid layout-services">
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="service-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <h3>Hébergement</h3>
+                        <p>Chambres et dortoirs</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Restauration</h3>
+                        <p>Cuisine bio et locale</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Espaces de réunion</h3>
+                        <p>Salles de vie et de pratique</p>
+                    </div>
+                </div>
+                <i class="fas fa-leaf deco-icon deco-green size-lg pos-bottom-right"></i>
+                <div class="text-block" data-aos="fade-up">
+                    <h2 class="soft-title">Plus qu'un gîte, un tiers-lieu</h2>
+                    <p>Le Vallon d'Aïga est aussi un lieu de vie et de projets partagés. Nous accueillons des résidents permanents et des entrepreneurs engagés qui contribuent à faire vivre ce lieu unique.</p>
+                    <p>L'association <strong>Kpsens</strong> y a établi son bureau et organise des événements culturels ainsi que des animations pédagogiques, sur site et en dehors.</p>
+                    <p>Parmi nos résidents : <strong>Les légumes de Gaïa</strong>, le projet de Lucie Lerry, jeune maraîchère installée sur 1 hectare labellisé Nature et Progrès, certifié agriculture biologique en vente directe. Et <strong>Avenir Paysages</strong>, l'entreprise de Jérémy Goisque, paysagiste à la fibre permacole qui intervient ici et ailleurs pour créer des espaces vivants et durables.</p>
+                </div>
+            
+            </div>
+        </section>
+
+        <section style="background-color: var(--color-surface-pale); margin-top: 4rem;">
+    <div class="container">
+        <div class="text-block" data-aos="fade-up">
+            <h2 class="soft-title" style="margin-bottom: 1.5rem;">Une âme associative</h2>
+            
+            <p>
+                À la racine de ce bel arbre se trouve l'association Kpsens. Née du désir de disposer d'un lieu chaleureux pour expérimenter et partager ses aspirations, elle a su transformer l'imaginaire en un projet concret. Aujourd'hui, elle continue d'irriguer le projet de sa vision. L'association et la coopérative cheminent main dans la main, telles deux sœurs.
+            </p>
+            <p>
+                Kpsens œuvre pour l'épanouissement de l'humain au cœur des organisations et de leurs projets. Accompagnement de projets, organisation d'événements ou éducation au développement durable : cette vocation s’incarne dans une multitude d'actions concrètes qui en font un pilier du monde associatif en Haute-Ariège.
+            </p>
+
+            <a href="kpsens.html" class="btn-ghost">
+                <i class="fas fa-seedling"></i> Découvrir l'association
+            </a>
+        </div>
+    </div>
+</section>
+    </main>
+
+<footer>
+    <div class="container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <div class="social-links">
+                <a href="https://www.facebook.com/CentreVallonai/" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/vallon_aiga/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:contact@vallon-aiga.com">contact@vallon-aiga.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+33053242951">(+33) 05 32 42 95 10</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <a href="https://maps.app.goo.gl/2nZMWepbRaYmRn2d6" target="_blank">
+                    2 chemin du col d'Ussat<br>09400 Ornolac-Ussat-les-Bains
+                </a>
+            </div>
+            
+            <p class="hours">
+                Horaires secrétariat :<br>
+                <span class="hours-day">Mardi</span> 9h-13h<br>
+                <span class="hours-day">Mercredi</span> 9h-17h<br>
+                <span class="hours-day">Jeudi</span> 9h-13h<br>
+                <span class="hours-day">Vendredi</span> 9h-13h
+            </p>
+        </div>
+        
+        <!-- Colonne 2 : Accès -->
+        <div class="footer-column">
+            <div class="access-section">
+                <div class="access-icons">
+                    <div class="access-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="access-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                </div>
+                <h3 class="access-title">Accès routier</h3>
+                <ul class="access-list">
+                    <li>Route d'Andorre</li>
+                    <li>1h15 de Toulouse</li>
+                    <li>30 mn de Foix</li>
+                    <li>20mn d'Ax-les-Thermes</li>
+                    <li>5mn de Tarascon-sur-Ariège</li>
+                </ul>
+                <h3 class="access-title">Gare</h3>
+                <ul class="access-list">
+                    <li>Tarascon-sur-Ariège</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Colonne 3 : CTA -->
+        <div class="footer-column cta-column">
+            <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
+            <a href="adherer.html">
+                <h2 class="cta-title">Devenez sociétaire</h2>
+            </a>
+        </div>
+    </div>
+</footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+        new Swiper('.presentation-swiper', {
+        slidesPerView: 1.3,
+        centeredSlides: true,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: { delay: 5000, disableOnInteraction: false },
+        speed: 900,
+        grabCursor: true,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+            640:  { slidesPerView: 1.2 },
+            768:  { slidesPerView: 1.4 },
+            1024: { slidesPerView: 1.5 },
+            1280: { slidesPerView: 1.6 }
+            },
+        on: {
+    afterInit: function (swiper) {
+        // On force une mise à jour immédiate pour être sûr que tout est calé
+        swiper.update();
+        
+        // On attend la prochaine "frame" d'affichage (environ 16ms)
+        window.requestAnimationFrame(() => {
+            // On ajoute la classe. 
+            // Grâce au CSS ci-dessus, les transitions se réactivent 
+            // SEULEMENT maintenant, une fois que tout est immobile.
+            swiper.el.classList.add('loaded');
+        });
+    }
+}
+        });
+        });
+    </script>
+</body>
+</html>
+
+==================================================
+CHEMIN : intro.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vallon d'Aïga - Accueil</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&family=Sora:wght@300;400;600&display=swap">
+    
+    <style>
+        :root {
+            --color-surface-soft: #F9F7F2;
+            --color-brand-green: #2F4F4F;
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --transition-speed: 0.5s;
+        }
+
+        body, html { 
+            height: 100%; margin: 0; padding: 0; overflow: hidden; 
+            font-family: 'Sora', sans-serif; background: #000; 
+        }
+
+        * { box-sizing: border-box; }
+
+        .split-container { 
+            display: flex; width: 100%; height: 100%; position: relative; 
+            background: url('assets/images/caroussel/photo_1.avif') center/cover no-repeat;
+        }
+
+        /* SECTIONS */
+        .split {
+            position: relative;
+            width: 50%; height: 100%;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; overflow: hidden;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            /* MODIFICATION 1 : Fond légèrement plus sombre (0.45 au lieu de 0.35) pour le contraste */
+            background: rgba(0, 0, 0, 0.45); 
+            transition: 0.4s;
+        }
+
+        .split:hover .overlay {
+            background: rgba(0, 0, 0, 0.6); /* Plus sombre au survol pour faire ressortir le texte */
+        }
+
+        /* ÉCRIN POUR LES LOGOS DE BRANCHE */
+        .branch-logo-container {
+            width: 100px;
+            height: 100px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+        }
+
+        .split:hover .branch-logo-container {
+            background: #fff;
+            border-color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .branch-logo {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #fff;
+            width: 100%; max-width: 480px; /* Légèrement élargi pour aérer */
+            padding: 0 30px;
+        }
+
+        h2 {
+            font-family: 'Quattrocento', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin: 0 0 1rem 0;
+            /* MODIFICATION 2 : Ombre plus nette et plus sombre pour découper le titre */
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .description {
+            font-size: 1.05rem; /* Légèrement plus grand */
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            /* MODIFICATION 3 : Poids 400 (Normal) au lieu de 300 (Light) */
+            font-weight: 400; 
+            opacity: 1; /* Opacité à 100% au lieu de 0.9 */
+            /* Ajout d'une petite ombre portée subtile sur le paragraphe aussi */
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8); 
+        }
+
+        /* BOUTONS */
+        .btn-enter {
+            display: inline-block;
+            padding: 14px 32px;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: #fff;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            /* Ajout d'une ombre légère sur le texte du bouton */
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .split:hover .btn-enter { 
+            background: #fff; 
+            color: var(--color-brand-green); 
+            border-color: #fff;
+            text-shadow: none; /* Pas d'ombre quand le fond est blanc */
+        }
+
+        /* LÉGENDE */
+        .legend-container {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            z-index: 110;
+            text-align: center;
+            padding: 60px 20px 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%); /* Dégradé un peu plus fort en bas */
+            pointer-events: none;
+        }
+
+        .legend-text {
+            font-style: italic;
+            font-size: 0.95rem; /* Un poil plus grand */
+            color: #fff; /* Blanc pur */
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+            text-shadow: 0 1px 2px rgba(0,0,0,1); /* Ombre forte pour le bas de page */
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .split-container { flex-direction: column; }
+            .split { width: 100% !important; height: 50vh; }
+            .legend-container { padding: 30px 20px 20px; background: linear-gradient(to top, rgba(0,0,0,0.9) 20%, transparent 100%); }
+            .branch-logo-container { width: 80px; height: 80px; }
+            
+            /* Sur mobile, on assombrit encore un peu plus pour garantir la lecture */
+            .overlay { background: rgba(0, 0, 0, 0.5); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-container">
+        
+        <a href="accueil-gite.html" class="split">
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="branch-logo-container">
+                    <img src="assets/images/logo-kpcentre.png" alt="Logo Coopérative" class="branch-logo">
+                </div>
+                <h2>Séjourner</h2>
+                <p class="description">Une parenthèse de nature pour se ressourcer au cœur des montagnes.</p>
+                <div class="btn-enter">Le lieu & les séjours</div>
+            </div>
+        </a>
+
+        <a href="kpsens.html" class="split">
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="branch-logo-container">
+                    <img src="assets/images/kpsens/logo-kpsens.png" alt="Logo Association" class="branch-logo">
+                </div>
+                <h2>S'inspirer</h2>
+                <p class="description">Cultiver le lien et l'épanouissement des collectifs en territoire ariégeois.</p>
+                <div class="btn-enter">L'association</div>
+            </div>
+        </a>
+
+        <div class="legend-container">
+            <p class="legend-text">
+                Nées d'une même vision et portées par des valeurs communes, l’association et la coopérative cheminent main dans la main, telles deux sœurs.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
+
+==================================================
+CHEMIN : kpsens.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation - Kpsens</title>
+    <meta name="description" content="L'association">
+    
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+.logo {
+    max-height: 80px; /* ajuste la hauteur max */
+    width: auto;      /* garde le ratio */
+    display: block;
+}
+</style>
+</head>
+<body>
+<header style="background-color: #C9B393  ;">
+    <div class="container">
+        <a href="index.html">
+            <img class="logo" src="assets/images/kpsens/logo-kpsens.avif" alt="Logo de Kpsens">
+        </a>
+        <div style="text-align:right;">
+            <h2 style=" color:#1E6B8C  ;border-bottom: 3px solid #1E6B8C;">Contribuer, Accompagner, Promouvoir</h2>
+            <nav>
+                <ul>
+                    <li><a href="kpsens.html">Présentation</a></li>
+                    <li><a href=#>Nos activités</a></li>
+                    <li><a href=#>Nos réalisations</a></li> 
+                    <li><a href=#>Le blog</a></li>
+                    <li><a href="index.html">La coopérative</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+<main>
+    <section>
+        <div class="container">
+            <div class="text-block intro-fade-in">
+                <h1 style="color:#1E6B8C">Présentation de Kpsens</h1>
+                <p>A venir</p>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+
+==================================================
+CHEMIN : services.html
+==================================================
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Services</title>
+    <meta name="description" content="Découvrez nos hébergements, notre restauration flexible et nos espaces pour groupes et particuliers en Ariège.">
+    
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html">
+                <img src="assets/images/logo.avif" alt="Logo du Vallon d'Aïga">
+            </a>
+            <div style="text-align:right;">
+                <h2>Se ressourcer au cœur des Pyrénées</h2>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Nos services</a></li>
+                        <li><a href="ethique.html">Notre éthique</a></li>
+                        <li><a href="alentours.html">Autour du centre</a></li>
+                        <li><a href="evenements.html">Événements</a></li>
+                        <li><a href="kpsens.html">L'association</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+    <!-- ENTÊTE IDENTIQUE À TON TEXTE -->
+    <section>
+        <div class="container">
+            <div class="text-block intro-fade-in">
+                <h1>Des séjours pour tous</h1>
+                <p>De la réservation individuelle à la privatisation du site, d'un passage d'une nuit à un séjour d'un mois, nous accueillons tous les projets. le Vallon d'Aïga module ses espaces et ses services pour s'adapter à votre rythme.</p>
+            </div>
+
+            <div class="separator-horizontal"></div>
+        </div>
+    </section>
+
+    <!-- DEUX COLONNES – VERSION COMME L'ANCIEN SITE -->
+<section class="services-columns">
+    <div class="container services-layout" id="columns" data-aos="animate-separator" data-aos-delay="500">
+        
+        <!-- COLONNE GAUCHE -->
+        <div class="services-layout__left">
+            <div class="service-block" data-aos="fade-up">
+                <img src="assets/images/public/particuliers.avif" alt="">
+                <div class="text-content">
+                    <h3>Séjours Individuels & Familiaux</h3>
+                    <p>Pour un mariage, une soirée, des vacances au grand air. Ou simplement pour s'arrêter dans un lieu apaisant.</p>
+                </div>
+            </div>
+
+            <div class="service-block" data-aos="fade-up">
+                <div class="text-content">
+                    <h3>Stages, Associations & Clubs</h3>
+                    <p>De grandes salles et de beaux extérieurs pour pratiquer ensemble votre passion.</p>
+                </div>
+                <img src="assets/images/public/stages.avif" alt="">
+            </div>
+
+            <!-- et ainsi de suite, en alternant l’ordre img / text-content -->
+            <div class="service-block" data-aos="fade-up">
+                <img src="assets/images/public/entreprises.avif" alt="">
+                <div class="text-content">
+                    <h3>Entreprises</h3>
+                    <p>Vous souhaitez retrouver votre équipe loin de la ville ? Renforcez vos liens et votre créativité lors de votre séjour au vallon d'Aïga.</p>
+                </div>
+            </div>
+
+            <div class="service-block" data-aos="fade-up">
+                <div class="text-content">
+                    <h3>Ecoles & colos</h3>
+                    <p>Un cadre paisible et sécurisé parfait pour les groupes d'enfants. Des ateliers de sensibilisation au développement durable vous sont aussi proposés par Kpsens.</p>
+                </div>
+                <img src="assets/images/public/ecoles.avif" alt="">
+            </div>
+
+        </div>
+        <!-- COLONNE DROITE (inchangée, juste un peu plus étroite) -->
+        <div class="services-layout__right" style="position: relative;" data-aos="fade-up">
+            <i class="fas fa-leaf deco-icon deco-warm size-md pos-top-right"></i>
+            <h3><i class="fas fa-bed"></i>&ensp;Hébergement</h3>
+            <ul class="custom-list">
+                <li><strong>13 chambres </strong> de 2 à 5 personnes</li>
+                <li><strong>2 dortoirs</strong> de 12 lits</li>
+                <li>Jusqu'à <strong>61 personnes</strong> en dur</li>
+                <li>Emplacements pour le <strong>camping</strong></li>
+            </ul>
+            <h3><i class="fas fa-utensils"></i>&ensp;Restauration</h3>
+            <ul class="custom-list">
+                <li><strong>Pension complète ou demi-pension</strong><br>Une cuisine saine et majoritairement bio ou locale (paniers repas possibles).</li>
+                <li><strong>Gestion libre</strong><br>Une cuisine équipée est accessible pour vous permettre de préparer vos repas en toute liberté.</li>
+            </ul>
+            <h3><i class="fas fa-warehouse"></i>&ensp;Espaces</h3>
+            <ul class="custom-list">
+                <li>1 salle parquet de 120m²</li>
+                <li>1 salle de vie de 80m²</li>
+                <li>1 salle de restauration</li>
+                <li>1 chapelle de 80m²</li>
+                <li>Extérieurs vastes et jolis</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <!-- Colonne 1 : Contact -->
+        <div class="footer-column">
+            <div class="social-links">
+                <a href="https://www.facebook.com/CentreVallonai/" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/vallon_aiga/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:contact@vallon-aiga.com">contact@vallon-aiga.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+33053242951">(+33) 05 32 42 95 10</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <a href="https://maps.app.goo.gl/2nZMWepbRaYmRn2d6" target="_blank">
+                    2 chemin du col d'Ussat<br>09400 Ornolac-Ussat-les-Bains
+                </a>
+            </div>
+            
+            <p class="hours">
+                Horaires secrétariat :<br>
+                <span class="hours-day">Mardi</span> 9h-13h<br>
+                <span class="hours-day">Mercredi</span> 9h-17h<br>
+                <span class="hours-day">Jeudi</span> 9h-13h<br>
+                <span class="hours-day">Vendredi</span> 9h-13h
+            </p>
+        </div>
+        
+        <!-- Colonne 2 : Accès -->
+        <div class="footer-column">
+            <div class="access-section">
+                <div class="access-icons">
+                    <div class="access-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="access-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                </div>
+                <h3 class="access-title">Accès routier</h3>
+                <ul class="access-list">
+                    <li>Route d'Andorre</li>
+                    <li>1h15 de Toulouse</li>
+                    <li>30 mn de Foix</li>
+                    <li>20mn d'Ax-les-Thermes</li>
+                    <li>5mn de Tarascon-sur-Ariège</li>
+                </ul>
+                <h3 class="access-title">Gare</h3>
+                <ul class="access-list">
+                    <li>Tarascon-sur-Ariège</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Colonne 3 : CTA -->
+        <div class="footer-column cta-column">
+            <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
+             <a href="adherer.html">
+                <h2 class="cta-title">Devenez sociétaire</h2>
+            </a>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/aos.js"></script>
+</body>
+</html>
+
+==================================================
+CHEMIN : css\style.css
+==================================================
+/* ===== IMPORT POLICES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&family=Sora:wght@300;400;500;600;700&family=Ephesis&display=swap');
+
+/* 1. Configuration de base */
+@import 'base/_variables.css';
+@import 'base/_reset.css';
+
+/* 2. Structure globale (Mise en page) */
+@import 'layout/_grid.css';
+@import 'layout/_header.css';
+@import 'layout/_footer.css';
+@import 'layout/_zigzag.css';
+
+/* 3. Composants réutilisables */
+@import 'components/_titles.css';
+@import 'components/_cards.css';
+@import 'components/_swiper.css';
+@import 'components/_lists.css';
+@import 'components/_quote.css';
+@import 'components/_buttons.css';
+@import 'components/_decorations.css';
+
+/* 4. Spécifique aux pages */
+@import 'pages/_services.css';
+@import 'pages/_ethique.css';
+@import 'pages/_evenements.css';
+@import 'pages/_adherer.css';
+
+==================================================
+CHEMIN : css\base\_reset.css
+==================================================
+body {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-main);
+  background: var(--bg-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-brand);
+  letter-spacing: 0.8px;
+}
+
+h1 { 
+  font-size: 3rem;
+  margin-top: 0;}
+
+h2 { font-size: 2.4rem; }
+h3 {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.8rem; /* marge réduite sous les h3 */
+}
+
+==================================================
+CHEMIN : css\base\_variables.css
+==================================================
+:root {
+  /* --- 1. COULEURS (L'ADN du site) --- */
+  --color-brand:        #0f662f;  /* Vert principal */
+  --color-brand-dark:   #1a2e22;  /* Pour le footer et contrastes */
+  
+  --color-surface-soft: #ccd4ba;  /* Beige/Vert (Header, déco) */
+  --color-surface-pale: #eef3e6;  /* Fond très clair (Bulles, alt) */
+  
+  --text-main:          #2d4a3a;  /* Texte principal (Vert très sombre) */
+  --text-muted:         rgba(45, 74, 58, 0.85); /* Texte secondaire */
+  --text-inverse:       #ffffff;  /* Texte sur fond sombre */
+
+  --bg-body:            #f5f5f5;  /* Fond général */
+  --bg-card:            #ffffff;  /* Fond des cartes */
+
+  /* --- 2. TYPOGRAPHIE --- */
+  --font-heading:       'Quattrocento', serif;
+  --font-body:          'Sora', sans-serif;
+  --font-artistic:      'Ephesis', cursive;
+
+  /* --- 3. ESPACEMENTS (Rythme) --- */
+  --space-xs:   0.5rem;  /* 8px - Petit détails */
+  --space-sm:   1rem;    /* 16px - Marges standard */
+  --space-gutter: 1.5rem;/* 24px - Espacement interne */
+  --space-md:   2rem;    /* 32px - Séparation de blocs moyens */
+  --space-lg:   3rem;    /* 48px - Séparation de sections */
+  --space-xl:   4rem;    /* 64px - Grands espaces aérés */
+  --space-xxl:  6rem;    /* 96px - Structure majeure */
+
+  /* --- 4. FORMES & OMBRES --- */
+  --radius-sm:  8px;     /* Boutons, petits éléments */
+  --radius-md:  16px;    /* Cartes standard */
+  --radius-lg:  20px;    /* Gros blocs, Slides */
+  
+  --shadow-sm:    0 8px 30px rgba(0,0,0,0.08);
+  --shadow-hover: 0 15px 50px rgba(0,0,0,0.15);
+}
+
+==================================================
+CHEMIN : css\components\_buttons.css
+==================================================
+.simple-link {
+    color: var(--color-brand);
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--color-surface-soft); /* Une petite ligne très discrète en bas pour l'accessibilité */
+    transition: all 0.3s ease;
+}
+
+.simple-link:hover {
+    border-bottom: 1px solid var(--color-brand); /* Soulignement qui apparaît doucement au survol */
+    letter-spacing: 0.5px;
+}
+
+/* Style "Ghost" pour un bouton aérien */
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 2rem;
+    
+    background-color: transparent; /* Fond transparent */
+    border: 1px solid var(--color-brand); /* Bordure fine */
+    color: var(--color-brand);
+    
+    border-radius: 50px; /* Arrondi complet pour la douceur */
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    margin-top: 1.5rem;
+}
+
+.btn-ghost:hover {
+    background-color: var(--color-brand);
+    color: white; /* Au survol, il se remplit doucement */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 102, 47, 0.15);
+}
+
+/* Optionnel : Icône animée au survol */
+.btn-ghost i {
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+.btn-ghost:hover i {
+    transform: translateX(-3px);
+}
+
+==================================================
+CHEMIN : css\components\_cards.css
+==================================================
+/* =========================================
+   1. CARTES SERVICES (Accueil)
+   ========================================= */
+.service-card {
+    background: white; /* Ou var(--bg-card) */
+    border-radius: var(--radius-md);
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    /* Flex pour centrer verticalement si le contenu varie */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-gutter);
+    background: linear-gradient(135deg, var(--color-surface-soft), var(--color-brand));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+}
+
+.service-card h3 {
+    margin-bottom: 0.5rem;
+    /* Ajustement de la taille si nécessaire */
+}
+
+.service-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    opacity: 0.85;
+    margin: 0;
+}
+
+
+/* =========================================
+   2. CARTES VISUELLES (Randos & Événements)
+   ========================================= */
+.visual-card {
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Pour que l'image suive l'arrondi */
+}
+
+.visual-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.visual-card .card-image {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    background-color: var(--color-surface-soft);
+    transition: transform 0.5s ease;
+}
+
+.visual-card:hover .card-image {
+    transform: scale(1.1);
+}
+
+.visual-card .card-content {
+    padding: var(--space-gutter);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Remplit l'espace vide */
+}
+
+/* Métadonnées (Date, Durée...) */
+.visual-card .card-meta {
+    font-size: 0.9rem;
+    color: var(--color-brand);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.visual-card .card-meta i {
+    margin-right: 5px;
+}
+
+.visual-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    margin: 0.5rem 0 0.8rem 0;
+    line-height: 1.3;
+    color: var(--text-main);
+}
+
+.visual-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-grow: 1; 
+}
+
+.visual-card .card-btn {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--color-surface-soft);
+    color: var(--text-main);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.visual-card .card-btn:hover {
+    background-color: var(--color-surface-pale);
+    color: var(--color-brand);
+}
+
+==================================================
+CHEMIN : css\components\_decorations.css
+==================================================
+/* =========================================
+   DÉCORATIONS VÉGÉTALES
+   ========================================= */
+
+/* 1. Autoriser le débordement entre les sections */
+section {
+    position: relative;
+    overflow: visible; 
+    z-index: 1; /* S'assure que le contenu reste gérable */
+}
+
+/* 2. Style de base */
+.deco-icon {
+    position: absolute;
+    z-index: -1;          /* Derrière le texte, mais attention aux fonds */
+    pointer-events: none; /* On clique à travers */
+    line-height: 1;
+}
+
+/* 3. RÉGLAGE DES COULEURS (La clé est ici) */
+
+/* LE VERT : Base foncée, donc opacité très faible */
+.deco-green { 
+    color: var(--color-brand); 
+    opacity: 0.06; 
+}
+
+/* L'OCRE : Base plus soutenue + Opacité plus forte pour être visible */
+.deco-warm  { 
+    /* Code Hex "Terracotta" (#c47c55). 
+       Une fois transparent, il deviendra un beau pastel pêche/orange */
+    color: #c47c55; 
+    opacity: 0.18; 
+}
+
+/* 4. TAILLES */
+.size-lg { font-size: 20rem; } /* Très grand pour déborder franchement */
+.size-md { font-size: 12rem; } 
+.size-sm { font-size: 8rem; }
+
+/* 5. POSITIONS TYPES */
+
+/* Bas droite */
+.pos-bottom-right {
+    bottom: -40px;
+    right: -40px;
+    transform: rotate(-10deg);
+}
+
+/* Haut gauche */
+.pos-top-left {
+    top: -40px;
+    left: -40px;
+    transform: rotate(15deg);
+}
+
+/* Bas gauche */
+.pos-bottom-left {
+    bottom: -40px;
+    left: -40px;
+    transform: rotate(10deg);
+}
+
+/* Haut droite */
+.pos-top-right {
+    top: -30px;
+    right: -30px;
+    transform: rotate(-15deg);
+}
+
+==================================================
+CHEMIN : css\components\_lists.css
+==================================================
+/* Liste à puces stylisée */
+.custom-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-gutter) 0;
+}
+
+.custom-list li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.custom-list li::before {
+  content: '🌿'; /* Petite icône nature */
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
+
+==================================================
+CHEMIN : css\components\_quote.css
+==================================================
+.quote-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    min-height: 300px;
+    position: relative;
+    /* Pas de bordure, pas de fond, juste de l'espace */
+    padding: 2rem;
+}
+
+/* Le guillemet géant en fond (Décoratif) */
+.quote-visual::before {
+    content: '“';
+    font-family: var(--font-heading);
+    font-size: 12rem; /* Gigantesque */
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-main);
+    opacity: 0.08; /* Très très pâle, juste une ombre */
+    line-height: 1;
+    z-index: 0;
+}
+
+/* Le texte de la citation */
+.quote-text {
+    font-family: var(--font-artistic);
+    font-size: 2rem; /* Assez grand */
+    color: var(--text-main); /* Vert marque */
+    line-height: 1.4;
+    z-index: 1; /* Passe au dessus du guillemet */
+    margin-bottom: 1.5rem;
+}
+
+/* La signature discrète */
+.quote-author {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    z-index: 1;
+    opacity: 0.7;
+}
+
+/* Ligne déco sous l'auteur */
+.quote-author::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--color-brand);
+    margin: 10px auto 0;
+    opacity: 0.5;
+}
+
+==================================================
+CHEMIN : css\components\_swiper.css
+==================================================
+.presentation-swiper {
+  opacity: 0; /* Invisible au départ */
+  overflow: visible !important;   /* on laisse dépasser les slides */
+  padding: 3rem 0 2rem;
+}
+
+/* TANT QUE le carrousel n'est pas chargé : 
+   1. On cache le conteneur.
+   2. On INTERDIT l'animation de glissement sur les slides (C'est le secret !). */
+.presentation-swiper:not(.loaded) {
+    opacity: 0;
+    visibility: hidden; /* Sécurité supplémentaire */
+}
+
+.presentation-swiper:not(.loaded) .swiper-slide {
+    transition: none !important; /* Coupe le sifflet au glissement */
+    transform: none !important;  /* Évite les calculs visuels inutiles */
+}
+
+/* UNE FOIS chargé (.loaded) : */
+.presentation-swiper.loaded {
+    visibility: visible;
+    /* Ton animation d'apparition douce */
+    animation: carouselReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes carouselReveal {
+    0% {
+        opacity: 0;
+        /* Le carrousel arrive d'un peu plus bas et légèrement plus petit */
+        transform: translateY(60px) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        /* Il prend sa place et sa taille normale */
+        transform: translateY(0) scale(1);
+    }
+}
+
+.presentation-swiper .swiper-wrapper {
+  align-items: center;
+}
+
+.presentation-swiper .swiper-slide {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  transition: all 0.6s ease;
+  opacity: 0.55;
+  transform: scale(0.88);
+  
+  height: 65vh !important; /* Occupe 65% de la hauteur de l'écran */
+  min-height: 450px;       /* Sécurité pour ne pas être trop petit */
+}
+
+.presentation-swiper .swiper-slide-active {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+  z-index: 2;
+}
+
+.presentation-swiper .swiper-slide-prev,
+.presentation-swiper .swiper-slide-next {
+  opacity: 0.8;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.presentation-swiper .swiper-slide img {
+  width: 100%;
+  height: 100%;          /* Force l'image à prendre toute la hauteur de la slide */
+  object-fit: cover;     /* C'est LA clé : l'image se recadre pour remplir sans se déformer */
+  display: block;
+  border-radius: var(--radius-lg);
+}
+
+.presentation-swiper .swiper-button-next,
+.presentation-swiper .swiper-button-prev {
+  width: 56px;
+  height: 56px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.presentation-swiper:hover .swiper-button-next,
+.presentation-swiper:hover .swiper-button-prev {
+  opacity: 1;
+}
+
+.presentation-swiper .swiper-button-next:hover,
+.presentation-swiper .swiper-button-prev:hover {
+  background: white;
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+}
+
+.presentation-swiper .swiper-button-next:after,
+.presentation-swiper .swiper-button-prev:after {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--color-brand);
+}
+
+/* Position un peu plus à l'intérieur pour rester dans le cadre */
+.presentation-swiper .swiper-button-next { right: 10%; }
+.presentation-swiper .swiper-button-prev { left: 10%; }
+
+/* Sur mobile : on garde les flèches plus petites et toujours visibles */
+@media (max-width: 768px) {
+  .presentation-swiper .swiper-slide { 
+     border-radius: var(--radius-md); 
+     height: 50vh !important; /* Un peu moins haut sur mobile */
+     min-height: 350px;
+  }
+  .presentation-swiper { padding: 2rem 0 4rem; }
+
+  .presentation-swiper .swiper-button-next,
+  .presentation-swiper .swiper-button-prev {
+    width: 44px;
+    height: 44px;
+    opacity: 0.9;
+  }
+  .presentation-swiper .swiper-button-next:after,
+  .presentation-swiper .swiper-button-prev:after { font-size: 20px; }
+  .presentation-swiper .swiper-button-next { right: 5%; }
+  .presentation-swiper .swiper-button-prev { left: 5%; }
+}
+
+
+==================================================
+CHEMIN : css\components\_titles.css
+==================================================
+.soft-title {
+    position: relative;
+    display: inline-block;
+    font-size: 2.4rem;
+    color: var(--color-brand);
+    margin: 0 0 2rem;
+    padding: 0 70px;
+}
+
+.soft-title::before,
+.soft-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 50px;
+    height: 1px;
+    background: var(--color-brand);
+    opacity: 0.4;
+}
+.soft-title::before { left: 0; }
+.soft-title::after  { right: 0; }
+
+/* --- 1. Le Texte d'Intro --- */
+.intro-fade-in {
+    opacity: 0;
+    /* On ajoute un léger décalage vers le bas au départ */
+    transform: translateY(20px); 
+    
+    /* Durée réduite à 0.8s pour plus de dynamisme */
+    animation: fadeUpAppear 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    animation-delay: 0.1s;
+}
+
+@keyframes fadeUpAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Le texte remonte à sa place */
+    }
+}
+
+/* --- 2. Le Séparateur --- */
+.separator-horizontal {
+    /* ... tes styles existants ... */
+    width: 300px;
+    height: 3px;
+    background-color: var(--color-brand);
+    margin: var(--space-lg) auto 0;
+    border-radius: 2px;
+    opacity: 0.6;
+    transform-origin: center;
+    
+    /* État initial */
+    transform: scaleX(0);
+
+    /* TIMING CLÉ : 
+       Le texte commence à 0.1s et dure 0.8s.
+       Le trait commence à 0.4s (quand le texte est à moitié visible).
+       Cela crée un enchaînement fluide. 
+    */
+    animation: expand-line 0.6s ease-out forwards;
+    animation-delay: 0.4s; 
+}
+
+@keyframes expand-line {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+==================================================
+CHEMIN : css\layout\_footer.css
+==================================================
+footer {
+  background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-brand) 50%, var(--color-brand-dark) 100%);
+  color: var(--text-inverse);
+  opacity: 0.85;
+  padding: var(--space-md) 0 var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+footer .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+footer a {
+  color: var(--text-inverse);
+  opacity: 0.9;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--color-surface-soft);
+}
+
+/* Colonne Contact */
+.footer-column .contact-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-column .contact-item i {
+  color: var(--color-surface-soft);
+  font-size: 1.1rem;
+  min-width: 20px;
+}
+
+.footer-column .hours {
+  margin-top: var(--space-md);
+  font-size: 0.9rem;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+/* Minimal alignment for hours: keep layout simple and responsive */
+.hours-day {
+  display: inline-block;
+  min-width: 7rem; /* adjust this value if you want more/less space */
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--color-surface-soft);
+  color: var(--color-brand);
+  transform: translateY(-2px);
+}
+
+/* Colonne Accès */
+.access-section {
+  text-align: center;
+}
+
+.access-icons {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.access-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-surface-soft);
+  border-radius: 50%;
+  font-size: 2rem;
+  color: var(--color-surface-soft);
+}
+
+.access-title {
+  color: var(--color-surface-soft);
+  font-size: 1.1rem;
+  margin: var(--space-gutter) 0 var(--space-xs);
+  font-weight: 500;
+}
+
+.access-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.access-list li {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* Colonne CTA */
+.cta-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+}
+
+.cta-text {
+  line-height: 1.6;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.cta-column a {
+  text-decoration: none;
+  display: inline-block;
+  padding: var(--space-sm);
+  cursor: pointer;
+}
+
+.cta-title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-surface-soft);
+  font-family: var(--font-artistic);
+  letter-spacing: 1px;
+  line-height: 1.3;
+  font-style: normal;
+  margin: 0;
+  
+  position: relative; /* Nécessaire pour placer le trait (::after) */
+  display: inline-block; /* Important pour que le trait fasse la taille du texte, pas du bloc */
+  transition: all 0.4s ease; /* On anime tout (couleur et déplacement) */
+}
+
+.cta-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0px; /* Ajustez si vous voulez le trait plus bas (ex: -5px) */
+  width: 0%; /* Au début, le trait est invisible (largeur 0) */
+  height: 1px; /* Épaisseur du trait */
+  background-color: var(--text-inverse); /* Couleur du trait */
+  opacity: 0.9;
+  transition: width 0.4s ease-in-out; /* Animation fluide du tracé */
+}
+
+/* 3. L'effet au survol */
+.cta-column a:hover .cta-title {
+  color: var(--text-inverse);
+  opacity: 0.9;
+  transform: translateX(15px); /* Décalage vers la droite de 15px */
+}
+
+.cta-column a:hover .cta-title::after {
+  width: 100%; /* Le trait se dessine jusqu'à 100% de la largeur */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  footer .container {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  
+  footer {
+    padding: var(--space-lg) 0 var(--space-md);
+  }
+  
+  .cta-title {
+    font-size: 1.5rem;
+  }
+}
+
+==================================================
+CHEMIN : css\layout\_grid.css
+==================================================
+/* ========================
+   GRILLE & CONTENEURS
+   ======================== */
+
+/* Le conteneur principal centré */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  position: relative;
+  width: 100%;
+}
+
+/* Espacement standard des sections */
+main section {
+  padding: var(--space-lg) 0;
+}
+
+/* --- GRILLE UNIFIÉE POUR CARTES --- */
+/* Utilisée pour : Événements, Randonnées, etc. */
+.cards-grid {
+  display: grid;
+  /* "auto-fill" est mieux pour les catalogues : remplit la ligne autant que possible */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+  gap: var(--space-lg);
+  margin: var(--space-lg) auto;
+  width: 100%;
+}
+
+/* --- VARIANTE : ACCUEIL (SERVICES) --- */
+/* On ajoute cette classe en plus de .cards-grid sur la page d'accueil */
+.cards-grid.layout-services {
+  /* "auto-fit" force les 3 éléments à s'étirer pour centrer le tout proprement */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 1000px; /* On garde le bloc un peu plus étroit comme avant */
+  margin: var(--space-xxl) auto; /* Plus d'espace au dessus sur l'accueil */
+}
+
+
+/* --- TEXTES --- */
+.text-block {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.25rem;
+    line-height: 1.95;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+  .cards-grid, 
+  .cards-grid.layout-services {
+    grid-template-columns: 1fr; /* Une seule colonne */
+    gap: var(--space-md);
+    max-width: 100%;
+  }
+  
+  main section {
+    padding: var(--space-lg) 0;
+  }
+}
+
+==================================================
+CHEMIN : css\layout\_header.css
+==================================================
+header {
+  background: var(--color-surface-soft);
+}
+
+header .container {
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header img {
+  height: 130px;
+}
+
+header h2 {
+  font-size: 1.7rem;
+  border-bottom: 3px solid var(--color-brand);
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+header nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: flex-end;
+}
+
+header nav a {
+  position: relative;
+  text-decoration: none; /* enlève tout soulignement par défaut */
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -6px; /* ou -8px selon ton goût */
+  left: 50%;
+  background: var(--text-main);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+  width: 100%;  /* apparition animée */
+}
+
+/* Cibler le dernier élément du menu (L'Association) pour le distinguer */
+header nav ul li:last-child a {
+    color: #1E6B8C; /* Le bleu de la charte Kpsens */
+    font-weight: 700; /* Un peu plus gras pour l'appel visuel */
+}
+
+header nav ul li:last-child a::after {
+    background: #1E6B8C; /* Le soulignement en bleu aussi */
+}
+
+==================================================
+CHEMIN : css\layout\_zigzag.css
+==================================================
+/* =================================
+   COMPOSANT : ZIG-ZAG (Alternance Texte/Visuel)
+   ================================= */
+
+.zigzag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xxl); /* Espacement standard entre les blocs */
+}
+
+/* Magie : Une ligne sur deux, on inverse le sens */
+.zigzag-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* La partie Texte */
+.zigzag-content {
+    flex: 1; /* Prend l'espace disponible */
+    text-align: justify;
+}
+
+.zigzag-content h2 {
+    /* On utilise tes variables pour être cohérent partout */
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
+}
+
+/* La partie Visuelle (Conteneur générique) */
+.zigzag-visual {
+    flex: 1; /* Prend l'autre moitié */
+    display: flex;
+    justify-content: center; /* Centre l'image ou l'icône dans sa moitié */
+    position: relative;
+}
+
+/* Style spécifique pour quand le visuel est une photo rectangulaire */
+.zigzag-visual img.photo-card {
+    width: 100%;
+    max-width: 450px; /* Pour pas que ça soit trop immense */
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Responsive Mobile --- */
+@media (max-width: 768px) {
+    .zigzag-row, 
+    .zigzag-row:nth-child(even) {
+        flex-direction: column; /* On empile tout */
+        text-align: center;
+        gap: var(--space-md);
+    }
+    
+    .zigzag-content {
+        text-align: center;
+    }
+}
+
+==================================================
+CHEMIN : css\pages\_adherer.css
+==================================================
+        .poetic-block {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            line-height: 2.1;
+            color: var(--text-main);
+            margin: 0 auto;
+            max-width: 850px;
+        }
+
+        .poetic-block strong {
+            color: var(--color-brand);
+            font-size: 1.5rem;
+            display: block;
+            margin-top: var(--space-lg);
+            margin-bottom: var(--space-sm);
+        }
+
+==================================================
+CHEMIN : css\pages\_ethique.css
+==================================================
+.statuts-wrapper {
+    text-align: center;
+    margin-top: var(--space-xxl);
+    position: relative;
+    padding: 2rem 0;
+}
+
+/* Petite icône décorative (plume ou feuille) */
+.decoration-icon {
+    font-size: 1.5rem;
+    color: var(--color-surface-soft);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Une phrase d'accroche avec votre belle police de titre */
+.statuts-text {
+    font-family: var(--font-heading); /* Quattrocento */
+    font-size: 1.4rem;
+    color: var(--text-main);
+    margin: 0 0 0.5rem 0;
+}
+
+/* --- 2. Cercles Icônes (Style épuré) --- */
+.icon-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background-color: var(--color-surface-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: var(--color-brand);
+    transition: all 0.4s ease;
+    border: 2px solid var(--color-surface-soft);
+}
+
+.icon-circle:hover {
+    background-color: var(--color-surface-soft);
+}
+
+/* --- SECTION PARTENAIRES (VERSION FINALE) --- */
+
+/* Grille adaptée pour du texte : on élargit un peu les colonnes min */
+.partners-text-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+    gap: var(--space-xl);
+    align-items: start; /* Aligne les cartes en haut */
+}
+
+.partner {
+    background: transparent; /* Pas de fond blanc strict, plus aérien */
+    text-align: center;
+    padding: 0 var(--space-xs); /* Petite marge latérale de sécurité */
+
+    /* Style pour que le lien se comporte comme une carte */
+    display: block; /* Il doit prendre toute la largeur */
+    text-decoration: none; /* Supprime le soulignement par défaut des liens */
+    color: inherit; /* Utilise la couleur de texte du parent (noir/gris) */
+}
+
+.logo-wrapper {
+    height: 120px; /* Hauteur réservée au logo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-gutter);
+}
+
+.logo-wrapper img {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+    
+    /* L'effet Noir & Blanc */
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.4s ease;
+}
+
+/* Style du texte descriptif */
+.partner p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* --- INTERACTIONS --- */
+
+.partner:hover .logo-wrapper img {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* Optionnel : assombrir légèrement le texte au survol pour la lisibilité */
+.partner:hover p {
+    color: var(--text-main);
+}
+
+/* --- 4. Section Équipe (Ronds) --- */
+.team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* On augmente un peu l'écart pour compenser les textes */
+    gap: 3rem; 
+    margin-top: var(--space-lg);
+    align-items: flex-start; /* Important pour aligner les têtes si les textes n'ont pas la même longueur */
+}
+
+/* === CARTE ÉQUIPE (Mise à jour) === */
+
+.team-member {
+    text-align: center;
+    /* On élargit un peu pour que le texte ne soit pas trop étriqué */
+    max-width: 280px; 
+    /* Flex pour bien gérer l'espacement vertical */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.member-photo {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto var(--space-sm);
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+    /* On utilise ta variable d'ombre standard */
+    box-shadow: var(--shadow-sm); 
+    transition: all 0.3s ease;
+}
+
+.team-member:hover .member-photo {
+    transform: scale(1.05);
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-member h3 {
+    font-size: 1.4rem;
+    margin: 0.5rem 0 0.2rem;
+    color: var(--text-main);
+}
+
+.team-member .role {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--color-brand);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+    display: block; /* Important pour le saut de ligne */
+}
+
+/* Nouveau style pour le texte de présentation */
+.member-bio {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+    /* Optionnel : italique pour différencier du reste */
+    /* font-style: italic; */ 
+}
+
+/* --- 5. Responsive Mobile --- */
+@media (max-width: 768px) {
+    .value-row, 
+    .value-row:nth-child(even) {
+        flex-direction: column; /* Tout empiler sur mobile */
+        text-align: center;
+        gap: var(--space-md);
+    }
+
+    .value-content {
+        text-align: center;
+    }
+
+    .icon-circle {
+        width: 140px;
+        height: 140px;
+        font-size: 3rem;
+    }
+}
+
+==================================================
+CHEMIN : css\pages\_evenements.css
+==================================================
+
+/* --- GRILLE ÉVÉNEMENTS --- */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-lg);
+}
+
+/* --- CARTE ÉVÉNEMENT --- */
+.event-card {
+    background: white;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.event-image {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.event-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.event-date {
+    font-size: 0.9rem;
+    color: var(--color-brand);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.event-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin: 0 0 0.8rem 0;
+    line-height: 1.3;
+    color: var(--text-main);
+}
+
+.event-summary {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.btn-event {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--color-surface-soft);
+    color: var(--text-main);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-event:hover {
+    background-color: var(--color-surface-pale);
+    color: var(--color-brand);
+}
+
+/* --- MODALE (POP-UP) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(26, 46, 34, 0.6); /* --bg-footer avec opacité */
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: var(--radius-lg);
+    position: relative;
+    padding: 0;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.open .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+#modal-desc {
+    font-family: var(--font-body); /* Garde votre police */
+    line-height: 1.6;
+    color: var(--text-main);
+    
+    /* LA MAGIE EST ICI : */
+    white-space: pre-wrap; 
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    border: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.close-modal:hover { transform: scale(1.1); }
+
+==================================================
+CHEMIN : css\pages\_services.css
+==================================================
+.services-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    position: relative;
+}
+
+.services-layout::before {
+    content: '';
+    position: absolute;
+    left: calc(59%);
+    width: 3px; /* Largeur fixe pour correspondre au séparateur horizontal */
+    height: 100%; /* Hauteur finale — on anime via transform pour un rendu net */
+    border-radius: 2px;
+    background: var(--color-brand);
+    opacity: 0.6;
+    /* Animation du haut vers le bas : origine en haut, démarre lente puis accélère */
+    transform-origin: top;
+    transform: scaleY(0); /* Commence invisible (hauteur 0 via scale) */
+    /* Durée modérée, délai pour démarrer, easing qui accélère (ease-in-like) */
+    transition: transform 1.4s cubic-bezier(0.4, 0, 1, 1) 0.6s;
+    will-change: transform;
+}
+
+/* Classe pour déclencher l'animation */
+.services-layout.is-active::before {
+    transform: scaleY(1);
+}
+
+@media (max-width: 900px) {
+    .services-layout::before { display: none; }
+}
+
+/* Déclenche l'animation du trait vertical */
+[data-aos="animate-separator"]::before {
+    transform: scaleY(0) !important; /* Force l'état initial à 0 */
+}
+
+/* État final : déclenché par l'ajout de la classe aos-animate */
+[data-aos="animate-separator"].aos-animate::before {
+    transform: scaleY(1) !important; /* L'animation s'exécute à 100% */
+}
+
+.services-layout__left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);          /* espace entre chaque bloc */
+}
+
+.service-block {
+    display: grid;
+    grid-template-columns: 220px 1fr;   /* 180px = largeur max de l’image */
+    gap: 3rem;
+    align-items: center;                /* centre verticalement l’image avec le texte */
+}
+
+/* Alternance : blocs pairs → image à droite */
+.service-block:nth-child(even) {
+    grid-template-columns: 1fr 220px;
+}
+
+/* Image conserve son ratio */
+.service-block img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Texte */
+.service-block .text-content h3 {
+    margin: 0 0 0.9rem 0;
+    font-size: 1.8rem;
+    line-height: 1.25;
+}
+
+.service-block .text-content p {
+    margin: 0;
+    font-size: 1.18rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* === MOBILE : image au-dessus, centrée, un peu plus petite === */
+@media (max-width: 900px) {
+    .service-block,
+    .service-block:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+        text-align: center;
+    }
+    
+    .service-block img {
+        max-width: 160px;
+        justify-self: center;
+    }
+}
+
+
+==================================================
+CHEMIN : data\events-data.js
+==================================================
+const eventsData = [
+  {
+    id: 1,
+    title: "Formation : Bagage Héréditaire",
+    date: "18 - 21 Sept 2025",
+    category: "Formation",
+    // Image placeholder "Spirituel/Cristal"
+    image: "https://picsum.photos/1200/700?random=30", 
+    summary: "Une immersion profonde dans les mémoires cristallines et l’héritage ancestral.",
+    description: `
+✨ FORMATION INÉDITE : Bagage Héréditaire et Mandala Cristalline ✨
+
+🔥 Rejoins-nous du 18 au 21 septembre 2025 au Vallon d’Aïga pour une immersion profonde dans les mémoires cristallines et l’héritage ancestral.
+
+💎 Les Sshwanesie – gardiens des traditions millénaires – ont ancré il y a 75 000 ans l’intention divine à travers le règne des cristaux. Ces êtres de conscience, en lien direct avec la Terre et les sphères lumineuses, nous ont légué le pouvoir vibratoire des Mandalas Cristallines, originaires des Pléiades et transmises aux Cherokees.
+
+🌟 Découvre les cristaux « Shifter », catalyseurs d’énergie, qui harmonisent corps, esprit et âme. Ils permettent de libérer les tensions, d’accélérer la guérison et de rétablir l’équilibre énergétique.
+
+🌿 Explore ton bagage héréditaire :
+Reconnecte-toi à ton essence en explorant les schémas ancestraux qui influencent ta vie. Reconnais et libère les mémoires transgénérationnelles pour retrouver une posture d’innovation et d’harmonie dans ton existence.
+
+💫 Sous la guidance lumineuse de Sylvie Shining Junha Karai.
+
+📍 Lieu : Vallon d’Aïga
+📅 Dates : Du 18 au 21 septembre 2025
+
+📞 Pour toute question :
+Michèle Hiroianaï : mfleurdetoile@gmail.com / +33 (0)6 73 93 64 99
+Vallon d’Aïga : contact@vallon-aiga.com
+    `,
+    link: "mailto:mfleurdetoile@gmail.com"
+  },
+  {
+    id: 2,
+    title: "Retraite Yoga : Souffle & Montagne",
+    date: "12 - 14 Juin 2025",
+    category: "Stage",
+    // Image placeholder "Yoga en nature"
+    image: "https://picsum.photos/1200/700?random=31",
+    summary: "Trois jours pour reconnecter votre corps aux éléments dans le cadre sauvage du Vallon.",
+    description: `
+🧘‍♀️ RETRAITE YOGA & NATURE
+
+Besoin de déconnecter du tumulte quotidien ?
+Venez respirer l'air pur des Pyrénées lors de ce stage accessible à tous (débutants bienvenus).
+
+Au programme :
+☀️ Réveil corporel et Hatha Yoga face aux montagnes
+🥪 Pique-niques bio et végétariens préparés par Mika
+🌲 Marches méditatives en forêt
+🔥 Soirées philosophie au coin du feu
+
+"Le calme est la plus belle des musiques."
+
+Tarif : 250€ tout compris (hébergement + repas + enseignements)
+Places limitées à 12 personnes pour garantir l'intimité du groupe.
+    `,
+    link: "mailto:contact@vallon-aiga.com?subject=Inscription Yoga"
+  },
+  {
+    id: 3,
+    title: "Chantier Participatif : Le Potager Mandala",
+    date: "05 Juillet 2025",
+    category: "Nature",
+    // Image placeholder "Jardinage/Main terre"
+    image: "https://picsum.photos/1200/700?random=32",
+    summary: "Apprenez la permaculture en mettant les mains dans la terre. Repas offert !",
+    description: `
+🥕 CHANTIER PARTICIPATIF
+
+Nous agrandissons le potager du Vallon !
+Venez apprendre les bases de la permaculture et du design en "Mandala" lors d'une journée conviviale et active.
+
+Ce que nous ferons ensemble :
+- Préparation des buttes de culture (lasagnes)
+- Plantation des associations bénéfiques (fleurs et légumes)
+- Paillage et gestion de l'eau
+
+🍽️ Le repas du midi est offert par le Vallon (grande tablée conviviale).
+Venez avec vos gants, votre chapeau et votre bonne humeur !
+
+📍 Gratuit, sur inscription.
+    `,
+    link: "mailto:contact@vallon-aiga.com?subject=Chantier Participatif"
+  },
+  {
+    id: 4,
+    title: "Concert : Les Voix du Vent",
+    date: "20 Août 2025",
+    category: "Culture",
+    // Image placeholder "Musique acoustique"
+    image: "https://picsum.photos/1200/700?random=33",
+    summary: "Une soirée magique sous les étoiles avec le trio acoustique local.",
+    description: `
+🎶 CONCERT SOUS LES ÉTOILES
+
+Le Vallon d'Aïga a le plaisir d'accueillir le trio "Les Voix du Vent" pour une soirée suspendue hors du temps.
+Instruments traditionnels, chants polyphoniques et improvisations inspirées par la nature environnante.
+
+🕰️ Horaires :
+19h00 : Ouverture de la buvette et petite restauration (assiettes locales)
+20h30 : Début du concert
+
+🎟️ Prix libre et conscient (chapeau à la sortie).
+Pas de réservation nécessaire, venez comme vous êtes !
+    `,
+    link: "#"
+  }
+];
+
+==================================================
+CHEMIN : js\aos.js
+==================================================
+AOS.init({
+    duration: 1000,        // Plus lent (1s) pour plus de douceur
+    easing: 'ease-out-cubic', // Arrivée très fluide, pas robotique
+    once: true,            // Ne se joue qu'une seule fois
+    offset: 120,  /* L'animation attend que l'élément soit bien entré (120px) dans l'écran */
+});
+
+==================================================
+CHEMIN : js\events-script.js
+==================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const eventsContainer = document.getElementById('events-container');
+    const modal = document.getElementById('event-modal');
+    const closeModalBtn = document.querySelector('.close-modal');
+    
+    // Éléments de la modale
+    const modalImg = document.getElementById('modal-img');
+    const modalDate = document.getElementById('modal-date');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalLink = document.getElementById('modal-link');
+
+    // Petite fonction utilitaire pour rendre les emails et liens cliquables dans le texte brut
+    function autoLink(text) {
+        // Échapper le HTML pour éviter l'injection
+        const escapeHtml = (s) =>
+            s
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    
+        const escaped = escapeHtml(String(text || ''));
+    
+        // Patterns améliorés et sûrs
+        const urlPattern = /(\b(?:https?:\/\/|ftp:\/\/|file:\/\/)[-A-Za-z0-9+&@#\/%?=~_|!:,.;]*[-A-Za-z0-9+&@#\/%=~_|])/gi;
+        const emailPattern = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/gi;
+    
+        // Remplacements : target + rel pour les URLs, mailto pour les emails
+        const withUrls = escaped.replace(urlPattern, "<a href='$1' target='_blank' rel='noopener noreferrer' style='color:var(--color-brand); text-decoration:underline;'>$1</a>");
+        const withEmails = withUrls.replace(emailPattern, "<a href='mailto:$1' style='color:var(--color-brand);'>$1</a>");
+    
+        return withEmails;
+    }
+
+    // 1. On lance directement l'affichage (plus de fetch nécessaire)
+    // La variable 'eventsData' vient du fichier data/events.js inclus dans le HTML
+    if (typeof eventsData !== 'undefined') {
+        renderEvents(eventsData);
+    } else {
+        console.error("Le fichier data/events.js n'est pas chargé correctement.");
+    }
+
+    function renderEvents(events) {
+        eventsContainer.innerHTML = '';
+        
+        events.forEach(event => {
+            const card = document.createElement('article');
+            card.className = 'visual-card'; 
+            card.setAttribute('data-aos', 'fade-up');
+            
+            card.innerHTML = `
+                <img src="${event.image}" alt="${event.title}" class="card-image">
+                <div class="card-content">
+                    <span class="card-meta">${event.date}</span>
+                    <h3>${event.title}</h3>
+                    <p>${event.summary}</p>
+                    <button class="card-btn" data-id="${event.id}">En savoir plus</button>
+                </div>
+            `;
+            
+            const btn = card.querySelector('.card-btn');
+            btn.addEventListener('click', () => openModal(event));
+            
+            eventsContainer.appendChild(card);
+        });
+    }
+
+    function openModal(event) {
+        modalImg.src = event.image;
+        modalDate.textContent = event.date + ' • ' + event.category;
+        modalTitle.textContent = event.title;
+        
+        // On injecte le texte avec la conversion des liens
+        modalDesc.innerHTML = autoLink(event.description);
+        
+        if(event.link && event.link !== "#") {
+            modalLink.style.display = 'inline-block';
+            modalLink.href = event.link;
+            modalLink.textContent = "Je m'inscris"; // Texte du bouton
+        } else {
+            modalLink.style.display = 'none';
+        }
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+});

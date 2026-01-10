@@ -1,0 +1,60 @@
+/* =================================
+   COMPOSANT : ZIG-ZAG (Alternance Texte/Visuel)
+   ================================= */
+
+.zigzag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xxl); /* Espacement standard entre les blocs */
+}
+
+/* Magie : Une ligne sur deux, on inverse le sens */
+.zigzag-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* La partie Texte */
+.zigzag-content {
+    flex: 1; /* Prend l'espace disponible */
+    text-align: justify;
+}
+
+.zigzag-content h2 {
+    /* On utilise tes variables pour être cohérent partout */
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
+}
+
+/* La partie Visuelle (Conteneur générique) */
+.zigzag-visual {
+    flex: 1; /* Prend l'autre moitié */
+    display: flex;
+    justify-content: center; /* Centre l'image ou l'icône dans sa moitié */
+    position: relative;
+}
+
+/* Style spécifique pour quand le visuel est une photo rectangulaire */
+.zigzag-visual img.photo-card {
+    width: 100%;
+    max-width: 450px; /* Pour pas que ça soit trop immense */
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Responsive Mobile --- */
+@media (max-width: 768px) {
+    .zigzag-row, 
+    .zigzag-row:nth-child(even) {
+        flex-direction: column; /* On empile tout */
+        text-align: center;
+        gap: var(--space-md);
+    }
+    
+    .zigzag-content {
+        text-align: center;
+    }
+}

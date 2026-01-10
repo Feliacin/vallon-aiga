@@ -1,0 +1,65 @@
+header {
+  background: var(--color-surface-soft);
+}
+
+header .container {
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header img {
+  height: 130px;
+}
+
+header h2 {
+  font-size: 1.7rem;
+  border-bottom: 3px solid var(--color-brand);
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+header nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: flex-end;
+}
+
+header nav a {
+  position: relative;
+  text-decoration: none; /* enlève tout soulignement par défaut */
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -6px; /* ou -8px selon ton goût */
+  left: 50%;
+  background: var(--text-main);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+  width: 100%;  /* apparition animée */
+}
+
+/* Cibler le dernier élément du menu (L'Association) pour le distinguer */
+header nav ul li:last-child a {
+    color: #1E6B8C; /* Le bleu de la charte Kpsens */
+    font-weight: 700; /* Un peu plus gras pour l'appel visuel */
+}
+
+header nav ul li:last-child a::after {
+    background: #1E6B8C; /* Le soulignement en bleu aussi */
+}

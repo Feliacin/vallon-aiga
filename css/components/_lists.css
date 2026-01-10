@@ -1,0 +1,19 @@
+/* Liste à puces stylisée */
+.custom-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-gutter) 0;
+}
+
+.custom-list li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.custom-list li::before {
+  content: '🌿'; /* Petite icône nature */
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
