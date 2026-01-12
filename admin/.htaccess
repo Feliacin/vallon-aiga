@@ -1,0 +1,4 @@
+AuthName "Acces Reserve au Personnel"
+AuthType Basic
+AuthUserFile "C:/laragon/www/vallon-aiga/admin/.htpasswd"
+Require valid-user

@@ -2,7 +2,7 @@ import os
 
 # --- CONFIGURATION ---
 # Extensions à récupérer
-EXTENSIONS_CIBLES = ['.js', '.css', '.html']
+EXTENSIONS_CIBLES = ['.css']
 
 # Dossiers à ignorer (pour ne pas scanner node_modules, etc.)
 DOSSIERS_A_IGNORER = {'node_modules', '.git', '.vscode', 'dist', 'build', 'coverage', '__pycache__'}
