@@ -53,13 +53,3 @@ header nav a::after {
 header nav a:hover::after {
   width: 100%;  /* apparition animée */
 }
-
-/* Cibler le dernier élément du menu (L'Association) pour le distinguer */
-header nav ul li:last-child a {
-    color: #1E6B8C; /* Le bleu de la charte Kpsens */
-    font-weight: 700; /* Un peu plus gras pour l'appel visuel */
-}
-
-header nav ul li:last-child a::after {
-    background: #1E6B8C; /* Le soulignement en bleu aussi */
-}

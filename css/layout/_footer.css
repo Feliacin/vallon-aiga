@@ -32,7 +32,7 @@ footer a:hover {
   align-items: center;
   font-size: 0.95rem;
   gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
 }
 
 .footer-column .contact-item i {
@@ -58,7 +58,7 @@ footer a:hover {
 .social-links {
   display: flex;
   gap: var(--space-sm);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
 .social-links a {
@@ -88,7 +88,7 @@ footer a:hover {
   display: flex;
   gap: var(--space-md);
   justify-content: center;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
 .access-icon {
@@ -106,7 +106,7 @@ footer a:hover {
 .access-title {
   color: var(--color-surface-soft);
   font-size: 1.1rem;
-  margin: var(--space-gutter) 0 var(--space-xs);
+  margin: var(--space-sm) 0 var(--space-xs);
   font-weight: 500;
 }
 
@@ -132,19 +132,19 @@ footer a:hover {
 }
 
 .cta-text {
+  margin-top: auto;
   line-height: 1.6;
   font-size: 0.95rem;
   opacity: 0.9;
 }
 
 .cta-column a {
-  text-decoration: none;
   display: inline-block;
   padding: var(--space-sm);
-  cursor: pointer;
 }
 
 .cta-title {
+  margin-bottom: auto;
   font-size: 2.5rem;
   font-weight: 300;
   color: var(--color-surface-soft);
@@ -182,6 +182,20 @@ footer a:hover {
   width: 100%; /* Le trait se dessine jusqu'à 100% de la largeur */
 }
 
+.legal-signature {
+    margin-top: auto; /* Pousse l'élément en bas */
+    font-size: 0.75rem; /* Plus petit que le reste du texte (0.95rem habituellement) */
+    opacity: 0.5; /* Très discret (transparence) */
+}
+
+.legal-signature .separator {
+    margin: 8px; /* Espace autour du petit point */
+}
+
+.legal-signature a {
+    padding: var(--space-sm) 0;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   footer .container {
@@ -196,4 +210,10 @@ footer a:hover {
   .cta-title {
     font-size: 1.5rem;
   }
+
+  .legal-signature {
+    padding-top: 20px;
+    text-align: center;
+    width: 100%;
+}
 }

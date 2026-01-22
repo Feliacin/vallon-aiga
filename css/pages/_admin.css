@@ -290,12 +290,6 @@
     color: var(--color-brand-dark); 
 }
 
-.header-text small { 
-    color: var(--text-muted); 
-    display: block; 
-    margin-top: 2px; 
-}
-
 .icon-circle {
     width: 45px; 
     height: 45px; 
@@ -322,8 +316,9 @@
     opacity: 1;
 }
 
-.builder-content { 
-    padding: 30px; 
+/* Conteneur principal sans padding interne pour coller aux bords */
+.builder-content {
+    padding: 0 !important; /* On supprime le padding de la carte parente */
 }
 
 /* --- Composants Internes --- */
@@ -388,85 +383,6 @@
     font-size: 0.85rem; 
     padding-left: 10px; 
     border-left: 2px solid #eee; 
-}
-
-/* --- Cartes des questions (Field Card) --- */
-.field-card {
-    background: transparent;
-    border: none;
-    border-bottom: 1px dashed #e2e8f0;
-    padding: 20px 0;
-    margin-bottom: 0;
-    position: relative;
-    box-shadow: none;
-}
-
-.field-card:last-child {
-    border-bottom: none;
-}
-
-.field-card:hover {
-    background: linear-gradient(to right, transparent, #fafafa, transparent);
-}
-
-.form-row { 
-    display: grid; 
-    grid-template-columns: 2fr 1fr; 
-    gap: 15px; 
-    align-items: start; 
-}
-
-/* --- Boutons d'action --- */
-.btn-add-pill {
-    background: white; 
-    border: 1px solid #e2e8f0; 
-    color: var(--color-brand);
-    padding: 6px 15px; 
-    border-radius: 20px; 
-    font-size: 0.8rem; 
-    font-weight: 600;
-    cursor: pointer; 
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-    transition: all 0.2s;
-}
-
-.btn-add-pill:hover { 
-    background: var(--color-brand); 
-    color: white; 
-    border-color: var(--color-brand); 
-}
-
-.actions-group { 
-    display: flex; 
-    gap: 4px; 
-}
-
-.btn-icon {
-    background: white; 
-    border: 1px solid #e2e8f0; 
-    color: #64748b;
-    width: 32px; 
-    height: 32px; 
-    border-radius: 6px; 
-    cursor: pointer;
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    transition: all 0.2s;
-}
-
-.btn-icon:hover { 
-    color: var(--color-brand); 
-    border-color: var(--color-brand); 
-    background: #f0fdf4; 
-}
-
-.btn-icon.delete:hover { 
-    color: var(--danger); 
-    border-color: var(--danger); 
-    background: #fef2f2; 
 }
 
 
@@ -558,4 +474,165 @@ input:checked + .slider:before {
     font-size: 0.8rem; 
     color: var(--text-muted); 
     font-weight: 600; 
+}
+
+/* Conteneur principal */
+.fields-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Plus d'espace entre les éléments */
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Chaque ligne (anciennement card) */
+.field-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 15px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.2s;
+}
+
+.field-row:hover {
+    background-color: #f8fafc;
+}
+
+/* Spécificités pour les types "header" et "info" */
+
+.field-row.type-header, 
+.field-row.type-info {
+    background: var(--color-surface-pale);
+    padding: 4px 15px; /* Très fin verticalement */
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.field-row.type-header input {
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #475569;
+    letter-spacing: 0.05em;
+    border: none !important;
+    background: transparent;
+}
+
+/* Spécificités pour le texte d'info */
+.field-row.type-info input[type="text"] {
+    color: #64748b; /* Gris texte plus doux */
+    font-style: italic; /* Distinction visuelle : l'info est en italique */
+    border: none !important;
+    background: transparent;
+}
+
+/* Inputs minimalistes */
+.field-row input[type="text"] {
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: transparent;
+}
+
+.field-row input[type="text"]:focus,
+.field-row input[type="text"]:hover {
+    background: #fff;
+    border-color: #cbd5e1;
+}
+
+.field-row:last-child {
+    border-bottom: none;
+}
+
+/* Badge de type discret */
+.type-indicator {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #94a3b8;
+    width: 80px; /* Largeur fixe pour aligner la suite */
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Actions alignées à droite */
+.row-actions {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.btn-icon-sm {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-icon-sm:hover {
+    color: var(--color-brand);
+}
+
+.btn-icon-sm.delete:hover {
+    color: #ef4444;
+}
+
+/* Barre d'outils en bas */
+.builder-toolbar {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.toolbar-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.btn-tool {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #475569;
+}
+
+.btn-tool:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Bouton totalement transparent par défaut */
+.btn-minimal-req {
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    color: #e2e8f0; /* Très discret, se fond dans le fond */
+    transition: color 0.2s ease;
+}
+
+/* Au survol, on montre qu'on peut interagir */
+.btn-minimal-req:hover {
+    color: #94a3b8;
+}
+
+/* État actif : l'astérisque devient visible mais reste fin */
+.btn-minimal-req.is-active {
+    color: #ef4444; /* Gris soutenu ou votre vert de marque */
 }

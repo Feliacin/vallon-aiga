@@ -1,3 +1,5 @@
+// 1. GESTION DE L'AFFICHAGE (Show/Hide)
+
 function toggleEditor(isChecked) {
     const wrapper = document.getElementById('form-editor-wrapper');
     // On retire la gestion de 'form-disabled-msg' car on l'a supprimé du HTML pour épurer
@@ -10,152 +12,177 @@ function toggleEditor(isChecked) {
         wrapper.classList.remove('open');
     }
 }
-    // 1. GESTION DE L'AFFICHAGE (Show/Hide)
+
+// Initialisation au chargement de la page
+document.addEventListener('DOMContentLoaded', () => {
+    const checkbox = document.getElementById('toggleFormBuilder');
+    if(checkbox) toggleEditor(checkbox.checked);
+});
 
 
-    // Initialisation au chargement de la page
-    document.addEventListener('DOMContentLoaded', () => {
-        const checkbox = document.getElementById('toggleFormBuilder');
-        if(checkbox) toggleEditor(checkbox.checked);
-    });
-
-
-    // 2. MOTEUR DU FORM BUILDER
-    let config = { accommodation: [], catering: [] };
+// 2. MOTEUR DU FORM BUILDER
+// Initialisation avec les champs de contact par défaut
+let config = [
+    { label: "Contact", type: "header", required: false },
+    { label: "Prénom", type: "open", required: true },
+    { label: "Nom", type: "open", required: true },
+    { label: "E-mail", type: "open", required: true },
+    { label: "Téléphone", type: "open", required: true }
+];
     
-    // On récupère la variable globale définie dans index.php
-    const rawData = (typeof SERVER_EVENT_CONFIG !== 'undefined') ? SERVER_EVENT_CONFIG : '';
+// 2. Récupération des données existantes
+const rawData = (typeof SERVER_EVENT_CONFIG !== 'undefined') ? SERVER_EVENT_CONFIG : '';
 
-    try {
-        if (rawData && rawData !== 'null') {
-            const parsed = JSON.parse(rawData);
-            // Compatibilité ancienne version (si c'était un tableau simple)
-            config = Array.isArray(parsed) ? { accommodation: parsed, catering: [] } : parsed;
+try {
+    if (rawData && rawData !== 'null' && rawData.trim() !== '') {
+        const parsed = JSON.parse(rawData);
+        if (parsed) {
+            config = parsed;
         }
-    } catch(e) {
-        console.log("Configuration vide ou invalide, initialisation par défaut.");
     }
+} catch(e) {
+    console.error("Erreur de parsing config:", e);
+}
 
-    function renderAll() {
-        renderSection('accommodation');
-        renderSection('catering');
-        updateHiddenInput();
-    }
+function renderAll() {
+    const container = document.getElementById('fields-container');
+    if (!container) return;
+    container.innerHTML = '';
 
-    function renderSection(section) {
-        const container = document.getElementById(`container-${section}`);
-        const emptyMsg = document.getElementById(`empty-${section}`);
-        const items = config[section];
+    config.forEach((field, index) => {
+        const row = document.createElement('div');
+        row.className = `field-row type-${field.type}`;
+        row.dataset.index = index; // Stocker l'index pour savoir quoi déplacer
 
-        container.innerHTML = '';
-        emptyMsg.style.display = items.length === 0 ? 'block' : 'none';
+        // Événements pour le Drag & Drop
+        row.ondragover = (e) => e.preventDefault(); // Autorise le dépôt
+        row.ondrop = (e) => {
+            e.preventDefault();
+            const oldIndex = e.dataTransfer.getData('text/plain');
+            const newIndex = index;
+            handleDrop(parseInt(oldIndex), newIndex);
+        };
+        
+        const isOptionsType = (field.type === 'radio' || field.type === 'checkbox');
+        const isHeader = field.type === 'header';
 
-        items.forEach((field, index) => {
-            const card = document.createElement('div');
-            card.className = 'field-card';
-            
-            const showOptions = (field.type === 'radio' || field.type === 'checkbox');
-            // Placeholder dynamique selon le type
-            let placeholder = 'Intitulé de la question (ex: Régime spécial)';
-            if (field.type === 'info') placeholder = 'Texte à afficher (ex: Le repas est servi à 20h)';
+        row.innerHTML = `
+            <div class="drag-handle" draggable="true" title="Déplacer" style="cursor: grab;">☰</div>
+            <div class="type-indicator">
+                <span>${getName(field.type)}</span>
+            </div>
 
-            card.innerHTML = `
-                <div style="display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;">
-                    <div class="toggle-wrapper" onclick="toggleRequired('${section}', ${index})">
-                        <input type="checkbox" ${field.required ? 'checked' : ''} style="display:none;">
-                        <div class="toggle-switch"></div>
-                        <span class="toggle-label">${field.required ? 'Obligatoire' : 'Facultatif'}</span>
-                    </div>
+            <div style="flex: 2; display: flex; align-items: center; gap: 10px;">
+                <input type="text" 
+                       style="width: 100%;"
+                       value="${field.label}" 
+                       oninput="updateData(${index}, 'label', this.value)" 
+                       placeholder="${getPlaceholder(field.type)}">
+            </div>
 
-                    <div class="actions-group">
-                        <button type="button" class="btn-icon" onclick="moveField('${section}', ${index}, -1)" title="Monter">
-                            <i class="fas fa-arrow-up"></i>
-                        </button>
-                        <button type="button" class="btn-icon" onclick="moveField('${section}', ${index}, 1)" title="Descendre">
-                            <i class="fas fa-arrow-down"></i>
-                        </button>
-                        <button type="button" class="btn-icon delete" onclick="removeField('${section}', ${index})" title="Supprimer">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
+            ${isOptionsType ? `
+                <div style="flex: 1.5;">
+                    <input type="text" 
+                           style="font-size: 0.8rem; color: #64748b; font-style: italic;"
+                           value="${field.options || ''}" 
+                           oninput="updateData(${index}, 'options', this.value)"
+                           placeholder="Options: Oui, Non...">
                 </div>
+            ` : ''}
 
-                <div class="form-row">
-                    <div>
-                        <input type="text"
-                               value="${field.label}" 
-                               oninput="updateData('${section}', ${index}, 'label', this.value)" 
-                               placeholder="${placeholder}">
-                               
-                        ${showOptions ? `
-                            <div style="margin-top:10px;">
-                                <input type="text"
-                                    style="background:#fafafa; font-size:0.9em; border:1px dashed #ccc;"
-                                    value="${field.options || ''}" 
-                                    oninput="updateData('${section}', ${index}, 'options', this.value)"
-                                    placeholder="Options séparées par des virgules (ex: Oui, Non, Peut-être)">
-                            </div>
-                        ` : ''}
-                    </div>
-
-                    <div>
-                        <select onchange="changeType('${section}', ${index}, this.value)">
-                            <option value="open" ${field.type === 'open' ? 'selected' : ''}>✍️ Question ouverte</option>
-                            <option value="radio" ${field.type === 'radio' ? 'selected' : ''}>🔘 Choix unique</option>
-                            <option value="checkbox" ${field.type === 'checkbox' ? 'selected' : ''}>☑️ Choix multiples</option>
-                            <option value="info" ${field.type === 'info' ? 'selected' : ''}>ℹ️ Texte informatif</option>
-                        </select>
-                    </div>
+            ${!isHeader && field.type !== 'info' ? `
+                <div style="width: 40px; text-align: center;">
+                    <button type="button" 
+                            class="btn-minimal-req ${field.required ? 'is-active' : ''}" 
+                            onclick="toggleRequired(${index}, this)" 
+                            title="Rendre obligatoire">
+                        <i class="fas fa-asterisk"></i>
+                    </button>
                 </div>
-            `;
-            container.appendChild(card);
+            ` : '<div style="width: 40px;"></div>'}
+
+                        <div class="row-actions">
+                            <button type="button" class="btn-icon-sm delete" onclick="removeField(${index})" title="Supprimer"><i class="fas fa-times"></i></button>
+                        </div>
+        `;
+        container.appendChild(row);
+
+        const handle = row.querySelector('.drag-handle');
+
+        handle.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', index);
+
+        // Image de drag = la ligne entière (au lieu du handle)
+        const r = row.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        e.dataTransfer.setDragImage(row, x, y);
+
+        e.stopPropagation();
         });
-    }
+    });
+  
+updateHiddenInput();
+}
+
+// Helpers pour le rendu
+function handleDrop(oldIndex, newIndex) {
+    if (oldIndex === newIndex) return;
+    
+    // On extrait l'élément déplacé
+    const movedItem = config.splice(oldIndex, 1)[0];
+    // On l'insère à sa nouvelle position
+    config.splice(newIndex, 0, movedItem);
+    
+    renderAll();
+}
+
+function getName(type) {
+    const labels = {
+        'header': 'Section',
+        'info': 'Note',
+        'open': 'Question',
+        'radio': 'Unique',
+        'checkbox': 'Multi'
+    };
+    return labels[type] || type;
+}
+
+function getPlaceholder(type) {
+    if (type === 'header') return "Titre de la section...";
+    if (type === 'info') return "Texte informatif ou consigne...";
+    return "Votre question...";
+}
 
     // --- ACTIONS DONNÉES ---
 
-    function updateData(section, index, key, value) {
-        config[section][index][key] = value;
-        updateHiddenInput();
-    }
+function updateData(index, key, value) {
+    config[index][key] = value;
+    updateHiddenInput();
+}
 
-    function changeType(section, index, newType) {
-        config[section][index].type = newType;
-        // Reset options si pas nécessaire
-        if (newType === 'open' || newType === 'info') {
-            config[section][index].options = "";
-        }
-        renderAll();
-    }
+function toggleRequired(index, btn) {
+    config[index].required = !config[index].required;
+    updateHiddenInput();
+    if (btn) btn.classList.toggle('is-active', config[index].required);
+}
 
-    function toggleRequired(section, index) {
-        config[section][index].required = !config[section][index].required;
-        renderAll();
-    }
-
-    function addField(section) {
-        config[section].push({ label: "", type: "open", options: "", required: false });
-        renderAll();
-    }
-
-    function removeField(section, index) {
-        if(confirm('Supprimer ce champ ?')) {
-            config[section].splice(index, 1);
-            renderAll();
-        }
-    }
-
-    function moveField(section, index, dir) {
-        const newIndex = index + dir;
-        if (newIndex >= 0 && newIndex < config[section].length) {
-            [config[section][index], config[section][newIndex]] = [config[section][newIndex], config[section][index]];
-            renderAll();
-        }
-    }
-
-    function updateHiddenInput() {
-        document.getElementById('form_config_input').value = JSON.stringify(config);
-    }
-
-    // Lancement initial
+function addField(type) {
+    config.push({ label: "", type: type, required: false, options: "" });
     renderAll();
+}
+
+function removeField(index) {
+    if(confirm('Supprimer cet élément ?')) {
+        config.splice(index, 1);
+        renderAll();
+    }
+}
+
+function updateHiddenInput() {
+    const input = document.getElementById('form_config_input');
+    if(input) input.value = JSON.stringify(config);
+}
+
+// Lancement initial
+renderAll();

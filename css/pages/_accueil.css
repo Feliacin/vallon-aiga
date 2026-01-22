@@ -1,0 +1,56 @@
+.back-to-roots-container {
+    text-align: center;
+    margin: var(--space-sm) auto var(--space-lg); /* Un peu plus d'espace pour que ça respire */
+}
+
+.whimsical-portal-link {
+    display: inline-flex; /* Pour aligner icône - texte - icône */
+    align-items: center; /* Centrage vertical parfait */
+    text-decoration: none;
+    transition: all 0.5s ease;
+    gap: 15px; /* Espace entre les éléments */
+    padding: 10px; /* Zone de clic un peu plus large */
+}
+
+/* --- LE TEXTE CENTRAL --- */
+.portal-text {
+    font-family: var(--font-artistic); /* Police Ephesis */
+    font-size: 2.5rem; /* Assez grand et majestueux */
+    color: var(--color-brand); /* Votre beige/vert doux */
+    transition: all 0.5s ease;
+    /* Petit effet d'ombre portée subtile pour détacher le texte */
+    text-shadow: 0 2px 5px rgba(255,255,255,0.5);
+}
+
+/* --- LES ICÔNES (PILIERS DU PORTAIL) --- */
+.portal-icon {
+    font-size: 1.4rem; /* Taille des "feuilles" */
+    color: var(--color-brand);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); /* Transition avec un petit rebond sympa */
+}
+
+/* L'ASTUCE MIROIR : on retourne l'icône de droite horizontalement */
+.right-icon {
+    margin-left: 5px;
+    transform: scaleX(-1);
+}
+
+
+/* --- L'EFFET "OUVERTURE" AU SURVOL --- */
+
+/* Quand on survole le lien global... */
+.whimsical-portal-link:hover .portal-text {
+    letter-spacing: 2px; /* Les lettres s'écartent légèrement */
+}
+
+/* Animation spécifique de l'icône GAUCHE au survol */
+.whimsical-portal-link:hover .left-icon {
+    /* Elle s'écarte vers la gauche et tourne un peu */
+    transform: translateX(-10px) rotate(-15deg) scale(1.1);
+}
+
+/* Animation spécifique de l'icône DROITE au survol */
+.whimsical-portal-link:hover .right-icon {
+    /* Elle s'écarte vers la droite, tourne dans l'autre sens, tout en gardant l'effet miroir (scaleX-1) */
+    transform: translateX(10px) scaleX(-1) rotate(-15deg) scale(1.1);
+}

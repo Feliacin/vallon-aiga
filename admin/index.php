@@ -26,8 +26,9 @@ if (isset($_GET['edit'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administration - Vallon d'Aïga</title>
+    <title>Administration</title>
     
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,82 +121,63 @@ if (isset($_GET['edit'])) {
                         
                     </div>
 
-<div class="admin-card form-builder-card">
-    
-    <div class="card-header toggle-header">
-        <div class="header-text">
-            <div class="icon-circle">
-                <i class="fas fa-clipboard-list"></i>
-            </div>
-            <div>
-                <h3>Formulaire de réservation</h3>
-                <small>Collecter les choix des participants (repas, nuitées...)</small>
-            </div>
-        </div>
+                    <div class="admin-card form-builder-card" style="margin-top: 25px;">
+                        
+                        <div class="card-header toggle-header">
+                            <div class="header-text">
+                                <div class="icon-circle">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <div>
+                                    <h3>Formulaire de réservation</h3>
+                                </div>
+                            </div>
 
-        <label class="switch">
-            <input type="checkbox" 
-                   id="toggleFormBuilder" 
-                   name="has_form" 
-                   value="1" 
-                   <?= !empty($currentEvent['form_config']) ? 'checked' : '' ?>
-                   onchange="toggleEditor(this.checked)">
-            <span class="slider round"></span>
-        </label>
-    </div>
+                            <label class="switch">
+                                <input type="checkbox" 
+                                    id="toggleFormBuilder" 
+                                    name="has_form" 
+                                    value="1" 
+                                    <?= !empty($currentEvent['form_config']) ? 'checked' : '' ?>
+                                    onchange="toggleEditor(this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
 
-    <div id="form-editor-wrapper" class="anim-panel">
-        <div class="card-body builder-content">
-            
-            <div class="section-static">
-                <h4 class="section-title"><i class="fas fa-user-circle"></i> Identité & Contact (Automatique)</h4>
-                <div class="form-grid-4">
-                    <div class="fake-input">Nom</div>
-                    <div class="fake-input">Prénom</div>
-                    <div class="fake-input">Email</div>
-                    <div class="fake-input">Téléphone</div>
-                </div>
-            </div>
+                        <div id="form-editor-wrapper" class="anim-panel">
+                        <div class="card-body builder-content">
+                            
+                            <div id="fields-container" class="fields-list"></div>
 
-            <div class="divider"></div>
+                            <div class="builder-toolbar">
+                                <span class="toolbar-label">Ajouter un élément :</span>
+                                <div class="btns-group">
+                                    <button type="button" class="btn-tool" onclick="addField('header')">
+                                        <i class="fas fa-heading"></i> Section
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('open')">
+                                        <i class="fas fa-comments"></i> Question
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('radio')">
+                                        <i class="fas fa-dot-circle"></i> Choix unique
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('checkbox')">
+                                        <i class="fas fa-check-square"></i> Choix multiples
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('info')">
+                                        <i class="fas fa-info-circle"></i> Note
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-            <div class="section-dynamic">
-                <div class="section-header">
-                    <h4><i class="fas fa-bed"></i> Hébergement</h4>
-                    <button type="button" class="btn-add-pill" onclick="addField('accommodation')">
-                        <i class="fas fa-plus"></i> Ajouter une question
-                    </button>
-                </div>
-                <div id="container-accommodation"></div>
-                <div id="empty-accommodation" class="empty-state-micro">
-                    Pas de questions hébergement configurées.
-                </div>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="section-dynamic">
-                <div class="section-header">
-                    <h4><i class="fas fa-utensils"></i> Restauration</h4>
-                    <button type="button" class="btn-add-pill" onclick="addField('catering')">
-                        <i class="fas fa-plus"></i> Ajouter une question
-                    </button>
-                </div>
-                <div id="container-catering"></div>
-                <div id="empty-catering" class="empty-state-micro">
-                    Pas de questions restauration configurées.
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <input type="hidden" name="form_config" id="form_config_input">
-</div>
+                        <input type="hidden" name="form_config" id="form_config_input">
+                    </div>
 
 
                     <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 2rem; padding-top: 20px; border-top: 1px solid #eee;">
-                        <button type="submit" name="submit_action" value="draft" class="btn-ghost" style="border:1px dashed #ccc; color:#666;">
+                        <button type="submit" name="submit_action" value="draft" class="btn-ghost" style="border:1px dashed #ccc;">
                             <i class="fas fa-save"></i> Sauvegarder en brouillon
                         </button>
                         <button type="submit" name="submit_action" value="publish" class="btn-ghost" style="background-color:var(--color-brand); color:white; box-shadow: 0 4px 14px rgba(15, 102, 47, 0.3);">
@@ -263,7 +245,7 @@ if (isset($_GET['edit'])) {
                                 <a href="?edit=<?= $event['id'] ?>#formulaire" class="btn-delete" style="color:var(--color-brand); border-color:var(--color-surface-soft);">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a href="?delete=<?= $event['id'] ?>" class="btn-delete" onclick="return confirm('Supprimer définitivement ?')">
+                                <a href="actions.php?delete=<?= $event['id'] ?>" class="btn-delete" onclick="return confirm('Supprimer définitivement ?')">
                                     <i class="fas fa-trash"></i>
                                 </a>
                             </td>
@@ -284,7 +266,9 @@ if (isset($_GET['edit'])) {
         </div>
 
     </div>
-
+    <script>
+        const SERVER_EVENT_CONFIG = <?= json_encode($currentEvent['form_config'] ?? '') ?>;
+    </script>
     <script src="../js/admin.js"></script>
 </body>
 </html>

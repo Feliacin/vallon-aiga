@@ -139,5 +139,46 @@
     <script src="js/aos.js"></script>
     <script src="data/events-data.js"></script>
     <script src="js/events-script.js"></script>
+        <script>
+        // On vérifie si "status=success" est dans l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        if (urlParams.get('status') === 'success') {
+            // Création d'une notification élégante
+            const alertBox = document.createElement('div');
+            alertBox.style.cssText = `
+                position: fixed; top: 20px; right: 20px; 
+                background: #2d5c38; color: white; 
+                padding: 20px 30px; border-radius: 8px; 
+                z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                font-family: 'Sora', sans-serif;
+                animation: slideIn 0.5s ease-out;
+            `;
+            alertBox.innerHTML = `
+                <div style="display:flex; align-items:center; gap:15px;">
+                    <i class="fas fa-check-circle" style="font-size: 1.5rem;"></i>
+                    <div>
+                        <strong style="display:block;">Inscription réussie !</strong>
+                        <span style="font-size: 0.9rem; opacity: 0.9;">Nous avons bien reçu vos informations.</span>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(alertBox);
+
+            // On la fait disparaître après 5 secondes
+            setTimeout(() => {
+                alertBox.style.opacity = '0';
+                alertBox.style.transition = 'opacity 1s';
+                setTimeout(() => alertBox.remove(), 1000);
+            }, 5000);
+        }
+    </script>
+
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
 </body>
 </html>

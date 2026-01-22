@@ -1,11 +1,12 @@
 === ARBORESCENCE DU PROJET ===
 . (Racine)
 ├── admin/
-│   ├── forms.php
+│   ├── actions.php
 │   └── index.php
 ├── api/
 │   ├── db.php
-│   └── get-events.php
+│   ├── get-events.php
+│   └── traitement-inscriptions.php
 ├── assets/
 │   ├── docs/
 │   ├── images/
@@ -40,9 +41,8 @@
 │   │   ├── _evenements.css
 │   │   └── _services.css
 │   └── style.css
-├── data/
-│   └── events-data.js
 ├── js/
+│   ├── admin.js
 │   ├── aos.js
 │   ├── events-script.js
 │   └── ninja-logo.js
@@ -51,6 +51,7 @@
 ├── ethique.html
 ├── evenements.html
 ├── index.html
+├── inscription.php
 ├── intro.html
 ├── kpsens.html
 └── services.html
@@ -1255,6 +1256,118 @@ CHEMIN : index.html
 </html>
 
 ==================================================
+CHEMIN : inscription.php
+==================================================
+<?php
+require 'api/db.php'; // Ajustez le chemin selon votre structure
+
+// 1. Récupération de l'événement
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+$stmt = $pdo->prepare("SELECT * FROM evenements WHERE id = ?");
+$stmt->execute([$id]);
+$event = $stmt->fetch();
+
+if (!$event || empty($event['form_config'])) {
+    die("Événement non trouvé ou aucun formulaire disponible.");
+}
+
+$formConfig = json_decode($event['form_config'], true);
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription - <?= htmlspecialchars($event['title']) ?></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css"> <style>
+        .registration-container { max-width: 600px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .event-header { text-align: center; margin-bottom: 30px; }
+        .form-section-title { margin-top: 25px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid var(--color-brand, #0f662f); color: var(--color-brand); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input[type="text"], .form-group input[type="email"], .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+        .option-group { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; cursor: pointer; }
+        .info-note { font-style: italic; color: #666; background: #f9f9f9; padding: 10px; border-left: 3px solid #ccc; }
+        .btn-submit { background: #0f662f; color: white; border: none; padding: 15px 30px; border-radius: 8px; width: 100%; cursor: pointer; font-size: 1rem; font-weight: 600; transition: 0.3s; }
+        .btn-submit:hover { background: #0a4d23; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="registration-container">
+    <div class="event-header">
+        <h1>Inscription</h1>
+        <h2><?= htmlspecialchars($event['title']) ?></h2>
+        <p><?= htmlspecialchars($event['summary']) ?></p>
+    </div>
+
+    <?php if (isset($_GET['status']) && $_GET['status'] === 'success'): ?>
+        <div class="alert success" style="background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <i class="fas fa-check-circle"></i> Votre inscription a bien été enregistrée ! Un email de confirmation vous a été envoyé.
+        </div>
+    <?php endif; ?>
+
+    <form action="traitement-inscription.php" method="POST">
+        <input type="hidden" name="event_id" value="<?= $id ?>">
+
+        <?php foreach ($formConfig as $index => $field): 
+            $fieldId = "field_" . $index;
+            $required = $field['required'] ? 'required' : '';
+        ?>
+
+            <div class="form-group">
+                <?php switch ($field['type']):
+                    case 'header': ?>
+                        <h3 class="form-section-title"><?= htmlspecialchars($field['label']) ?></h3>
+                        <?php break;
+
+                    case 'info': ?>
+                        <p class="info-note"><?= htmlspecialchars($field['label']) ?></p>
+                        <?php break;
+
+                    case 'open': ?>
+                        <label for="<?= $fieldId ?>"><?= htmlspecialchars($field['label']) ?> <?= $field['required'] ? '*' : '' ?></label>
+                        <input type="text" id="<?= $fieldId ?>" name="<?= $fieldId ?>" <?= $required ?>>
+                        <?php break;
+
+                    case 'radio': ?>
+                        <label><?= htmlspecialchars($field['label']) ?> <?= $field['required'] ? '*' : '' ?></label>
+                        <?php 
+                        $options = explode(',', $field['options']);
+                        foreach ($options as $opt): $opt = trim($opt); ?>
+                            <label class="option-group">
+                                <input type="radio" name="<?= $fieldId ?>" value="<?= htmlspecialchars($opt) ?>" <?= $required ?>>
+                                <?= htmlspecialchars($opt) ?>
+                            </label>
+                        <?php endforeach; ?>
+                        <?php break;
+
+                    case 'checkbox': ?>
+                        <label><?= htmlspecialchars($field['label']) ?> <?= $field['required'] ? '*' : '' ?></label>
+                        <?php 
+                        $options = explode(',', $field['options']);
+                        foreach ($options as $opt): $opt = trim($opt); ?>
+                            <label class="option-group">
+                                <input type="checkbox" name="<?= $fieldId ?>[]" value="<?= htmlspecialchars($opt) ?>">
+                                <?= htmlspecialchars($opt) ?>
+                            </label>
+                        <?php endforeach; ?>
+                        <?php break;
+                endswitch; ?>
+            </div>
+
+        <?php endforeach; ?>
+
+        <button type="submit" class="btn-submit">Valider mon inscription</button>
+    </form>
+</div>
+
+</body>
+</html>
+
+==================================================
 CHEMIN : intro.html
 ==================================================
 <!DOCTYPE html>
@@ -1719,94 +1832,74 @@ CHEMIN : services.html
 </html>
 
 ==================================================
-CHEMIN : admin\forms.php
+CHEMIN : admin\actions.php
 ==================================================
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configuration des Inscriptions - Admin</title>
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-<div class="admin-card">
-    <div class="card-header">
-        <h2>Configuration des Inscriptions</h2>
-    </div>
-    <div class="card-body">
-        
-        <div id="form-builder-container">
-            </div>
+<?php
+session_start(); // On garde la session pour les messages flash (succès/erreur)
+require '../api/db.php';
 
-        <button type="button" class="btn-ghost" onclick="addField()">
-            + Ajouter un champ
-        </button>
+// --- LOGIQUE DE SUPPRESSION (GET) ---
+if (isset($_GET['delete'])) {
+    $id = (int)$_GET['delete'];
 
-        <input type="hidden" name="form_config" id="form_config_input">
-    </div>
-</div>
-
-<script>
-    // Structure simple pour stocker les champs
-    let fields = []; 
-    // Si modification, charger le JSON existant ici : fields = <?php echo $event['form_config'] ?: '[]'; ?>;
-
-    function renderFields() {
-        const container = document.getElementById('form-builder-container');
-        container.innerHTML = '';
-        
-        fields.forEach((field, index) => {
-            container.innerHTML += `
-                <div class="alert" style="background:var(--bg-body); border:1px solid #ddd; display:block;">
-                    <div class="form-grid">
-                        <div>
-                            <label>Libellé de la question</label>
-                            <input type="text" value="${field.label}" onchange="updateField(${index}, 'label', this.value)" placeholder="Ex: Votre régime alimentaire">
-                        </div>
-                        <div>
-                            <label>Type de réponse</label>
-                            <select onchange="updateField(${index}, 'type', this.value)">
-                                <option value="text" ${field.type === 'text' ? 'selected' : ''}>Texte court</option>
-                                <option value="email" ${field.type === 'email' ? 'selected' : ''}>Email</option>
-                                <option value="textarea" ${field.type === 'textarea' ? 'selected' : ''}>Texte long</option>
-                                <option value="select" ${field.type === 'select' ? 'selected' : ''}>Menu déroulant</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div style="text-align:right; margin-top:10px;">
-                        <button type="button" class="btn-delete" onclick="removeField(${index})">Supprimer ce champ</button>
-                    </div>
-                </div>
-            `;
-        });
-        updateHiddenInput();
-    }
-
-    function addField() {
-        fields.push({ label: "", type: "text" }); // Structure par défaut
-        renderFields();
-    }
-
-    function updateField(index, key, value) {
-        fields[index][key] = value;
-        updateHiddenInput();
-    }
-
-    function removeField(index) {
-        fields.splice(index, 1);
-        renderFields();
-    }
-
-    function updateHiddenInput() {
-        document.getElementById('form_config_input').value = JSON.stringify(fields);
-    }
+    // 1. Récupérer l'image pour la supprimer du dossier
+    $stmt = $pdo->prepare("SELECT image_path FROM evenements WHERE id = ?");
+    $stmt->execute([$id]);
+    $eventToDelete = $stmt->fetch();
     
-    // Initialisation
-    renderFields();
-</script>
-</body>
-</html>
+    if ($eventToDelete && !empty($eventToDelete['image_path'])) {
+        $fullPath = '../' . $eventToDelete['image_path'];
+        if (file_exists($fullPath)) {
+            unlink($fullPath);
+        }
+    }
+
+    // 2. Supprimer de la BDD
+    $pdo->prepare("DELETE FROM evenements WHERE id = ?")->execute([$id]);
+    
+    header("Location: index.php?msg=deleted");
+    exit;
+}
+
+// --- LOGIQUE D'AJOUT / MODIFICATION (POST) ---
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $isUpdate = !empty($_POST['event_id']);
+    $status = $_POST['submit_action'] === 'draft' ? 'brouillon' : 'publie';
+    $imagePath = $_POST['current_image'] ?? ''; 
+    $formConfig = isset($_POST['has_form']) ? ($_POST['form_config'] ?? null) : null;
+    
+    // Upload Image
+    if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === 0) {
+        $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+        // Sécurité basique sur l'extension
+        if(in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
+            $newName = uniqid('evt_') . '.' . $ext;
+            if (move_uploaded_file($_FILES['image_file']['tmp_name'], '../assets/uploads/' . $newName)) {
+                if (!empty($imagePath) && file_exists('../' . $imagePath)) unlink('../' . $imagePath);
+                $imagePath = 'assets/uploads/' . $newName;
+            }
+        }
+    }
+
+    try {
+        if ($isUpdate) {
+            $sql = "UPDATE evenements SET title=?, start_date=?, end_date=?, image_path=?, summary=?, description=?, status=?, form_config=? WHERE id=?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig, $_POST['event_id']]);
+            $msg = "success|Événement mis à jour";
+        } else {
+            $sql = "INSERT INTO evenements (title, start_date, end_date, image_path, summary, description, status, form_config) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig]);
+            $msg = "success|Événement créé";
+        }
+    } catch (Exception $e) {
+        $msg = "error|Erreur SQL : " . $e->getMessage();
+    }
+
+    header("Location: index.php?msg=" . urlencode($msg));
+    exit;
+}
 
 ==================================================
 CHEMIN : admin\index.php
@@ -1815,54 +1908,14 @@ CHEMIN : admin\index.php
 session_start();
 require '../api/db.php';
 
-$message = "";
+// Récupération de la liste
+$events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
+
+
+// Préparation Mode Édition (Pré-remplissage du formulaire)
 $editMode = false;
 $currentEvent = [];
 
-// Ajout d'un événement
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $isUpdate = !empty($_POST['event_id']);
-    $status = $_POST['submit_action'] === 'draft' ? 'brouillon' : 'publie';
-    $imagePath = $_POST['current_image'] ?? ''; // On garde l'ancienne image par défaut
-    
-    // 1. Upload de l'image
-    if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === 0) {
-        $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
-        $newName = uniqid('evt_') . '.' . $ext;
-        if (move_uploaded_file($_FILES['image_file']['tmp_name'], '../assets/uploads/' . $newName)) {
-            if (!empty($imagePath) && file_exists('../' . $imagePath)) {
-                unlink('../' . $imagePath);
-            }
-            $imagePath = 'assets/uploads/' . $newName;
-        }
-    }
-
-    try {
-        if ($isUpdate) {
-            // --- MODE UPDATE ---
-            $sql = "UPDATE evenements SET title=?, start_date=?, end_date=?, image_path=?, summary=?, description=?, status=? WHERE id=?";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                $_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], 
-                $imagePath, $_POST['summary'], $_POST['description'], $status, $_POST['event_id']
-            ]);
-            $message = "success|Événement mis à jour !";
-        } else {
-            // --- MODE INSERT ---
-            $sql = "INSERT INTO evenements (title, start_date, end_date, image_path, summary, description, status) VALUES (?, ?, ?, ?, ?, ?, ?)";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                $_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], 
-                $imagePath, $_POST['summary'], $_POST['description'], $status
-            ]);
-            $message = "success|Événement créé avec succès !";
-        }
-    } catch (Exception $e) {
-        $message = "error|Erreur : " . $e->getMessage();
-    }
-}
-
-// --- 3. PRÉPARATION DU MODE ÉDITION ---
 if (isset($_GET['edit'])) {
     $id = (int)$_GET['edit'];
     $stmt = $pdo->prepare("SELECT * FROM evenements WHERE id = ?");
@@ -1872,32 +1925,6 @@ if (isset($_GET['edit'])) {
         $editMode = true;
     }
 }
-
-// Suppression
-if (isset($_GET['delete'])) {
-    $id = (int)$_GET['delete'];
-
-    // a. On récupère le chemin de l'image AVANT de supprimer
-    $stmt = $pdo->prepare("SELECT image_path FROM evenements WHERE id = ?");
-    $stmt->execute([$id]);
-    $eventToDelete = $stmt->fetch();
-    
-    // b. Si une image existe et que le fichier est là, on le supprime du serveur
-    if ($eventToDelete && !empty($eventToDelete['image_path'])) {
-        $fullPath = '../' . $eventToDelete['image_path'];
-        if (file_exists($fullPath)) {
-            unlink($fullPath); // Suppression physique
-        }
-    }
-
-    // c. Suppression en base
-    $pdo->prepare("DELETE FROM evenements WHERE id = ?")->execute([$id]);
-    header("Location: index.php?msg=deleted");
-    exit;
-}
-
-// Récupération de la liste
-$events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -1905,16 +1932,15 @@ $events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administration - Vallon d'Aïga</title>
+    <title>Administration</title>
     
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ephesis&family=Quattrocento:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
-    
-
 </head>
 <body>
 
@@ -1933,12 +1959,15 @@ $events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
 
     <div class="admin-container">
         
-        <?php if ($message || isset($_GET['msg'])): 
-            $msgRaw = $_GET['msg'] ?? $message;
-            if ($msgRaw == 'deleted') { $msgType = 'success'; $msgClean = "Événement supprimé"; }
-            else {
-                $msgType = (strpos($msgRaw, 'success') !== false) ? 'success' : 'error';
-                $msgClean = explode('|', $msgRaw)[1] ?? $msgRaw;
+        <?php if (isset($_GET['msg'])): 
+            $msgRaw = $_GET['msg'];
+            if ($msgRaw == 'deleted') { 
+                $msgType = 'success'; 
+                $msgClean = "Événement supprimé"; 
+            } else {
+                $parts = explode('|', $msgRaw);
+                $msgType = (isset($parts[0]) && $parts[0] == 'success') ? 'success' : 'error';
+                $msgClean = $parts[1] ?? $msgRaw;
             }
         ?>
             <div class="alert <?= $msgType ?>">
@@ -1956,7 +1985,7 @@ $events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
                 <?php endif; ?>
             </div>
             <div class="card-body">
-                <form action="index.php" method="POST" enctype="multipart/form-data">
+                <form action="actions.php" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="event_id" value="<?= $editMode ? $currentEvent['id'] : '' ?>">
                     <input type="hidden" name="current_image" value="<?= $editMode ? $currentEvent['image_path'] : '' ?>">
                     
@@ -1995,16 +2024,73 @@ $events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
                             <label>Description</label>
                             <textarea name="description" rows="5"><?= $editMode ? htmlspecialchars($currentEvent['description']) : '' ?></textarea>
                         </div>
+                        
                     </div>
 
-                    <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 1.5rem;">
-                        <button type="submit" name="submit_action" value="draft" class="btn-ghost" style="border-style:dashed; margin-top:0;">
+                    <div class="admin-card form-builder-card" style="margin-top: 25px;">
+                        
+                        <div class="card-header toggle-header">
+                            <div class="header-text">
+                                <div class="icon-circle">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <div>
+                                    <h3>Formulaire de réservation</h3>
+                                </div>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" 
+                                    id="toggleFormBuilder" 
+                                    name="has_form" 
+                                    value="1" 
+                                    <?= !empty($currentEvent['form_config']) ? 'checked' : '' ?>
+                                    onchange="toggleEditor(this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div id="form-editor-wrapper" class="anim-panel">
+                        <div class="card-body builder-content">
+                            
+                            <div id="fields-container" class="fields-list"></div>
+
+                            <div class="builder-toolbar">
+                                <span class="toolbar-label">Ajouter un élément :</span>
+                                <div class="btns-group">
+                                    <button type="button" class="btn-tool" onclick="addField('header')">
+                                        <i class="fas fa-heading"></i> Section
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('open')">
+                                        <i class="fas fa-comments"></i> Question
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('radio')">
+                                        <i class="fas fa-dot-circle"></i> Choix unique
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('checkbox')">
+                                        <i class="fas fa-check-square"></i> Choix multiples
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="addField('info')">
+                                        <i class="fas fa-info-circle"></i> Note
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                        <input type="hidden" name="form_config" id="form_config_input">
+                    </div>
+
+
+                    <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 2rem; padding-top: 20px; border-top: 1px solid #eee;">
+                        <button type="submit" name="submit_action" value="draft" class="btn-ghost" style="border:1px dashed #ccc;">
                             <i class="fas fa-save"></i> Sauvegarder en brouillon
                         </button>
-                        <button type="submit" name="submit_action" value="publish" class="btn-ghost" style="background-color:var(--color-brand); color:white; margin-top:0;">
+                        <button type="submit" name="submit_action" value="publish" class="btn-ghost" style="background-color:var(--color-brand); color:white; box-shadow: 0 4px 14px rgba(15, 102, 47, 0.3);">
                             <i class="fas fa-paper-plane"></i> <?= $editMode ? 'Mettre à jour' : 'Publier' ?>
                         </button>
                     </div>
+
                 </form>
             </div>
         </div>
@@ -2065,7 +2151,7 @@ $events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
                                 <a href="?edit=<?= $event['id'] ?>#formulaire" class="btn-delete" style="color:var(--color-brand); border-color:var(--color-surface-soft);">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a href="?delete=<?= $event['id'] ?>" class="btn-delete" onclick="return confirm('Supprimer définitivement ?')">
+                                <a href="actions.php?delete=<?= $event['id'] ?>" class="btn-delete" onclick="return confirm('Supprimer définitivement ?')">
                                     <i class="fas fa-trash"></i>
                                 </a>
                             </td>
@@ -2086,7 +2172,10 @@ $events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
         </div>
 
     </div>
-
+    <script>
+        const SERVER_EVENT_CONFIG = <?= json_encode($currentEvent['form_config'] ?? '') ?>;
+    </script>
+    <script src="../js/admin.js"></script>
 </body>
 </html>
 
@@ -2149,6 +2238,72 @@ try {
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['error' => $e->getMessage()]);
+}
+
+==================================================
+CHEMIN : api\traitement-inscriptions.php
+==================================================
+<?php
+require 'db.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $event_id = (int)$_POST['event_id'];
+
+    // 1. Récupérer la config du formulaire pour connaître les labels
+    $stmt = $pdo->prepare("SELECT title, form_config FROM evenements WHERE id = ?");
+    $stmt->execute([$event_id]);
+    $event = $stmt->fetch();
+
+    if (!$event) die("Événement invalide.");
+
+    $formConfig = json_decode($event['form_config'], true);
+    $userResponses = [];
+    $userEmail = '';
+
+    // 2. Associer les réponses du POST aux labels du JSON
+    foreach ($formConfig as $index => $field) {
+        if ($field['type'] === 'header' || $field['type'] === 'info') continue;
+
+        $key = "field_" . $index;
+        $label = $field['label'];
+        $value = isset($_POST[$key]) ? $_POST[$key] : '';
+
+        // Si c'est un tableau (checkboxes), on l'aplatit en chaîne
+        if (is_array($value)) {
+            $value = implode(', ', $value);
+        }
+
+        $userResponses[$label] = $value;
+
+        // On tente de détecter l'email pour l'envoi de confirmation
+        if (strtolower($label) === 'email') {
+            $userEmail = $value;
+        }
+    }
+
+    // 3. Sauvegarde en base de données
+    $jsonResponses = json_encode($userResponses, JSON_UNESCAPED_UNICODE);
+    $ins = $pdo->prepare("INSERT INTO inscriptions (event_id, user_email, responses) VALUES (?, ?, ?)");
+    $ins->execute([$event_id, $userEmail, $jsonResponses]);
+
+    // 4. Envoi de l'email de confirmation
+    if (!empty($userEmail)) {
+        $subject = "Confirmation d'inscription : " . $event['title'];
+        $message = "Bonjour,\n\nMerci pour votre inscription à l'événement : " . $event['title'] . ".\n\nVoici un récapitulatif de vos informations :\n";
+        
+        foreach ($userResponses as $lbl => $val) {
+            $message .= "- $lbl : $val\n";
+        }
+        
+        $message .= "\nÀ bientôt au Vallon d'Aïga !";
+        $headers = "From: contact@vallon-daiga.fr";
+
+        mail($userEmail, $subject, $message, $headers);
+    }
+
+    // 5. Redirection vers une page de succès
+    header("Location: inscription.php?id=$event_id&status=success");
+    exit();
 }
 
 ==================================================
@@ -2297,6 +2452,7 @@ CHEMIN : css\components\_buttons.css
     color: white; /* Au survol, il se remplit doucement */
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(15, 102, 47, 0.15);
+    cursor: pointer;
 }
 
 /* Optionnel : Icône animée au survol */
@@ -3392,17 +3548,6 @@ CHEMIN : css\pages\_admin.css
             border-collapse: collapse;
         }
 
-        th {
-            text-align: left;
-            padding: 18px 24px;
-            background-color: var(--color-surface-pale);
-            color: var(--color-brand-dark);
-            font-family: var(--font-heading); /* Serif pour les entêtes */
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-        }
-
         td {
             padding: 20px 24px;
             border-bottom: 1px solid #f0f0f0;
@@ -3506,6 +3651,389 @@ CHEMIN : css\pages\_admin.css
             th, td { padding: 12px 15px; }
             .thumbnail-wrapper { display: none; }
         }
+
+
+/* =========================================
+   --- MODULE : FORM BUILDER (Constructeur) ---
+   ========================================= */
+
+/* --- Structure & Animation --- */
+.form-builder-card { 
+    border: 1px solid var(--color-surface-soft); 
+    overflow: visible; 
+}
+
+/* En-tête cliquable */
+.toggle-header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    background: white; 
+    padding: 20px 30px; 
+    cursor: pointer;
+    border-bottom: 1px solid transparent; 
+    transition: border-color 0.3s;
+}
+
+.header-text { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.header-text h3 { 
+    margin: 0; 
+    font-size: 1.1rem; 
+    color: var(--color-brand-dark); 
+}
+
+.icon-circle {
+    width: 45px; 
+    height: 45px; 
+    background: var(--color-surface-pale); 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: var(--color-brand); 
+    font-size: 1.1rem;
+}
+
+/* Panneau déroulant (Animation) */
+.anim-panel {
+    max-height: 0; 
+    opacity: 0; 
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+    background-color: #fff;
+}
+
+.anim-panel.open {
+    max-height: 2000px; 
+    opacity: 1;
+}
+
+/* Conteneur principal sans padding interne pour coller aux bords */
+.builder-content {
+    padding: 0 !important; /* On supprime le padding de la carte parente */
+}
+
+/* --- Composants Internes --- */
+.section-dynamic {
+    margin-bottom: 20px;
+}
+
+.section-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+
+.section-header h4 { 
+    margin: 0; 
+    font-size: 1rem; 
+    color: var(--color-brand); 
+    font-weight: 700; 
+}
+
+.section-title { 
+    font-size: 0.85rem; 
+    color: var(--text-muted); 
+    text-transform: uppercase; 
+    font-weight: 700; 
+    margin-bottom: 15px; 
+    letter-spacing: 0.5px; 
+}
+
+.divider { 
+    height: 1px; 
+    background: #eee; 
+    margin: 25px 0; 
+}
+
+/* Zone statique (Identité) */
+.section-static { 
+    opacity: 0.8; 
+}
+
+.form-grid-4 { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px; 
+}
+
+.fake-input {
+    background: #f1f5f9; 
+    border: 1px solid #e2e8f0; 
+    color: #94a3b8;
+    padding: 10px 12px; 
+    border-radius: 6px; 
+    font-size: 0.85rem; 
+    text-align: center;
+    user-select: none;
+}
+
+.empty-state-micro { 
+    font-style: italic; 
+    color: #aaa; 
+    font-size: 0.85rem; 
+    padding-left: 10px; 
+    border-left: 2px solid #eee; 
+}
+
+
+/* =========================================
+   --- SWITCHES & TOGGLES ---
+   ========================================= */
+
+/* 1. Switch Principal (Activation Formulaire) */
+.switch {
+    position: relative; 
+    display: inline-block; 
+    width: 50px; 
+    height: 28px; 
+    flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute; 
+    cursor: pointer; 
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #e2e8f0; 
+    transition: .4s; 
+    border-radius: 34px; 
+    border: 1px solid #cbd5e1;
+}
+
+.slider:before {
+    position: absolute; 
+    content: ""; 
+    height: 20px; 
+    width: 20px; 
+    left: 3px; 
+    bottom: 3px;
+    background-color: white; 
+    transition: .4s; 
+    border-radius: 50%; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+input:checked + .slider { 
+    background-color: var(--color-brand); 
+    border-color: var(--color-brand); 
+}
+input:checked + .slider:before { 
+    transform: translateX(22px); 
+}
+
+/* 2. Switch Secondaire (Option Obligatoire) */
+.toggle-wrapper { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    cursor: pointer; 
+}
+
+.toggle-switch {
+    position: relative; 
+    width: 36px; 
+    height: 20px;
+    background: #e2e8f0; 
+    border-radius: 20px; 
+    transition: 0.3s; 
+    flex-shrink: 0;
+}
+
+.toggle-switch::after {
+    content: ''; 
+    position: absolute; 
+    top: 2px; 
+    left: 2px;
+    width: 16px; 
+    height: 16px; 
+    background: white;
+    border-radius: 50%; 
+    transition: 0.3s; 
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.toggle-wrapper input:checked + .toggle-switch { 
+    background: var(--color-brand); 
+}
+
+.toggle-wrapper input:checked + .toggle-switch::after { 
+    transform: translateX(16px); 
+}
+
+.toggle-label { 
+    font-size: 0.8rem; 
+    color: var(--text-muted); 
+    font-weight: 600; 
+}
+
+/* Conteneur principal */
+.fields-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Plus d'espace entre les éléments */
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Chaque ligne (anciennement card) */
+.field-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 15px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.2s;
+}
+
+.field-row:hover {
+    background-color: #f8fafc;
+}
+
+/* Spécificités pour les types "header" et "info" */
+
+.field-row.type-header, 
+.field-row.type-info {
+    background: var(--color-surface-pale);
+    padding: 4px 15px; /* Très fin verticalement */
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.field-row.type-header input {
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #475569;
+    letter-spacing: 0.05em;
+    border: none !important;
+    background: transparent;
+}
+
+/* Spécificités pour le texte d'info */
+.field-row.type-info input[type="text"] {
+    color: #64748b; /* Gris texte plus doux */
+    font-style: italic; /* Distinction visuelle : l'info est en italique */
+    border: none !important;
+    background: transparent;
+}
+
+/* Inputs minimalistes */
+.field-row input[type="text"] {
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: transparent;
+}
+
+.field-row input[type="text"]:focus,
+.field-row input[type="text"]:hover {
+    background: #fff;
+    border-color: #cbd5e1;
+}
+
+.field-row:last-child {
+    border-bottom: none;
+}
+
+/* Badge de type discret */
+.type-indicator {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #94a3b8;
+    width: 80px; /* Largeur fixe pour aligner la suite */
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Actions alignées à droite */
+.row-actions {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.btn-icon-sm {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-icon-sm:hover {
+    color: var(--color-brand);
+}
+
+.btn-icon-sm.delete:hover {
+    color: #ef4444;
+}
+
+/* Barre d'outils en bas */
+.builder-toolbar {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.toolbar-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.btn-tool {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #475569;
+}
+
+.btn-tool:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Bouton totalement transparent par défaut */
+.btn-minimal-req {
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    color: #e2e8f0; /* Très discret, se fond dans le fond */
+    transition: color 0.2s ease;
+}
+
+/* Au survol, on montre qu'on peut interagir */
+.btn-minimal-req:hover {
+    color: #94a3b8;
+}
+
+/* État actif : l'astérisque devient visible mais reste fin */
+.btn-minimal-req.is-active {
+    color: #ef4444; /* Gris soutenu ou votre vert de marque */
+}
+
 
 ==================================================
 CHEMIN : css\pages\_ethique.css
@@ -3973,117 +4501,196 @@ CHEMIN : css\pages\_services.css
 
 
 ==================================================
-CHEMIN : data\events-data.js
+CHEMIN : js\admin.js
 ==================================================
-const eventsData = [
-  {
-    id: 1,
-    title: "Formation : Bagage Héréditaire",
-    date: "18 - 21 Sept 2025",
-    category: "Formation",
-    // Image placeholder "Spirituel/Cristal"
-    image: "https://picsum.photos/1200/700?random=30", 
-    summary: "Une immersion profonde dans les mémoires cristallines et l’héritage ancestral.",
-    description: `
-✨ FORMATION INÉDITE : Bagage Héréditaire et Mandala Cristalline ✨
+// 1. GESTION DE L'AFFICHAGE (Show/Hide)
 
-🔥 Rejoins-nous du 18 au 21 septembre 2025 au Vallon d’Aïga pour une immersion profonde dans les mémoires cristallines et l’héritage ancestral.
+function toggleEditor(isChecked) {
+    const wrapper = document.getElementById('form-editor-wrapper');
+    // On retire la gestion de 'form-disabled-msg' car on l'a supprimé du HTML pour épurer
+    
+    if (isChecked) {
+        // Ajoute la classe pour déclencher l'animation CSS
+        wrapper.classList.add('open');
+        // Optionnel : Scroller légèrement vers le bas si nécessaire
+    } else {
+        wrapper.classList.remove('open');
+    }
+}
 
-💎 Les Sshwanesie – gardiens des traditions millénaires – ont ancré il y a 75 000 ans l’intention divine à travers le règne des cristaux. Ces êtres de conscience, en lien direct avec la Terre et les sphères lumineuses, nous ont légué le pouvoir vibratoire des Mandalas Cristallines, originaires des Pléiades et transmises aux Cherokees.
+// Initialisation au chargement de la page
+document.addEventListener('DOMContentLoaded', () => {
+    const checkbox = document.getElementById('toggleFormBuilder');
+    if(checkbox) toggleEditor(checkbox.checked);
+});
 
-🌟 Découvre les cristaux « Shifter », catalyseurs d’énergie, qui harmonisent corps, esprit et âme. Ils permettent de libérer les tensions, d’accélérer la guérison et de rétablir l’équilibre énergétique.
 
-🌿 Explore ton bagage héréditaire :
-Reconnecte-toi à ton essence en explorant les schémas ancestraux qui influencent ta vie. Reconnais et libère les mémoires transgénérationnelles pour retrouver une posture d’innovation et d’harmonie dans ton existence.
-
-💫 Sous la guidance lumineuse de Sylvie Shining Junha Karai.
-
-📍 Lieu : Vallon d’Aïga
-📅 Dates : Du 18 au 21 septembre 2025
-
-📞 Pour toute question :
-Michèle Hiroianaï : mfleurdetoile@gmail.com / +33 (0)6 73 93 64 99
-Vallon d’Aïga : contact@vallon-aiga.com
-    `,
-    link: "mailto:mfleurdetoile@gmail.com"
-  },
-  {
-    id: 2,
-    title: "Retraite Yoga : Souffle & Montagne",
-    date: "12 - 14 Juin 2025",
-    category: "Stage",
-    // Image placeholder "Yoga en nature"
-    image: "https://picsum.photos/1200/700?random=31",
-    summary: "Trois jours pour reconnecter votre corps aux éléments dans le cadre sauvage du Vallon.",
-    description: `
-🧘‍♀️ RETRAITE YOGA & NATURE
-
-Besoin de déconnecter du tumulte quotidien ?
-Venez respirer l'air pur des Pyrénées lors de ce stage accessible à tous (débutants bienvenus).
-
-Au programme :
-☀️ Réveil corporel et Hatha Yoga face aux montagnes
-🥪 Pique-niques bio et végétariens préparés par Mika
-🌲 Marches méditatives en forêt
-🔥 Soirées philosophie au coin du feu
-
-"Le calme est la plus belle des musiques."
-
-Tarif : 250€ tout compris (hébergement + repas + enseignements)
-Places limitées à 12 personnes pour garantir l'intimité du groupe.
-    `,
-    link: "mailto:contact@vallon-aiga.com?subject=Inscription Yoga"
-  },
-  {
-    id: 3,
-    title: "Chantier Participatif : Le Potager Mandala",
-    date: "05 Juillet 2025",
-    category: "Nature",
-    // Image placeholder "Jardinage/Main terre"
-    image: "https://picsum.photos/1200/700?random=32",
-    summary: "Apprenez la permaculture en mettant les mains dans la terre. Repas offert !",
-    description: `
-🥕 CHANTIER PARTICIPATIF
-
-Nous agrandissons le potager du Vallon !
-Venez apprendre les bases de la permaculture et du design en "Mandala" lors d'une journée conviviale et active.
-
-Ce que nous ferons ensemble :
-- Préparation des buttes de culture (lasagnes)
-- Plantation des associations bénéfiques (fleurs et légumes)
-- Paillage et gestion de l'eau
-
-🍽️ Le repas du midi est offert par le Vallon (grande tablée conviviale).
-Venez avec vos gants, votre chapeau et votre bonne humeur !
-
-📍 Gratuit, sur inscription.
-    `,
-    link: "mailto:contact@vallon-aiga.com?subject=Chantier Participatif"
-  },
-  {
-    id: 4,
-    title: "Concert : Les Voix du Vent",
-    date: "20 Août 2025",
-    category: "Culture",
-    // Image placeholder "Musique acoustique"
-    image: "https://picsum.photos/1200/700?random=33",
-    summary: "Une soirée magique sous les étoiles avec le trio acoustique local.",
-    description: `
-🎶 CONCERT SOUS LES ÉTOILES
-
-Le Vallon d'Aïga a le plaisir d'accueillir le trio "Les Voix du Vent" pour une soirée suspendue hors du temps.
-Instruments traditionnels, chants polyphoniques et improvisations inspirées par la nature environnante.
-
-🕰️ Horaires :
-19h00 : Ouverture de la buvette et petite restauration (assiettes locales)
-20h30 : Début du concert
-
-🎟️ Prix libre et conscient (chapeau à la sortie).
-Pas de réservation nécessaire, venez comme vous êtes !
-    `,
-    link: "#"
-  }
+// 2. MOTEUR DU FORM BUILDER
+// Initialisation avec les champs de contact par défaut
+let config = [
+    { label: "Contact", type: "header", required: false },
+    { label: "Nom", type: "open", required: true },
+    { label: "Prénom", type: "open", required: true },
+    { label: "Email", type: "open", required: true },
+    { label: "Téléphone", type: "open", required: true }
 ];
+    
+// 2. Récupération des données existantes
+const rawData = (typeof SERVER_EVENT_CONFIG !== 'undefined') ? SERVER_EVENT_CONFIG : '';
+
+try {
+    if (rawData && rawData !== 'null' && rawData.trim() !== '') {
+        const parsed = JSON.parse(rawData);
+        if (parsed) {
+            config = parsed;
+        }
+    }
+} catch(e) {
+    console.error("Erreur de parsing config:", e);
+}
+
+function renderAll() {
+    const container = document.getElementById('fields-container');
+    if (!container) return;
+    container.innerHTML = '';
+
+    config.forEach((field, index) => {
+        const row = document.createElement('div');
+        row.className = `field-row type-${field.type}`;
+        row.dataset.index = index; // Stocker l'index pour savoir quoi déplacer
+
+        // Événements pour le Drag & Drop
+        row.ondragover = (e) => e.preventDefault(); // Autorise le dépôt
+        row.ondrop = (e) => {
+            e.preventDefault();
+            const oldIndex = e.dataTransfer.getData('text/plain');
+            const newIndex = index;
+            handleDrop(parseInt(oldIndex), newIndex);
+        };
+        
+        const isOptionsType = (field.type === 'radio' || field.type === 'checkbox');
+        const isHeader = field.type === 'header';
+
+        row.innerHTML = `
+            <div class="drag-handle" draggable="true" title="Déplacer" style="cursor: grab;">☰</div>
+            <div class="type-indicator">
+                <span>${getName(field.type)}</span>
+            </div>
+
+            <div style="flex: 2; display: flex; align-items: center; gap: 10px;">
+                <input type="text" 
+                       style="width: 100%;"
+                       value="${field.label}" 
+                       oninput="updateData(${index}, 'label', this.value)" 
+                       placeholder="${getPlaceholder(field.type)}">
+            </div>
+
+            ${isOptionsType ? `
+                <div style="flex: 1.5;">
+                    <input type="text" 
+                           style="font-size: 0.8rem; color: #64748b; font-style: italic;"
+                           value="${field.options || ''}" 
+                           oninput="updateData(${index}, 'options', this.value)"
+                           placeholder="Options: Oui, Non...">
+                </div>
+            ` : ''}
+
+            ${!isHeader && field.type !== 'info' ? `
+                <div style="width: 40px; text-align: center;">
+                    <button type="button" 
+                            class="btn-minimal-req ${field.required ? 'is-active' : ''}" 
+                            onclick="toggleRequired(${index}, this)" 
+                            title="Rendre obligatoire">
+                        <i class="fas fa-asterisk"></i>
+                    </button>
+                </div>
+            ` : '<div style="width: 40px;"></div>'}
+
+                        <div class="row-actions">
+                            <button type="button" class="btn-icon-sm delete" onclick="removeField(${index})" title="Supprimer"><i class="fas fa-times"></i></button>
+                        </div>
+        `;
+        container.appendChild(row);
+
+        const handle = row.querySelector('.drag-handle');
+
+        handle.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', index);
+
+        // Image de drag = la ligne entière (au lieu du handle)
+        const r = row.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        e.dataTransfer.setDragImage(row, x, y);
+
+        e.stopPropagation();
+        });
+    });
+  
+updateHiddenInput();
+}
+
+// Helpers pour le rendu
+function handleDrop(oldIndex, newIndex) {
+    if (oldIndex === newIndex) return;
+    
+    // On extrait l'élément déplacé
+    const movedItem = config.splice(oldIndex, 1)[0];
+    // On l'insère à sa nouvelle position
+    config.splice(newIndex, 0, movedItem);
+    
+    renderAll();
+}
+
+function getName(type) {
+    const labels = {
+        'header': 'Section',
+        'info': 'Note',
+        'open': 'Question',
+        'radio': 'Unique',
+        'checkbox': 'Multi'
+    };
+    return labels[type] || type;
+}
+
+function getPlaceholder(type) {
+    if (type === 'header') return "Titre de la section...";
+    if (type === 'info') return "Texte informatif ou consigne...";
+    return "Votre question...";
+}
+
+    // --- ACTIONS DONNÉES ---
+
+function updateData(index, key, value) {
+    config[index][key] = value;
+    updateHiddenInput();
+}
+
+function toggleRequired(index, btn) {
+    config[index].required = !config[index].required;
+    updateHiddenInput();
+    if (btn) btn.classList.toggle('is-active', config[index].required);
+}
+
+function addField(type) {
+    config.push({ label: "", type: type, required: false, options: "" });
+    renderAll();
+}
+
+function removeField(index) {
+    if(confirm('Supprimer cet élément ?')) {
+        config.splice(index, 1);
+        renderAll();
+    }
+}
+
+function updateHiddenInput() {
+    const input = document.getElementById('form_config_input');
+    if(input) input.value = JSON.stringify(config);
+}
+
+// Lancement initial
+renderAll();
 
 ==================================================
 CHEMIN : js\aos.js
