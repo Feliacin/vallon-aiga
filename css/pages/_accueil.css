@@ -1,6 +1,6 @@
 .back-to-roots-container {
     text-align: center;
-    margin: var(--space-sm) auto var(--space-lg); /* Un peu plus d'espace pour que ça respire */
+    margin: 0 auto var(--space-lg); /* Un peu plus d'espace pour que ça respire */
 }
 
 .whimsical-portal-link {

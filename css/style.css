@@ -16,6 +16,7 @@
 @import 'components/_cards.css';
 @import 'components/_swiper.css';
 @import 'components/_lists.css';
+@import 'components/_notifications.css';
 @import 'components/_quote.css';
 @import 'components/_buttons.css';
 @import 'components/_decorations.css';
@@ -27,3 +28,4 @@
 @import 'pages/_evenements.css';
 @import 'pages/_adherer.css';
 @import 'pages/_admin.css';
+@import 'pages/_inscription.css';

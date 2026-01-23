@@ -161,8 +161,8 @@
         tr:hover td { background-color: #fcfcfc; }
 
         .thumbnail-wrapper {
-            width: 90px;
-            height: 60px;
+            width: 140px;
+            height: 90px;
             border-radius: var(--radius-sm);
             overflow: hidden;
             background: #e0e0e0;
@@ -636,3 +636,65 @@ input:checked + .slider:before {
 .btn-minimal-req.is-active {
     color: #ef4444; /* Gris soutenu ou votre vert de marque */
 }
+
+/* Compteur sous la photo */
+.registrations-count {
+    font-size: 0.9rem;
+    color: var(--color-brand);
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Table interne des inscriptions */
+.table-inscriptions {
+    width: 100%;
+    font-size: 0.85rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+}
+.table-inscriptions th {
+    text-align: left;
+    padding: 12px;
+    background: var(--color-surface-pale);
+    color: var(--text-main);
+}
+.table-inscriptions td { padding: 10px 12px; border-bottom: 1px solid #eee; }
+
+/* Style pour la ligne cliquable */
+.event-main-row.is-clickable { cursor: pointer; transition: background 0.2s; }
+.event-main-row.is-clickable:hover { background-color: rgba(15, 102, 47, 0.04) !important; }
+
+/* Conteneur d'animation */
+.details-row { display: table-row; } /* Toujours présent dans le DOM */
+
+.details-wrapper {
+    display: grid;
+    grid-template-rows: 0fr; /* Fermé par défaut */
+    transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    background: #fcfcfc;
+}
+
+.details-wrapper.is-open {
+    grid-template-rows: 1fr; /* S'ouvre fluidement à la taille du contenu */
+}
+
+.details-container {
+    min-height: 0; /* Nécessaire pour l'animation grid */
+    padding: 0 30px; /* Le padding sera appliqué au contenu interne */
+    border-left: 4px solid var(--color-brand);
+}
+
+/* Gestion du débordement (Largeur trop grande) */
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto; /* Scroll horizontal si trop de colonnes */
+    margin-bottom: 20px;
+    scrollbar-width: thin; /* Pour Firefox */
+}
+
+/* Custom scrollbar pour Chrome/Safari */
+.table-responsive-wrapper::-webkit-scrollbar { height: 6px; }
+.table-responsive-wrapper::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }

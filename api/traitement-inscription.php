@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mail($userEmail, $subject, $message, $headers);
     }
 
-    // 5. Redirection vers une page de succès
-    header("Location: ../evenements.html?id=$event_id&status=success", true, 303);
+    // 5. Redirection
+    header("Location: ../evenements.php?status=success&type=event", true, 303);
     exit();
 }

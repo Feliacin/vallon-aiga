@@ -2,8 +2,13 @@
 session_start();
 require '../api/db.php';
 
-// Récupération de la liste
-$events = $pdo->query("SELECT * FROM evenements ORDER BY id DESC")->fetchAll();
+// Récupération de la liste avec le nombre d'inscrits
+$events = $pdo->query("SELECT e.*, COUNT(i.id) as nb_inscrits 
+    FROM evenements e 
+    LEFT JOIN inscriptions i ON e.id = i.event_id 
+    GROUP BY e.id 
+    ORDER BY e.id DESC
+")->fetchAll();
 
 
 // Préparation Mode Édition (Pré-remplissage du formulaire)
@@ -198,8 +203,10 @@ if (isset($_GET['edit'])) {
             <div style="overflow-x: auto;"> 
                 <table>
                     <tbody>
-                        <?php foreach ($events as $event): ?>
-                        <tr>
+                        <?php foreach ($events as $event): 
+                            $hasForm = !empty($event['form_config']);
+                        ?>
+                        <tr class="event-main-row <?= $hasForm ? 'is-clickable' : '' ?>" <?= $hasForm ? 'onclick="toggleInscriptions('.$event['id'].')"' : '' ?>>
                             <td>
                                 <div class="thumbnail-wrapper">
                                     <?php if (!empty($event['image_path'])): ?>
@@ -210,46 +217,59 @@ if (isset($_GET['edit'])) {
                                         </div>
                                     <?php endif; ?>
                                 </div>
+                                <?php if($hasForm): ?>
+                                    <div class="registrations-count">
+                                        <i class="fas fa-users"></i> <?= $event['nb_inscrits'] ?> inscrit(s)
+                                    </div>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <div class="event-meta">
                                     <span class="event-title"><?= htmlspecialchars($event['title']) ?></span>
-                                    
                                     <div>
                                         <span class="event-date">
                                             <i class="far fa-calendar-alt"></i>
-                                            <?php 
-                                                if (function_exists('formatDateRange')) {
-                                                    echo htmlspecialchars(formatDateRange($event['start_date'], $event['end_date']));
-                                                } else {
-                                                    echo htmlspecialchars($event['start_date']);
-                                                }
-                                            ?>
+                                            <?= htmlspecialchars($event['start_date']) ?>
                                         </span>
                                     </div>
-                                    
                                     <?php if (!empty($event['summary'])): ?>
                                         <span class="event-desc"><?= htmlspecialchars($event['summary']) ?></span>
                                     <?php endif; ?>
                                 </div>
                             </td>
-
-                            
                             <td>
-                            <span class="status-badge status-<?= $event['status'] ?? 'publie' ?>">
+                                <span class="status-badge status-<?= $event['status'] ?? 'publie' ?>">
                                     <?= $event['status'] ?? 'publie' ?>
                                 </span>
                             </td>
-                            
                             <td style="text-align:right; white-space:nowrap;">
-                                <a href="?edit=<?= $event['id'] ?>#formulaire" class="btn-delete" style="color:var(--color-brand); border-color:var(--color-surface-soft);">
+                                <?php if ($hasForm): ?>
+                                    <a href="../inscription.php?id=<?= $event['id'] ?>" target="_blank" class="btn-delete" 
+                                    style="color:var(--text-muted); border-color:#e0e0e0;" title="Voir le formulaire"
+                                    onclick="event.stopPropagation();"> <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                <?php endif; ?>
+                                
+                                <a href="?edit=<?= $event['id'] ?>#formulaire" class="btn-delete" 
+                                    style="color:var(--color-brand); border-color:var(--color-surface-soft);"
+                                    onclick="event.stopPropagation();">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a href="actions.php?delete=<?= $event['id'] ?>" class="btn-delete" onclick="return confirm('Supprimer définitivement ?')">
+                                <a href="actions.php?delete=<?= $event['id'] ?>" class="btn-delete" 
+                                    onclick="event.stopPropagation(); return confirm('Supprimer définitivement ?')">
                                     <i class="fas fa-trash"></i>
                                 </a>
                             </td>
                         </tr>
+
+                        <?php if ($hasForm): ?>
+                            <tr id="details-<?= $event['id'] ?>" class="details-row">
+                                <td colspan="4" style="padding: 0; border:none;">
+                                    <div class="details-wrapper" id="content-<?= $event['id'] ?>">
+                                        </div>
+                                </td>
+                            </tr>
+                        <?php endif; ?>
                         <?php endforeach; ?>
                         
                         <?php if (empty($events)): ?>
@@ -270,5 +290,34 @@ if (isset($_GET['edit'])) {
         const SERVER_EVENT_CONFIG = <?= json_encode($currentEvent['form_config'] ?? '') ?>;
     </script>
     <script src="../js/admin.js"></script>
+
+    <script>
+    function toggleInscriptions(eventId) {
+        const wrapper = document.getElementById('content-' + eventId);
+        const isOpen = wrapper.classList.contains('is-open');
+
+        // Fermer les autres lignes ouvertes (optionnel mais propre)
+        document.querySelectorAll('.details-wrapper.is-open').forEach(el => {
+            if(el.id !== 'content-' + eventId) el.classList.remove('is-open');
+        });
+
+        if (!isOpen) {
+            // Charger si vide
+            if (wrapper.innerHTML.trim() === "") {
+                wrapper.innerHTML = "<div class='details-container' style='padding:20px;'><i class='fas fa-spinner fa-spin'></i> Chargement...</div>";
+                fetch(`get_inscriptions.php?event_id=${eventId}`)
+                    .then(r => r.text())
+                    .then(html => {
+                        wrapper.innerHTML = html;
+                        wrapper.classList.add('is-open');
+                    });
+            } else {
+                wrapper.classList.add('is-open');
+            }
+        } else {
+            wrapper.classList.remove('is-open');
+        }
+    }
+</script>
 </body>
 </html>
