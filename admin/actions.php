@@ -2,6 +2,57 @@
 session_start(); // On garde la session pour les messages flash (succès/erreur)
 require '../api/db.php';
 
+// --- LOGIQUE D'EXPORT CSV ---
+if (isset($_GET['export_csv'])) {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="inscriptions_' . date('Y-m-d_H-i') . '.csv"');
+    
+    $event_id = (int)$_GET['event_id'];
+    $stmt = $pdo->prepare("SELECT * FROM inscriptions WHERE event_id = ? ORDER BY created_at DESC");
+    $stmt->execute([$event_id]);
+    $inscriptions = $stmt->fetchAll();
+    
+    if (empty($inscriptions)) {
+        exit;
+    }
+    
+    // Récupération dynamique des colonnes
+    $first = json_decode($inscriptions[0]['responses'], true);
+    $columns = array_keys($first);
+    
+    // En-têtes CSV
+    $output = fopen('php://output', 'w');
+    fputcsv($output, array_merge(['Date'], $columns), ';');
+    
+    // Données
+    foreach($inscriptions as $ins) {
+        $data = json_decode($ins['responses'], true);
+        $row = [date('d/m/Y H:i', strtotime($ins['created_at']))];
+        foreach($columns as $col) {
+            $row[] = $data[$col] ?? '-';
+        }
+        fputcsv($output, $row, ';');
+    }
+    
+    fclose($output);
+    exit;
+}
+
+// --- LOGIQUE DE SUPPRESSION D'INSCRIPTIONS (AJAX) ---
+if (isset($_GET['delete_inscription'])) {
+    header('Content-Type: application/json');
+    
+    $inscription_id = (int)$_GET['delete_inscription'];
+    
+    try {
+        $pdo->prepare("DELETE FROM inscriptions WHERE id = ?")->execute([$inscription_id]);
+        echo json_encode(['success' => true, 'message' => 'Inscription supprimée']);
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => 'Erreur: ' . $e->getMessage()]);
+    }
+    exit;
+}
+
 // --- LOGIQUE DE SUPPRESSION (GET) ---
 if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
@@ -31,6 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status = $_POST['submit_action'] === 'draft' ? 'brouillon' : 'publie';
     $imagePath = $_POST['current_image'] ?? ''; 
     $formConfig = isset($_POST['has_form']) ? ($_POST['form_config'] ?? null) : null;
+    $adminEmail = !empty($_POST['admin_email']) ? trim($_POST['admin_email']) : null;
     
     // Upload Image
     if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === 0) {
@@ -47,14 +99,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         if ($isUpdate) {
-            $sql = "UPDATE evenements SET title=?, start_date=?, end_date=?, image_path=?, summary=?, description=?, status=?, form_config=? WHERE id=?";
+            $sql = "UPDATE evenements SET title=?, start_date=?, end_date=?, image_path=?, summary=?, description=?, status=?, form_config=?, admin_email=? WHERE id=?";
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig, $_POST['event_id']]);
+            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig, $adminEmail, $_POST['event_id']]);
             $msg = "success|Événement mis à jour";
         } else {
-            $sql = "INSERT INTO evenements (title, start_date, end_date, image_path, summary, description, status, form_config) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            $sql = "INSERT INTO evenements (title, start_date, end_date, image_path, summary, description, status, form_config, admin_email) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig]);
+            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig, $adminEmail]);
             $msg = "success|Événement créé";
         }
     } catch (Exception $e) {

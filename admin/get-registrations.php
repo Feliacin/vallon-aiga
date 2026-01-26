@@ -3,34 +3,37 @@ require '../api/db.php';
 
 $event_id = (int)$_GET['event_id'];
 
-// Récupération des inscriptions pour cet événement
+// Récupération des inscriptions
 $stmt = $pdo->prepare("SELECT * FROM inscriptions WHERE event_id = ? ORDER BY created_at DESC");
 $stmt->execute([$event_id]);
 $inscriptions = $stmt->fetchAll();
 
 if (empty($inscriptions)) {
-    echo "<p style='text-align:center; padding:20px; color:#999;'>Aucune inscription pour le moment.</p>";
+    echo "<div style='text-align:center; padding:40px; color:#94a3b8;'>
+            <i class='far fa-folder-open' style='font-size:2rem; margin-bottom:10px; opacity:0.5;'></i><br>
+            Aucune inscription pour le moment.
+          </div>";
     exit;
 }
 
-// Récupération dynamique des colonnes depuis le JSON de la première ligne
+// Récupération dynamique des colonnes
 $first = json_decode($inscriptions[0]['responses'], true);
 $columns = array_keys($first);
 ?>
 
-<div class="details-container">
-    <h3 style="margin-bottom:15px; font-size:1rem; color:var(--color-brand);">
-        <i class="fas fa-users-cog"></i> Inscriptions enregistrées
-    </h3>
-
+<div class="details-container" style="position: relative;">
+    <a href="actions.php?export_csv=1&event_id=<?= $event_id ?>" class="btn-export-csv" title="Exporter en CSV">
+        <i class="fas fa-download"></i>
+    </a>
     <div class="table-responsive-wrapper">
         <table class="table-inscriptions">
             <thead>
                 <tr>
+                    <th>Date</th>
                     <?php foreach($columns as $col): ?>
                         <th><?= htmlspecialchars($col) ?></th>
                     <?php endforeach; ?>
-                    <th>Date</th>
+                    <th style="text-align:center;"></th>
                 </tr>
             </thead>
             <tbody>
@@ -38,11 +41,19 @@ $columns = array_keys($first);
                     $data = json_decode($ins['responses'], true);
                 ?>
                 <tr>
+                    <td class="col-date">
+                        <?= date('d/m H:i', strtotime($ins['created_at'])) ?>
+                    </td>
+                    
                     <?php foreach($columns as $col): ?>
                         <td><?= htmlspecialchars($data[$col] ?? '-') ?></td>
                     <?php endforeach; ?>
-                    <td style="color:#888; white-space:nowrap; font-size:0.75rem;">
-                        <?= date('d/m/y H:i', strtotime($ins['created_at'])) ?>
+                    
+                    <td class="col-action">
+                        <button type="button" class="btn-icon-sm delete" data-inscription-id="<?= $ins['id'] ?>"
+                           onclick="deleteInscription(this, <?= $ins['id'] ?>)" title="Supprimer">
+                            <i class="fas fa-times"></i>
+                        </button>
                     </td>
                 </tr>
                 <?php endforeach; ?>

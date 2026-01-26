@@ -10,6 +10,14 @@ $events = $pdo->query("SELECT e.*, COUNT(i.id) as nb_inscrits
     ORDER BY e.id DESC
 ")->fetchAll();
 
+// Récupérer le dernier email de notification utilisé pour pré-remplir
+$lastAdminEmail = '';
+$stmt = $pdo->prepare("SELECT admin_email FROM evenements WHERE admin_email IS NOT NULL ORDER BY id DESC LIMIT 1");
+$stmt->execute();
+$lastEmail = $stmt->fetch();
+if ($lastEmail && !empty($lastEmail['admin_email'])) {
+    $lastAdminEmail = $lastEmail['admin_email'];
+}
 
 // Préparation Mode Édition (Pré-remplissage du formulaire)
 $editMode = false;
@@ -38,23 +46,23 @@ if (isset($_GET['edit'])) {
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ephesis&family=Quattrocento:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-    <nav class="admin-navbar">
-        <div class="brand">
-            <i class="fas fa-seedling"></i> 
-            Vallon d'Aïga 
-            <span class="badge-admin">Admin</span>
+    <header class="admin-header">
+        <div class="container">
+            <img src="../assets/images/logo.avif" alt="Logo du Vallon d'Aïga">
+            <div class="nav-container">
+                <h2>Administration</h2>
+                <nav>
+                    <ul>
+                        <li><a href="../events.php">Retour au site</a></li>
+                    </ul>
+                </nav>
+            </div>
         </div>
-        <div class="nav-actions">
-            <a href="../index.html" class="simple-link">
-                <span>Retour au site </span>
-            </a>
-        </div>
-    </nav>
+    </header>
 
     <div class="admin-container">
         
@@ -69,10 +77,7 @@ if (isset($_GET['edit'])) {
                 $msgClean = $parts[1] ?? $msgRaw;
             }
         ?>
-            <div class="alert <?= $msgType ?>">
-                <i class="fas <?= $msgType == 'success' ? 'fa-check' : 'fa-times' ?>"></i>
-                <div><?= htmlspecialchars($msgClean) ?></div>
-            </div>
+            <div id="notification-toast" data-type="<?= $msgType ?>" data-message="<?= htmlspecialchars($msgClean) ?>"></div>
         <?php endif; ?>
 
         <div class="admin-card" id="formulaire">
@@ -130,7 +135,7 @@ if (isset($_GET['edit'])) {
                         
                         <div class="card-header toggle-header">
                             <div class="header-text">
-                                <div class="icon-circle">
+                                <div class="icon-form">
                                     <i class="fas fa-clipboard-list"></i>
                                 </div>
                                 <div>
@@ -149,45 +154,66 @@ if (isset($_GET['edit'])) {
                             </label>
                         </div>
 
-                        <div id="form-editor-wrapper" class="anim-panel">
-                        <div class="card-body builder-content">
-                            
-                            <div id="fields-container" class="fields-list"></div>
 
-                            <div class="builder-toolbar">
-                                <span class="toolbar-label">Ajouter un élément :</span>
-                                <div class="btns-group">
-                                    <button type="button" class="btn-tool" onclick="addField('header')">
-                                        <i class="fas fa-heading"></i> Section
-                                    </button>
-                                    <button type="button" class="btn-tool" onclick="addField('open')">
-                                        <i class="fas fa-comments"></i> Question
-                                    </button>
-                                    <button type="button" class="btn-tool" onclick="addField('radio')">
-                                        <i class="fas fa-dot-circle"></i> Choix unique
-                                    </button>
-                                    <button type="button" class="btn-tool" onclick="addField('checkbox')">
-                                        <i class="fas fa-check-square"></i> Choix multiples
-                                    </button>
-                                    <button type="button" class="btn-tool" onclick="addField('info')">
-                                        <i class="fas fa-info-circle"></i> Note
-                                    </button>
+
+                        <div id="form-editor-wrapper" class="anim-panel">
+                            <div class="card-body builder-content">
+                                
+                                <div id="fields-container" class="fields-list"></div>
+
+                                <div class="builder-toolbar">
+                                    <span class="toolbar-label">Ajouter un élément :</span>
+                                    <div class="btns-group">
+                                        <button type="button" class="btn-tool" onclick="addField('header')">
+                                            <i class="fas fa-heading"></i> Section
+                                        </button>
+                                        <button type="button" class="btn-tool" onclick="addField('open')">
+                                            <i class="fas fa-comments"></i> Question
+                                        </button>
+                                        <button type="button" class="btn-tool" onclick="addField('radio')">
+                                            <i class="fas fa-dot-circle"></i> Choix unique
+                                        </button>
+                                        <button type="button" class="btn-tool" onclick="addField('checkbox')">
+                                            <i class="fas fa-check-square"></i> Choix multiples
+                                        </button>
+                                        <button type="button" class="btn-tool" onclick="addField('info')">
+                                            <i class="fas fa-info-circle"></i> Note
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
                         <input type="hidden" name="form_config" id="form_config_input">
                     </div>
 
 
-                    <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 2rem; padding-top: 20px; border-top: 1px solid #eee;">
-                        <button type="submit" name="submit_action" value="draft" class="btn-ghost" style="border:1px dashed #ccc;">
-                            <i class="fas fa-save"></i> Sauvegarder en brouillon
-                        </button>
-                        <button type="submit" name="submit_action" value="publish" class="btn-ghost" style="background-color:var(--color-brand); color:white; box-shadow: 0 4px 14px rgba(15, 102, 47, 0.3);">
-                            <i class="fas fa-paper-plane"></i> <?= $editMode ? 'Mettre à jour' : 'Publier' ?>
-                        </button>
+                    <div class="form-actions-bar">
+                        <div id="notification-section" class="notification-row" style="display: <?= !empty($currentEvent['form_config']) ? 'flex' : 'none' ?>;">
+                            <label for="admin_email" class="admin-notify-label">
+                                <input type="checkbox" 
+                                    id="admin_email_checkbox" 
+                                    <?= ($editMode && !empty($currentEvent['admin_email'])) ? 'checked' : '' ?>
+                                    onchange="toggleNotificationEmail()">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifier</span>
+                            </label>
+                            <input type="email" 
+                                name="admin_email" 
+                                placeholder="admin@domain.com"
+                                value="<?= $editMode ? htmlspecialchars($currentEvent['admin_email'] ?? '') : htmlspecialchars($lastAdminEmail) ?>"
+                                id="admin_email_input"
+                                style="display: <?= ($editMode && !empty($currentEvent['admin_email'])) ? 'block' : 'none' ?>;">
+                        </div>
+                        
+                        <div>
+                            <button type="submit" name="submit_action" value="draft" class="btn-ghost">
+                                <i class="fas fa-save"></i> Sauvegarder en brouillon
+                            </button>
+                            <button type="submit" name="submit_action" value="publish" class="btn-ghost inverted">
+                                <i class="fas fa-paper-plane"></i> Publier
+                            </button>
+                        </div>
                     </div>
 
                 </form>
@@ -219,7 +245,7 @@ if (isset($_GET['edit'])) {
                                 </div>
                                 <?php if($hasForm): ?>
                                     <div class="registrations-count">
-                                        <i class="fas fa-users"></i> <?= $event['nb_inscrits'] ?> inscrit(s)
+                                        <i class="fas fa-users"></i> <?= $event['nb_inscrits'] ?> <?= $event['nb_inscrits'] <= 1 ? 'inscrit' : 'inscrits' ?>
                                     </div>
                                 <?php endif; ?>
                             </td>
@@ -229,7 +255,7 @@ if (isset($_GET['edit'])) {
                                     <div>
                                         <span class="event-date">
                                             <i class="far fa-calendar-alt"></i>
-                                            <?= htmlspecialchars($event['start_date']) ?>
+                                            <?= htmlspecialchars(formatDateRange($event['start_date'])) ?>
                                         </span>
                                     </div>
                                     <?php if (!empty($event['summary'])): ?>
@@ -244,18 +270,17 @@ if (isset($_GET['edit'])) {
                             </td>
                             <td style="text-align:right; white-space:nowrap;">
                                 <?php if ($hasForm): ?>
-                                    <a href="../inscription.php?id=<?= $event['id'] ?>" target="_blank" class="btn-delete" 
-                                    style="color:var(--text-muted); border-color:#e0e0e0;" title="Voir le formulaire"
-                                    onclick="event.stopPropagation();"> <i class="fas fa-external-link-alt"></i>
+                                    <a href="../registration.php?id=<?= $event['id'] ?>" target="_blank" class="btn-action" 
+                                    title="Voir le formulaire" onclick="event.stopPropagation();"> 
+                                        <i class="fas fa-external-link-alt"></i>
                                     </a>
                                 <?php endif; ?>
                                 
-                                <a href="?edit=<?= $event['id'] ?>#formulaire" class="btn-delete" 
-                                    style="color:var(--color-brand); border-color:var(--color-surface-soft);"
+                                <a href="?edit=<?= $event['id'] ?>#formulaire" class="btn-action" 
                                     onclick="event.stopPropagation();">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a href="actions.php?delete=<?= $event['id'] ?>" class="btn-delete" 
+                                <a href="actions.php?delete=<?= $event['id'] ?>" class="btn-action btn-delete" 
                                     onclick="event.stopPropagation(); return confirm('Supprimer définitivement ?')">
                                     <i class="fas fa-trash"></i>
                                 </a>
@@ -288,6 +313,39 @@ if (isset($_GET['edit'])) {
     </div>
     <script>
         const SERVER_EVENT_CONFIG = <?= json_encode($currentEvent['form_config'] ?? '') ?>;
+
+        // Gérer la visibilité de la section notifications
+        const notifyCheckbox = document.getElementById('admin_email_checkbox');
+        const notificationSection = document.getElementById('notification-section');
+        const emailInput = document.getElementById('admin_email_input');
+        const toggleFormBuilder = document.getElementById('toggleFormBuilder');
+
+        function toggleNotificationEmail() {
+            if (notifyCheckbox.checked) {
+                emailInput.style.display = 'block';
+                emailInput.focus();
+            } else {
+                emailInput.style.display = 'none';
+                emailInput.value = '';
+            }
+        }
+
+        if (notifyCheckbox && notificationSection) {
+            // Ajuster l'affichage des notifications selon le formulaire
+            function updateNotificationSection() {
+                if (toggleFormBuilder.checked) {
+                    notificationSection.style.display = 'flex';
+                } else {
+                    notificationSection.style.display = 'none';
+                    notifyCheckbox.checked = false;
+                    emailInput.style.display = 'none';
+                    emailInput.value = '';
+                }
+            }
+
+            // Écoute du toggle du formulaire
+            toggleFormBuilder.addEventListener('change', updateNotificationSection);
+        }
     </script>
     <script src="../js/admin.js"></script>
 
@@ -305,7 +363,7 @@ if (isset($_GET['edit'])) {
             // Charger si vide
             if (wrapper.innerHTML.trim() === "") {
                 wrapper.innerHTML = "<div class='details-container' style='padding:20px;'><i class='fas fa-spinner fa-spin'></i> Chargement...</div>";
-                fetch(`get_inscriptions.php?event_id=${eventId}`)
+                fetch(`get-registrations.php?event_id=${eventId}`)
                     .then(r => r.text())
                     .then(html => {
                         wrapper.innerHTML = html;

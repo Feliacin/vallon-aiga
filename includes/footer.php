@@ -62,13 +62,13 @@
         <!-- Colonne 3 : CTA -->
         <div class="footer-column cta-column">
             <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
-            <a href="adherer.php">
+            <a href="membership.php">
                 <h2 class="cta-title">Devenez sociétaire</h2>
             </a>
             <div class="legal-signature">
                 <span class="copyright">&copy; 2026 Vallon d'Aïga</span>
                 <span class="separator">&bull;</span>
-                <a href="mentions.php">Mentions légales</a>
+                <a href="legal.php">Mentions légales</a>
             </div>
         </div>
     </div>

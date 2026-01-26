@@ -4,8 +4,8 @@ require 'db.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_id = (int)$_POST['event_id'];
 
-    // 1. Récupérer la config du formulaire pour connaître les labels
-    $stmt = $pdo->prepare("SELECT title, form_config FROM evenements WHERE id = ?");
+    // 1. Récupérer la config du formulaire et les paramètres de notification
+    $stmt = $pdo->prepare("SELECT title, form_config, admin_email FROM evenements WHERE id = ?");
     $stmt->execute([$event_id]);
     $event = $stmt->fetch();
 
@@ -40,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jsonResponses = json_encode($userResponses, JSON_UNESCAPED_UNICODE);
     $ins = $pdo->prepare("INSERT INTO inscriptions (event_id, user_email, responses) VALUES (?, ?, ?)");
     $ins->execute([$event_id, $userEmail, $jsonResponses]);
+    $inscriptionId = $pdo->lastInsertId();
 
     // 4. Envoi de l'email de confirmation
     if (!empty($userEmail)) {
@@ -51,12 +52,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         $message .= "\nÀ bientôt au Vallon d'Aïga !";
-        $headers = "From: contact@vallon-daiga.fr";
+        $headers = "From: contact@vallon-daiga.fr\r\nContent-Type: text/plain; charset=UTF-8";
 
         mail($userEmail, $subject, $message, $headers);
     }
 
-    // 5. Redirection
-    header("Location: ../evenements.php?status=success&type=event", true, 303);
+    // 5. Envoi de la notification à l'admin si l'email est renseigné
+    if (!empty($event['admin_email'])) {
+        $adminEmailAddr = $event['admin_email'];
+        $adminSubject = "[Nouvelle inscription] " . $event['title'];
+        
+        $adminMessage = "Une nouvelle inscription a été reçue pour l'événement : " . $event['title'] . "\n\n";
+        $adminMessage .= "Détails :\n";
+        $adminMessage .= str_repeat("─", 40) . "\n";
+        
+        foreach ($userResponses as $label => $value) {
+            $adminMessage .= "$label : $value\n";
+        }
+        
+        $adminMessage .= str_repeat("─", 40) . "\n";
+        $adminMessage .= "Date : " . date('d/m/Y à H:i') . "\n";
+        $adminMessage .= "ID : #" . $inscriptionId;
+        
+        $adminHeaders = "From: no-reply@vallon-daiga.fr\r\nContent-Type: text/plain; charset=UTF-8";
+        
+        mail($adminEmailAddr, $adminSubject, $adminMessage, $adminHeaders);
+    }
+
+    // 6. Redirection
+    header("Location: ../events.php?status=success&type=event", true, 303);
     exit();
 }
+?>

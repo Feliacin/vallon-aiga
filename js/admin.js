@@ -1,3 +1,66 @@
+// 0. GESTION DES TOASTS DE NOTIFICATION
+
+function showToast(message, type = 'success') {
+    // Créer la structure du toast
+    const toast = document.createElement('div');
+    toast.className = `toast-success ${type === 'error' ? 'toast-error' : ''}`;
+    
+    // Icône basée sur le type
+    const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+    
+    // Contenu du toast
+    toast.innerHTML = `
+        <div class="toast-content">
+            <i class="fas ${iconClass} toast-icon"></i>
+            <div class="toast-body">${message}</div>
+        </div>
+    `;
+    
+    // Ajouter au DOM
+    document.body.appendChild(toast);
+    
+    // Déclencher l'animation d'entrée
+    setTimeout(() => {
+        toast.style.animation = 'slideIn 0.5s ease-out';
+    }, 10);
+    
+    // Disparition après 4 secondes
+    setTimeout(() => {
+        toast.classList.add('hide');
+        setTimeout(() => toast.remove(), 500);
+    }, 4000);
+}
+
+// 0. SUPPRESSION D'INSCRIPTIONS VIA AJAX
+
+function deleteInscription(button, inscriptionId) {
+    if (!confirm('Êtes-vous sûr de vouloir supprimer cette inscription ? Cette action est irréversible.')) {
+        return;
+    }
+    
+    fetch(`actions.php?delete_inscription=${inscriptionId}`, {
+        method: 'GET'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Trouver et supprimer la ligne du tableau
+            const row = button.closest('tr');
+            if (row) {
+                row.style.transition = 'opacity 0.3s ease';
+                row.style.opacity = '0';
+                setTimeout(() => row.remove(), 300);
+            }
+        } else {
+            alert('Erreur: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('Erreur lors de la suppression');
+    });
+}
+
 // 1. GESTION DE L'AFFICHAGE (Show/Hide)
 
 function toggleEditor(isChecked) {
@@ -17,6 +80,16 @@ function toggleEditor(isChecked) {
 document.addEventListener('DOMContentLoaded', () => {
     const checkbox = document.getElementById('toggleFormBuilder');
     if(checkbox) toggleEditor(checkbox.checked);
+    
+    // Afficher le toast de notification s'il existe
+    const notificationToast = document.getElementById('notification-toast');
+    if (notificationToast) {
+        const message = notificationToast.getAttribute('data-message');
+        const type = notificationToast.getAttribute('data-type');
+        if (message) {
+            showToast(message, type);
+        }
+    }
 });
 
 

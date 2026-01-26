@@ -1,0 +1,158 @@
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: 0.3px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcdcdc; /* Gris doux */
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: 'Sora', sans-serif;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-brand);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(15, 102, 47, 0.1);
+}
+
+/* Input file stylisé */
+input[type="file"] {
+    background: white;
+    padding: 10px;
+    border: 1px dashed var(--color-brand);
+    cursor: pointer;
+}
+
+/* --- TUILES DE SÉLECTION (Radios & Checkbox) --- */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.custom-option {
+    position: relative;
+    cursor: pointer;
+    /* On enlève le comportement de sélection de texte système */
+    user-select: none; 
+}
+
+/* Cache l'input natif mais le garde accessible */
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+/* Le conteneur visuel */
+.option-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #dcdcdc;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transition plus fluide */
+}
+
+.option-card span {
+    font-family: var(--font-body);
+    color: var(--text-muted);
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+/* --- L'INDICATEUR (Le carré ou le rond) --- */
+.indicator {
+    width: 22px; 
+    height: 22px;
+    border: 2px solid #bdc3c7;
+    border-radius: 4px; /* Carré arrondi pour checkbox */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.radio-indicator {
+    border-radius: 50%; /* Rond pour radio */
+}
+
+/* --- ÉTATS AU SURVOL --- */
+.custom-option:hover .option-card {
+    border-color: var(--color-surface-soft);
+    background: #fafafa;
+    transform: translateY(-2px); /* Petit effet de levée */
+}
+
+/* --- ÉTAT SÉLECTIONNÉ (CHECKED) --- */
+.custom-option input:checked + .option-card {
+    border-color: var(--color-brand);
+    background-color: var(--color-surface-pale);
+    box-shadow: 0 4px 12px rgba(15, 102, 47, 0.15);
+}
+
+.custom-option input:checked + .option-card span {
+    color: var(--color-brand);
+    font-weight: 600;
+}
+
+.custom-option input:checked + .option-card .indicator {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    animation: bounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* L'effet POP */
+}
+
+/* --- LA COCHE / LE POINT (Icone interne) --- */
+.indicator::after {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 5px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) scale(0); /* Invisible par défaut */
+    margin-bottom: 2px; /* Ajustement optique */
+    transition: transform 0.2s ease;
+}
+
+/* Pour le radio, on veut un point rond, pas une coche */
+.radio-indicator::after {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    margin-bottom: 0;
+    transform: scale(0);
+}
+
+/* Affichage de la coche/point quand sélectionné */
+.custom-option input:checked + .option-card .indicator::after {
+    transform: rotate(-45deg) scale(1);
+}
+.custom-option input:checked + .option-card .radio-indicator::after {
+    transform: scale(1);
+}
+
+/* --- ANIMATION POP --- */
+@keyframes bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}

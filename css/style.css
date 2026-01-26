@@ -20,12 +20,13 @@
 @import 'components/_quote.css';
 @import 'components/_buttons.css';
 @import 'components/_decorations.css';
+@import 'components/_forms.css';
 
 /* 4. Spécifique aux pages */
-@import 'pages/_accueil.css';
+@import 'pages/_home.css';
 @import 'pages/_services.css';
-@import 'pages/_ethique.css';
-@import 'pages/_evenements.css';
-@import 'pages/_adherer.css';
+@import 'pages/_ethics.css';
+@import 'pages/_events.css';
+@import 'pages/_membership.css';
 @import 'pages/_admin.css';
-@import 'pages/_inscription.css';
+@import 'pages/_registration.css';

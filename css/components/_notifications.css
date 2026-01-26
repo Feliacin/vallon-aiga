@@ -14,6 +14,11 @@
     transition: opacity 1s ease; /* Prépare la disparition */
 }
 
+/* Toast d'erreur */
+.toast-success.toast-error {
+    background: #c1421f;
+}
+
 /* État quand on veut la faire disparaître */
 .toast-success.hide {
     opacity: 0;

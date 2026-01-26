@@ -32,6 +32,8 @@
             <div class="modal-body">
                 <span id="modal-date" style="color:var(--color-brand); font-weight:bold; display:block; margin-bottom:0.5rem;"></span>
                 <h2 id="modal-title" style="margin-top:0;"></h2>
+                <div id="modal-register-btn" style="margin-bottom: var(--space-lg)"></div>
+                
                 <div id="modal-desc" style="line-height:1.6; color:var(--text-main);"></div>
             </div>
         </div>

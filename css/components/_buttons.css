@@ -11,6 +11,24 @@
     letter-spacing: 0.5px;
 }
 
+.card-btn {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--color-surface-pale);
+    color: var(--color-brand);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.card-btn:hover {
+    background-color: var(--color-surface-soft);
+}
+
 /* Style "Ghost" pour un bouton aérien */
 .btn-ghost {
     display: inline-flex;
@@ -29,6 +47,11 @@
     text-decoration: none;
     transition: all 0.4s ease;
     margin-top: 1.5rem;
+}
+
+.btn-ghost.inverted {
+    background-color:var(--color-brand); 
+    color:white;
 }
 
 .btn-ghost:hover {

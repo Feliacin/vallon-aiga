@@ -17,15 +17,22 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (urlParams.get('status') === 'success') {
         // 1. On définit les messages possibles
+        const headers = {
+            'event': "Inscription réussie !",
+            'contact': "Message envoyé !",
+            'newsletter': "Merci !",
+            'default': "Tout est bon !"
+        };
         const messages = {
-            'event': "Inscription réussie ! Vous recevrez bientôt un email de confirmation.",
-            'contact': "Message envoyé ! Nous vous répondrons bientôt.",
-            'newsletter': "Merci ! Vous êtes bien inscrit à la newsletter.",
-            'default': "Opération réussie ! Vos informations ont été enregistrées."
+            'event': "Vous recevrez bientôt un email de confirmation.",
+            'contact': "Nous vous répondrons bientôt.",
+            'newsletter': "Vous êtes bien inscrit à la newsletter.",
+            'default': "Vos informations ont été enregistrées."
         };
 
         // 2. On récupère le type ou on utilise 'default'
         const type = urlParams.get('type') || 'default';
+        const header = headers[type] || headers['default'];
         const message = messages[type] || messages['default'];
 
         // 3. Création de la notification
@@ -35,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="toast-content">
                 <i class="fas fa-check-circle toast-icon"></i>
                 <div class="toast-body">
-                    <strong>C'est tout bon !</strong>
+                    <strong>${header}</strong>
                     <span>${message}</span>
                 </div>
             </div>

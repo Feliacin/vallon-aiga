@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalImg = document.getElementById('modal-img');
     const modalDate = document.getElementById('modal-date');
     const modalTitle = document.getElementById('modal-title');
+    const modalRegisterBtn = document.getElementById('modal-register-btn');
     const modalDesc = document.getElementById('modal-desc');
-    const modalLink = document.getElementById('modal-link');
 
     // Fonction pour rendre les liens cliquables
     function autoLink(text) {
@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 image: event.image_path,
                 summary: event.summary,
                 description: event.description,
+                form_config: event.form_config,
             }));
 
             renderEvents(formattedEvents);
@@ -74,6 +75,19 @@ document.addEventListener('DOMContentLoaded', () => {
         modalDate.textContent = event.date;
         modalTitle.textContent = event.title;
         modalDesc.innerHTML = autoLink(event.description);
+
+        // Ajouter le bouton de formulaire si l'événement en a un
+        modalRegisterBtn.innerHTML = '';
+        if (event.form_config) {
+            const formButton = document.createElement('button');
+            formButton.className = 'btn-ghost';
+            formButton.textContent = 'S\'inscrire';
+            formButton.style.marginTop = '1.5rem';
+            formButton.addEventListener('click', () => {
+                window.location.href = `registration.php?id=${event.id}`;
+            });
+            modalRegisterBtn.appendChild(formButton);
+        }
 
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';

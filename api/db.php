@@ -17,7 +17,7 @@ try {
 
 
 // On place la fonction ici pour qu'elle soit accessible partout
-function formatDateRange($start, $end) {
+function formatDateRange($start, $end = null) {
     if (!$start) return "Date à définir";
     $mois = [1=>'janv', 2=>'fév', 3=>'mars', 4=>'avr', 5=>'mai', 6=>'juin', 7=>'juil', 8=>'août', 9=>'sept', 10=>'oct', 11=>'nov', 12=>'déc'];
     

@@ -52,7 +52,7 @@ function guessInputType($label) {
                 <span class="inscription-badge">Formulaire d'inscription</span>
             </div>
                 
-            <form action="api/traitement-inscription.php" method="POST">
+            <form action="api/process-registration.php" method="POST">
                 <input type="hidden" name="event_id" value="<?= $id ?>">
 
                 <?php foreach ($formConfig as $index => $field): 
@@ -148,9 +148,9 @@ function guessInputType($label) {
 
                 <?php endforeach; ?>
 
-                <button type="submit" class="btn-submit">
+                <button type="submit" class="btn-ghost inverted">
+                    <i class="fas fa-check"></i>
                     <span>Valider mon inscription</span>
-                    <i class="fas fa-arrow-right"></i>
                 </button>
             </form>
 

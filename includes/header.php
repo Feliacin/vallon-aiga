@@ -28,11 +28,11 @@
                 <h2>Se ressourcer au cœur des Pyrénées</h2>
                 <nav>
                     <ul>
-                        <li><a href="accueil.php">Accueil</a></li>
+                        <li><a href="home.php">Accueil</a></li>
                         <li><a href="services.php">Nos services</a></li>
-                        <li><a href="ethique.php">Notre éthique</a></li>
-                        <li><a href="alentours.php">Autour du centre</a></li>
-                        <li><a href="evenements.php">Événements</a></li>
+                        <li><a href="ethics.php">Notre éthique</a></li>
+                        <li><a href="surroundings.php">Autour du centre</a></li>
+                        <li><a href="events.php">Événements</a></li>
                     </ul>
                 </nav>
             </div>
