@@ -30,7 +30,7 @@
             width: 100%; 
             height: 100%; 
             /* L'image de fond unique */
-            background: url('assets/images/caroussel/photo_1.avif') center/cover no-repeat;
+            background: url('assets/images/vallon-full.avif') center/cover no-repeat;
             position: relative;
             animation: pageFadeIn 1.5s ease-out forwards;
         }
@@ -162,11 +162,56 @@
 
         @media (max-width: 768px) {
             .split-container { flex-direction: column; }
-            .split { width: 100% !important; height: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
-            .center-logo { width: 120px; height: 120px; top: 50%; }
-            .legend-container { bottom: 20px; width: 90%; }
-            .legend-text { font-size: 0.9rem; }
-            h2 { font-size: 2.5rem; }
+            
+            .split { 
+                width: 100% !important; 
+                height: 50%; 
+                border-right: none; 
+                border-bottom: 1px solid rgba(255,255,255,0.1); 
+            }
+            
+            .content {
+                transform: translateY(-15%); 
+            }
+
+            .center-logo { 
+                width: 110px; 
+                height: 110px; 
+                top: 50%; 
+            }
+
+            /* --- Correction de la légende --- */
+            .legend-container { 
+                bottom: 0; 
+                width: 100%; 
+                left: 0;
+                padding: 10px 20px; /* Moitié moins de padding qu'en desktop */
+                background: linear-gradient(to top, rgba(0,0,0,0.8) 20%, transparent 100%);
+            }
+
+            .legend-text { 
+                font-size: 0.8rem; 
+                line-height: 1.4;
+                max-width: 100%; /* On limite la largeur pour éviter de toucher les bords */
+                margin: 0 auto;
+            }
+
+            /* --- Ajustements de contenu pour gagner de la place --- */
+            h2 { 
+                font-size: 2.2rem; 
+                margin-bottom: 0.2rem;
+            }
+
+            p.description { 
+                font-size: 0.95rem; 
+                margin-bottom: 1.2rem; /* Espace réduit avant le bouton */
+                line-height: 1.4;
+            }
+
+            .btn-enter {
+                padding: 10px 20px;
+                font-size: 0.75rem;
+            }
         }
     </style>
 </head>
@@ -178,7 +223,7 @@
             <img src="assets/images/logo.avif" alt="Vallon d'Aïga">
         </div>
 
-        <a href="home.php" class="split split-left">
+        <a href="accueil" class="split split-left">
             <div class="overlay"></div>
             <div class="content">
                 <h2>Séjourner</h2>
@@ -187,7 +232,7 @@
             </div>
         </a>
 
-        <a href="kpsens.html" class="split split-right">
+        <a href="https://kpsens.com/" class="split split-right">
             <div class="overlay"></div>
             <div class="content">
                 <h2>S'inspirer</h2>

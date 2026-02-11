@@ -20,6 +20,19 @@
 .soft-title::before { left: 0; }
 .soft-title::after  { right: 0; }
 
+@media (max-width: 768px) {
+    .soft-title {
+        font-size: 1.8rem; /* Titre plus adapté aux petits écrans */
+        padding: 0 40px;   /* Réduction de l'espace latéral (était à 70px) */
+        margin-bottom: 1.5rem;
+    }
+
+    .soft-title::before,
+    .soft-title::after {
+        width: 30px; /* Lignes plus courtes pour laisser de la place au texte */
+    }
+}
+
 /* --- 1. Le Texte d'Intro --- */
 .intro-fade-in {
     opacity: 0;

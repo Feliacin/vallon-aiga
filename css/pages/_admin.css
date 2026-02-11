@@ -17,7 +17,7 @@ header.admin-header::before {
     left: 0;
     right: 0;
     height: 5px;
-    background: var(--color-brand);
+    background: #4B2C3F;
 }
 
 header.admin-header::after {
@@ -27,7 +27,13 @@ header.admin-header::after {
     left: 0;
     right: 0;
     height: 3px;
-    background: var(--color-brand);
+    background: #4B2C3F;
+}
+
+header.admin-header h2 {
+    color: #4B2C3F;
+    border-bottom: 3px solid #4B2C3F;
+    padding-bottom: 6px;
 }
 
 /* --- LAYOUT --- */
@@ -187,6 +193,33 @@ tr:hover td { background-color: #fcfcfc; }
     border-radius: 8px;
     margin-top: 10px;
     display: block;
+}
+
+/* Style pour le document actuel dans le formulaire */
+.current-file-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 6px 12px;
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #475569;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.current-file-badge:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+.current-file-badge i {
+    color: #ef4444; /* Couleur PDF */
+    font-size: 1rem;
 }
 
 .form-actions-bar {
@@ -652,11 +685,6 @@ input:checked + .slider:before {
     font-size: 0.9rem;
     transition: all 0.2s ease;
     white-space: nowrap;
-}
-
-.admin-notify-label input[type="checkbox"] {
-    cursor: pointer;
-    accent-color: var(--color-brand);
 }
 
 .admin-notify-label i {

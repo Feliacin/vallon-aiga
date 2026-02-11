@@ -24,17 +24,34 @@
     <header>
         <div class="container">
             <img src="assets/images/logo.avif" id="ninja-logo" alt="Logo du Vallon d'Aïga">
-            <div class="nav-container">
+
+            <div class="menu-toggle" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-container" id="nav-menu">
                 <h2>Se ressourcer au cœur des Pyrénées</h2>
                 <nav>
                     <ul>
-                        <li><a href="home.php">Accueil</a></li>
-                        <li><a href="services.php">Nos services</a></li>
-                        <li><a href="ethics.php">Notre éthique</a></li>
-                        <li><a href="surroundings.php">Autour du centre</a></li>
-                        <li><a href="events.php">Événements</a></li>
+                        <li><a href="accueil">Accueil</a></li>
+                        <li><a href="services">Nos services</a></li>
+                        <li><a href="ethique">Notre éthique</a></li>
+                        <li><a href="alentours">Autour du centre</a></li>
+                        <li><a href="evenements">Événements</a></li>
                     </ul>
                 </nav>
             </div>
         </div>
     </header>
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Change l'icône de "barres" à "croix" pour fermer
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>

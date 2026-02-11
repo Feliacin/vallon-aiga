@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# On ajoute un / devant le fichier de destination pour être sûr
+RewriteRule ^ethique$ /ethics.php [L]
+RewriteRule ^evenements$ /events.php [L]
+RewriteRule ^accueil$ /home.php [L]
+RewriteRule ^mentions$ /legal.php [L]
+RewriteRule ^adherer$ /membership.php [L]
+RewriteRule ^services$ /services.php [L]
+RewriteRule ^alentours$ /surroundings.php [L]

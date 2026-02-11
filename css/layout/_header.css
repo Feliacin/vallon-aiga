@@ -57,3 +57,85 @@ header nav a::after {
 header nav a:hover::after {
   width: 100%;  /* apparition animée */
 }
+
+/* --- Adaptations pour mobiles et tablettes --- */
+@media (max-width: 768px) {
+  header .container {
+    flex-direction: row; /* Aligne logo et burger sur la même ligne */
+    justify-content: space-between;
+    padding: 0.5rem 1.5rem;
+    align-items: center;
+    position: relative;
+    z-index: 1001;
+  }
+
+  header img {
+    height: 70px;
+  }
+
+  /* Cache le slogan sur mobile pour épurer l'en-tête */
+  header h2 {
+    display: none; 
+  }
+
+  /* Style du bouton burger */
+  .menu-toggle {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--color-brand);
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  /* Le menu caché par défaut */
+  header .nav-container {
+    position: absolute;
+    top: 100%; /* S'affiche juste en dessous du header */
+    left: 0;
+    width: 100%;
+    background: var(--color-surface-soft);
+    overflow: hidden; /* Important pour l'animation */
+    
+    /* État initial pour l'animation */
+    max-height: 0; 
+    transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+    z-index: 1000;
+  }
+
+  /* Classe qui sera ajoutée via JS pour afficher le menu */
+  header .nav-container.active {
+    display: block;
+    text-align: center;
+    max-height: 400px; /* Une valeur supérieure à la taille réelle du menu */
+  }
+
+  header nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  header nav a {
+    font-size: 1rem;
+    padding: 8px 20px;
+    width: 100%;
+    text-align: center;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+
+  header nav a:hover::after {
+    width: 0; /* On désactive l'effet de soulignement sur mobile */
+  }
+
+  header nav a:active {
+    background: rgba(0,0,0,0.03);
+  }
+}
+
+/* On cache le bouton burger sur ordinateur */
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}

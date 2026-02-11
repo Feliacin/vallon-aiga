@@ -57,7 +57,11 @@ if (isset($_GET['edit'])) {
                 <h2>Administration</h2>
                 <nav>
                     <ul>
-                        <li><a href="../events.php">Retour au site</a></li>
+                        <li><a href="../accueil">Accueil</a></li>
+                        <li><a href="../services">Nos services</a></li>
+                        <li><a href="../ethique">Notre éthique</a></li>
+                        <li><a href="../alentours">Autour du centre</a></li>
+                        <li><a href="../evenements">Événements</a></li>
                     </ul>
                 </nav>
             </div>
@@ -111,11 +115,29 @@ if (isset($_GET['edit'])) {
 
                         <div class="full-width">
                             <label>Image de couverture</label>
-                            <input type="file" name="image_file" accept="image/*" <?= $editMode ? '' : 'required' ?>>
+                            <input type="file" name="image_file" accept="image/*">
                             
                             <?php if ($editMode && !empty($currentEvent['image_path'])): ?>
                                 <small style="color:var(--text-muted);">Image actuelle :</small>
                                 <img src="../<?= htmlspecialchars($currentEvent['image_path']) ?>" class="current-img-preview" alt="Image actuelle">
+                            <?php endif; ?>
+                        </div>
+
+                        <input type="hidden" name="current_document" value="<?= $editMode ? $currentEvent['document_path'] : '' ?>">
+
+                        <div class="full-width">
+                            <label>Brochure</label>
+                            <input type="file" name="document_file" accept=".pdf,.jpg,.jpeg,.png">
+                            
+                            <?php if ($editMode && !empty($currentEvent['document_path'])): ?>
+                                <input type="hidden" name="existing_doc" value="<?= htmlspecialchars($currentEvent['document_path']) ?>">
+                                
+                                <div class="file-preview">
+                                    <a href="../<?= $currentEvent['document_path'] ?>" target="_blank" class="current-file-badge">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Voir la brochure actuelle
+                                    </a>
+                                </div>
                             <?php endif; ?>
                         </div>
 
@@ -154,8 +176,6 @@ if (isset($_GET['edit'])) {
                             </label>
                         </div>
 
-
-
                         <div id="form-editor-wrapper" class="anim-panel">
                             <div class="card-body builder-content">
                                 
@@ -189,21 +209,29 @@ if (isset($_GET['edit'])) {
 
 
                     <div class="form-actions-bar">
-                        <div id="notification-section" class="notification-row" style="display: <?= !empty($currentEvent['form_config']) ? 'flex' : 'none' ?>;">
-                            <label for="admin_email" class="admin-notify-label">
-                                <input type="checkbox" 
-                                    id="admin_email_checkbox" 
-                                    <?= ($editMode && !empty($currentEvent['admin_email'])) ? 'checked' : '' ?>
-                                    onchange="toggleNotificationEmail()">
-                                <i class="fas fa-bell"></i>
-                                <span>Notifier</span>
-                            </label>
+                        <div id="notification-section" class="notification-row" style="display: <?= !empty($currentEvent['form_config']) ? 'flex' : 'none' ?>; align-items: center; gap: 15px;">
+                            
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <label class="switch">
+                                    <input type="checkbox" 
+                                        id="admin_email_checkbox" 
+                                        <?= ($editMode && !empty($currentEvent['admin_email'])) ? 'checked' : '' ?>
+                                        onchange="toggleNotificationEmail()">
+                                    <span class="slider round"></span>
+                                </label>
+                                
+                                <label for="admin_email_checkbox" style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--text-main);">
+                                    <i class="fas fa-bell" style="color: var(--color-brand);"></i>
+                                    <span>Notifier</span>
+                                </label>
+                            </div>
+
                             <input type="email" 
                                 name="admin_email" 
-                                placeholder="admin@domain.com"
+                                placeholder="votre@email.com"
                                 value="<?= $editMode ? htmlspecialchars($currentEvent['admin_email'] ?? '') : htmlspecialchars($lastAdminEmail) ?>"
                                 id="admin_email_input"
-                                style="display: <?= ($editMode && !empty($currentEvent['admin_email'])) ? 'block' : 'none' ?>;">
+                                style="display: <?= ($editMode && !empty($currentEvent['admin_email'])) ? 'block' : 'none' ?>; width: 250px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid #dcdcdc;">
                         </div>
                         
                         <div>

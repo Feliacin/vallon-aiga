@@ -3,7 +3,7 @@
     $metaDesc = "Le Vallon d'Aïga, lieu insolite au cœur de l'Ariège, hébergement, restauration, accueil de groupes.";
     $loadSwiper = true;
     $loadAOS = true;
-    include 'includes/header.php'; 
+    include 'includes/header.php';
 ?>
 
 <main>
@@ -13,28 +13,28 @@
             <div class="swiper presentation-swiper">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_1.avif" alt="Hébergement Vallon d'Aïga">
+                        <img src="assets/images/caroussel/vallon.avif" alt="Hébergement Vallon d'Aïga">
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_2.avif" alt="Restauration locale">
+                        <img src="assets/images/caroussel/salon.avif" alt="Restauration locale">
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_3.avif" alt="Bien-être et nature">
+                        <img src="assets/images/caroussel/enfants.avif" alt="Bien-être et nature">
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_4.avif" alt="Activités nature">
+                        <img src="assets/images/caroussel/paysage.avif" alt="Activités nature">
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_5.avif" alt="Séminaires et événements">
+                        <img src="assets/images/caroussel/ane.avif" alt="Séminaires et événements">
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_6.avif" alt="Séminaires et événements">
+                        <img src="assets/images/caroussel/restauration.avif" alt="Séminaires et événements">
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_7.avif" alt="Séminaires et événements">
+                        <img src="assets/images/caroussel/vue-aerienne.avif" alt="Séminaires et événements">
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/images/caroussel/photo_8.avif" alt="Séminaires et événements">
+                        <img src="assets/images/caroussel/mariage.avif" alt="Séminaires et événements">
                     </div>
                 </div>
                 <div class="swiper-button-next"></div>
@@ -57,27 +57,27 @@
 
             <!-- Nos services -->
             <div class="cards-grid layout-services">
-                <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                <a href="services" class="service-card" data-aos="fade-up" data-aos-delay="0">
                     <div class="service-icon">
                         <i class="fas fa-bed"></i>
                     </div>
                     <h3>Hébergement</h3>
                     <p>Chambres et dortoirs</p>
-                </div>
-                <div class="service-card" data-aos="fade-up" data-aos-delay="150">
+                </a>
+                <a href="services" class="service-card" data-aos="fade-up" data-aos-delay="150">
                     <div class="service-icon">
                         <i class="fas fa-utensils"></i>
                     </div>
                     <h3>Restauration</h3>
                     <p>Cuisine bio et locale</p>
-                </div>
-                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                </a>
+                <a href="services" class="service-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="service-icon">
                         <i class="fas fa-users"></i>
                     </div>
                     <h3>Espaces de réunion</h3>
                     <p>Salles de vie et de pratique</p>
-                </div>
+                </a>
             </div>
             <i class="fas fa-leaf deco-icon deco-green size-lg pos-bottom-right"></i>
             <div class="text-block" data-aos="fade-up">

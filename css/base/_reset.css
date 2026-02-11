@@ -1,11 +1,27 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* On s'assure que les sections ne poussent pas non plus le contenu */
+main, section {
+  width: 100%;
+}
+
 body {
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
   font-family: var(--font-body);
   font-size: 1.15rem;
   line-height: 1.8;
   color: var(--text-main);
   background: var(--bg-body);
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {

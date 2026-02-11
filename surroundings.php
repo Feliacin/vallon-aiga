@@ -25,10 +25,10 @@
                 <div class="zigzag-content">
                     <h2>Voyage au centre de la Terre</h2>
                     <p>
-                        À seulement 5 minutes du centre, enfoncez-vous dans les profondeurs de la <a href="#" class="simple-link"><strong>grotte de Lombrives</strong></a>, la plus vaste d'Europe. Ses immenses voûtes de calcaire abritent d'antiques légendes.
+                        À seulement 5 minutes du centre, enfoncez-vous dans les profondeurs de la <a href="https://www.grottedelombrives.com/" target="_blank" class="simple-link"><strong>grotte de Lombrives</strong></a>, la plus vaste d'Europe. Ses immenses voûtes de calcaire abritent d'antiques légendes.
                     </p>
                     <p>
-                        Pour une émotion plus artistique, direction la <strong><a href="#" class="simple-link">grotte de Niaux</a></strong>. À la lueur des torches, les peintures magdaléniennes vieilles de 14 000 ans surgissent de l'obscurité.
+                        Pour une émotion plus artistique, direction la <strong><a href="https://www.sites-touristiques-ariege.fr/grotte-de-niaux/" target="_blank" class="simple-link">grotte de Niaux</a></strong>. À la lueur des torches, les peintures magdaléniennes vieilles de 14 000 ans surgissent de l'obscurité.
                     </p>
                 </div>
                 <div class="zigzag-visual">
@@ -43,7 +43,7 @@
                         L'histoire de la région est gravée dans la pierre. Perchés sur leur éperon rocheux, les châteaux de <strong>Montségur</strong> et de <strong>Roquefixade</strong> perpétuent le souvenir de l'histoire tragique des Cathares.
                     </p>
                     <p>
-                        Ne manquez pas de visiter l'orgueilleux <a href="#" class="simple-link"><strong>château des comtes de Foix</strong></a> qui domine la ville, ou les églises romanes plus discrètes qui jalonnent nos vallées.
+                        Ne manquez pas de visiter l'orgueilleux <a href="https://www.sites-touristiques-ariege.fr/chateau-de-foix/" target="_blank" class="simple-link"><strong>château des comtes de Foix</strong></a> qui domine la ville, ou les églises romanes plus discrètes qui jalonnent nos vallées.
                     </p>
                 </div>
                 <div class="zigzag-visual">
@@ -58,7 +58,7 @@
                         À 20 minutes en voiture, découvrez la jolie ville d’<strong>Ax-les-thermes</strong>. Ce village de montagne est célèbre pour ses sources chaudes naturelles.
                     </p>
                     <p>
-                        C'est l'endroit rêvé pour profiter des <a href="#" class="simple-link"><strong>Bains du Couloubret</strong></a> : une expérience de relaxation et de bien-être très appréciée pour délasser les muscles après une journée de randonnée.
+                        C'est l'endroit rêvé pour profiter des <a href="https://acqs.com/" target="_blank" class="simple-link"><strong>Bains du Couloubret</strong></a> : une expérience de relaxation et de bien-être très appréciée pour délasser les muscles après une journée de randonnée.
                     </p>
                 </div>
                 <div class="zigzag-visual">

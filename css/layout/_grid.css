@@ -48,14 +48,21 @@ main section {
 
 /* --- MOBILE --- */
 @media (max-width: 768px) {
+  main section {
+    padding: var(--space-md) 0;
+  }
+
   .cards-grid, 
   .cards-grid.layout-services {
     grid-template-columns: 1fr; /* Une seule colonne */
+    justify-items: center;      /* Centre les cartes horizontalement */
     gap: var(--space-md);
-    max-width: 100%;
+    margin: var(--space-lg) auto;
   }
-  
-  main section {
-    padding: var(--space-lg) 0;
+
+  /* Densité des blocs de texte */
+  .text-block {
+    font-size: 1.1rem; /* Texte légèrement plus petit pour une meilleure tenue */
+    line-height: 1.7;   /* Interlignage un poil plus serré */
   }
 }

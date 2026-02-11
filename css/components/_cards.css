@@ -12,6 +12,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-decoration: none; /* Pour les liens */
+    color: inherit; /* Hérite de la couleur du texte */
 }
 
 .service-card:hover {
@@ -113,4 +115,40 @@
     color: var(--text-muted);
     margin-bottom: 1.5rem;
     flex-grow: 1; 
+}
+
+@media (max-width: 768px) {
+  .service-card {
+    width: 280px;          /* Largeur contenue pour ne pas étouffer l'écran */
+    height: 280px;         /* Hauteur identique pour le carré parfait */
+    aspect-ratio: 1 / 1;
+    padding: 1.5rem;       /* Espace intérieur équilibré */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;        /* Sécurité pour le centrage */
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    /* On limite le texte pour qu'il ne déborde pas du carré */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }

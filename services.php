@@ -11,7 +11,7 @@
         <div class="container">
             <div class="text-block intro-fade-in">
                 <h1>Des séjours pour tous</h1>
-                <p>De la réservation individuelle à la privatisation du site, d'un passage d'une nuit à un séjour d'un mois, nous accueillons tous les projets. le Vallon d'Aïga module ses espaces et ses services pour s'adapter à votre rythme.</p>
+                <p>De la réservation individuelle à la privatisation du site, d'un passage d'une nuit à un séjour d'un mois, le Vallon d'Aïga module ses espaces et ses services pour s'adapter à votre rythme. N'hésitez pas à nous contacter pour un tarif ou un devis.</p>
             </div>
 
             <div class="separator-horizontal"></div>
@@ -32,14 +32,13 @@
                 </div>
 
                 <div class="service-block" data-aos="fade-up">
+                    <img src="assets/images/public/stages.avif" alt="">
                     <div class="text-content">
                         <h3>Stages, Associations & Clubs</h3>
                         <p>De grandes salles et de beaux extérieurs pour pratiquer ensemble votre passion.</p>
                     </div>
-                    <img src="assets/images/public/stages.avif" alt="">
                 </div>
 
-                <!-- et ainsi de suite, en alternant l’ordre img / text-content -->
                 <div class="service-block" data-aos="fade-up">
                     <img src="assets/images/public/entreprises.avif" alt="">
                     <div class="text-content">
@@ -49,11 +48,11 @@
                 </div>
 
                 <div class="service-block" data-aos="fade-up">
+                    <img src="assets/images/public/ecoles.avif" alt="">
                     <div class="text-content">
                         <h3>Ecoles & colos</h3>
                         <p>Un cadre paisible et sécurisé parfait pour les groupes d'enfants. Des ateliers de sensibilisation au développement durable vous sont aussi proposés par Kpsens.</p>
                     </div>
-                    <img src="assets/images/public/ecoles.avif" alt="">
                 </div>
 
             </div>

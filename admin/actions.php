@@ -58,15 +58,13 @@ if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
 
     // 1. Récupérer l'image pour la supprimer du dossier
-    $stmt = $pdo->prepare("SELECT image_path FROM evenements WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT image_path, document_path FROM evenements WHERE id = ?");
     $stmt->execute([$id]);
     $eventToDelete = $stmt->fetch();
     
-    if ($eventToDelete && !empty($eventToDelete['image_path'])) {
-        $fullPath = '../' . $eventToDelete['image_path'];
-        if (file_exists($fullPath)) {
-            unlink($fullPath);
-        }
+    if ($eventToDelete) {
+        if (!empty($eventToDelete['image_path']) && file_exists('../' . $eventToDelete['image_path'])) unlink('../' . $eventToDelete['image_path']);
+        if (!empty($eventToDelete['document_path']) && file_exists('../' . $eventToDelete['document_path'])) unlink('../' . $eventToDelete['document_path']);
     }
 
     // 2. Supprimer de la BDD
@@ -81,6 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $isUpdate = !empty($_POST['event_id']);
     $status = $_POST['submit_action'] === 'draft' ? 'brouillon' : 'publie';
     $imagePath = $_POST['current_image'] ?? ''; 
+    $docPath = $_POST['current_document'] ?? '';
     $formConfig = isset($_POST['has_form']) ? ($_POST['form_config'] ?? null) : null;
     $adminEmail = !empty($_POST['admin_email']) ? trim($_POST['admin_email']) : null;
     
@@ -97,16 +96,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // Upload Document
+    if (isset($_FILES['document_file']) && $_FILES['document_file']['error'] === 0) {
+        $ext = strtolower(pathinfo($_FILES['document_file']['name'], PATHINFO_EXTENSION));
+        if(in_array($ext, ['pdf', 'jpg', 'jpeg', 'png'])) {
+            $newName = uniqid('doc_') . '.' . $ext;
+            if (move_uploaded_file($_FILES['document_file']['tmp_name'], '../assets/uploads/' . $newName)) {
+                if (!empty($docPath) && file_exists('../' . $docPath)) unlink('../' . $docPath);
+                $docPath = 'assets/uploads/' . $newName;
+            }
+        }
+    }
+
     try {
         if ($isUpdate) {
-            $sql = "UPDATE evenements SET title=?, start_date=?, end_date=?, image_path=?, summary=?, description=?, status=?, form_config=?, admin_email=? WHERE id=?";
+            $sql = "UPDATE evenements SET title=?, start_date=?, end_date=?, image_path=?, document_path=?, summary=?, description=?, status=?, form_config=?, admin_email=? WHERE id=?";
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig, $adminEmail, $_POST['event_id']]);
+            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $docPath,  $_POST['summary'], $_POST['description'], $status, $formConfig, $adminEmail, $_POST['event_id']]);
             $msg = "success|Événement mis à jour";
         } else {
-            $sql = "INSERT INTO evenements (title, start_date, end_date, image_path, summary, description, status, form_config, admin_email) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            $sql = "INSERT INTO evenements (title, start_date, end_date, image_path, document_path, summary, description, status, form_config, admin_email) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $_POST['summary'], $_POST['description'], $status, $formConfig, $adminEmail]);
+            $stmt->execute([$_POST['title'], $_POST['start_date'], $_POST['end_date'] ?: $_POST['start_date'], $imagePath, $docPath, $_POST['summary'], $_POST['description'], $status, $formConfig, $adminEmail]);
             $msg = "success|Événement créé";
         }
     } catch (Exception $e) {

@@ -24,14 +24,14 @@
 <main>
     <div class="container">
         <section>
-            <div class="text-block" data-aos="fade-up">
+            <div class="text-block intro-fade-in">
                 <h1>Mentions Légales</h1>
                 <p>Informations réglementaires concernant ce site</p>
                 <div class="separator-horizontal"></div>
             </div>
         </section>
 
-        <section class="legal-section" data-aos="fade-up">
+        <section class="legal-section" data-aos="fade-up" data-aos-delay="800">
             <h2>Édition du site</h2>
             <p>
                 Le site <strong>vallon-aiga.com</strong> est édité par la <strong>SCIC SARL Vallon d'Aïga</strong>,<br>
@@ -39,9 +39,9 @@
             </p>
             <p>
                 <strong>Siège social :</strong> 2 chemin du col d'Ussat, 09400 Ornolac - Ussat les bains<br>
-                <strong>SIRET :</strong> [Ton numéro]<br>
-                <strong>RCS :</strong> Foix [Ton numéro]<br>
-                <strong>TVA :</strong> [Ton numéro]
+                <strong>SIRET :</strong> 82315967800015<br>
+                <strong>RCS :</strong> Foix<br>
+                <strong>TVA :</strong> FR84823159678
             </p>
             <p>
                 <strong>Directeur de la publication :</strong> Charlotte Maurier<br>

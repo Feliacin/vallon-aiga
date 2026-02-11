@@ -196,24 +196,61 @@ footer a:hover {
     padding: var(--space-sm) 0;
 }
 
-/* Responsive */
+/* --- Adaptations Mobile (écrans < 768px) --- */
 @media (max-width: 768px) {
-  footer .container {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-  }
-  
   footer {
     padding: var(--space-lg) 0 var(--space-md);
-  }
-  
-  .cta-title {
-    font-size: 1.5rem;
+    text-align: center; /* On centre tout par défaut pour l'équilibre */
   }
 
-  .legal-signature {
-    padding-top: 20px;
+  footer .container {
+    grid-template-columns: 1fr; /* Une seule colonne */
+    gap: var(--space-xl);
+  }
+
+  /* 1. Colonne Contact & Social */
+  .footer-column .social-links {
+    justify-content: center; /* Centre les icônes FB/IG */
+    margin-bottom: var(--space-md);
+  }
+
+  .footer-column .contact-item {
+    justify-content: center; /* Aligne les icônes et le texte au centre */
+    margin-bottom: 0.8rem;
+  }
+
+  /* 2. Colonne Accès */
+  .footer-column:nth-child(2) {
+    padding: var(--space-md) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Séparateurs subtils */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* 3. Colonne Engagement (CTA) */
+  .cta-column {
+    align-items: center; /* On repasse au centre (était à droite sur desktop) */
     text-align: center;
-    width: 100%;
-}
+  }
+
+  .cta-title {
+    font-size: 1.8rem; /* Plus lisible sur mobile que le 2.5rem */
+    margin-top: 1rem;
+  }
+
+  .cta-text {
+    max-width: 280px; /* On évite que le texte ne s'étale trop */
+    margin: 0 auto;
+  }
+
+  /* 4. Signature Légale */
+  .legal-signature {
+    margin-top: var(--space-lg);
+    display: flex;
+    flex-direction: column; /* Signature sur deux lignes pour plus d'espace */
+    gap: 0.5rem;
+  }
+
+  .legal-signature .separator {
+    display: none; /* On cache le point séparateur devenu inutile */
+  }
 }

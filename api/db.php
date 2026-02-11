@@ -1,10 +1,20 @@
 <?php
-// api/db.php
+
+// Connexion sur Laragon
 $host = 'localhost';
 $db   = 'vallon_db';
-$user = 'root';      // Par défaut sur Laragon
-$pass = '';          // Par défaut vide sur Laragon
+$user = 'root';
+$pass = '';
 $charset = 'utf8mb4';
+
+// Connexion sur OVH
+// $host = 'vallongdb.mysql.db';
+// $db   = 'vallongdb';
+// $user = 'vallongdb';
+// $pass = 'JeanYves12';
+// $charset = 'utf8mb4';
+
+
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=$charset", $user, $pass, [

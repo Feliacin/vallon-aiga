@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 title: event.title,
                 date: event.date,
                 image: event.image_path,
+                document: event.document_path,
                 summary: event.summary,
                 description: event.description,
                 form_config: event.form_config,
@@ -52,9 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('article');
             card.className = 'visual-card'; 
             card.setAttribute('data-aos', 'fade-up');
+            const eventImage = event.image ? event.image : 'assets/images/default-event.avif';
 
             card.innerHTML = `
-                <img src="${event.image}" alt="${event.title}" class="card-image">
+                <img src="${eventImage}" alt="${event.title}" class="card-image">
                 <div class="card-content">
                     <span class="card-meta">${event.date}</span>
                     <h3>${event.title}</h3>
@@ -71,13 +73,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function openModal(event) {
-        modalImg.src = event.image;
+        if (event.image) {
+            modalImg.src = event.image;
+            modalImg.style.display = 'block'; // On affiche l'image
+        } else {
+            modalImg.style.display = 'none';  // On cache l'image si elle n'existe pas
+        }
         modalDate.textContent = event.date;
         modalTitle.textContent = event.title;
         modalDesc.innerHTML = autoLink(event.description);
 
-        // Ajouter le bouton de formulaire si l'événement en a un
-        modalRegisterBtn.innerHTML = '';
+        modalRegisterBtn.innerHTML = ''; // On vide le conteneur de boutons
+
+        // 1. Bouton Brochure (si présent)
+        if (event.document) {
+            const docLink = document.createElement('a');
+            docLink.href = event.document;
+            docLink.target = '_blank';
+            docLink.className = 'btn-ghost';
+            docLink.textContent = 'Brochure';
+            docLink.style.marginTop = '1.5rem';
+            docLink.style.marginRight = '10px'; // Espace avec le bouton suivant
+            modalRegisterBtn.appendChild(docLink);
+        }
+
         if (event.form_config) {
             const formButton = document.createElement('button');
             formButton.className = 'btn-ghost';
