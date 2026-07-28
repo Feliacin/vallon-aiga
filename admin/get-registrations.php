@@ -4,7 +4,7 @@ require '../api/db.php';
 $event_id = (int)$_GET['event_id'];
 
 // Récupération des inscriptions
-$stmt = $pdo->prepare("SELECT * FROM inscriptions WHERE event_id = ? ORDER BY created_at DESC");
+$stmt = $pdo->prepare("SELECT * FROM inscriptions WHERE event_id = ? ORDER BY LOWER(responses->>'$.Nom') ASC, created_at DESC");
 $stmt->execute([$event_id]);
 $inscriptions = $stmt->fetchAll();
 
@@ -29,10 +29,10 @@ $columns = array_keys($first);
         <table class="table-inscriptions">
             <thead>
                 <tr>
-                    <th>Date</th>
                     <?php foreach($columns as $col): ?>
                         <th><?= htmlspecialchars($col) ?></th>
                     <?php endforeach; ?>
+                    <th>Date</th>
                     <th style="text-align:center;"></th>
                 </tr>
             </thead>
@@ -41,13 +41,13 @@ $columns = array_keys($first);
                     $data = json_decode($ins['responses'], true);
                 ?>
                 <tr>
-                    <td class="col-date">
-                        <?= date('d/m H:i', strtotime($ins['created_at'])) ?>
-                    </td>
-                    
                     <?php foreach($columns as $col): ?>
                         <td><?= htmlspecialchars($data[$col] ?? '-') ?></td>
                     <?php endforeach; ?>
+                    
+                    <td class="col-date">
+                        <?= date('d/m H:i', strtotime($ins['created_at'])) ?>
+                    </td>
                     
                     <td class="col-action">
                         <button type="button" class="btn-icon-sm delete" data-inscription-id="<?= $ins['id'] ?>"

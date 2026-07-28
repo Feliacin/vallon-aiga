@@ -8,7 +8,7 @@ if (isset($_GET['export_csv'])) {
     header('Content-Disposition: attachment; filename="inscriptions_' . date('Y-m-d_H-i') . '.csv"');
     
     $event_id = (int)$_GET['event_id'];
-    $stmt = $pdo->prepare("SELECT * FROM inscriptions WHERE event_id = ? ORDER BY created_at DESC");
+    $stmt = $pdo->prepare("SELECT * FROM inscriptions WHERE event_id = ? ORDER BY LOWER(responses->>'$.Nom') ASC, created_at DESC");
     $stmt->execute([$event_id]);
     $inscriptions = $stmt->fetchAll();
     
@@ -22,15 +22,16 @@ if (isset($_GET['export_csv'])) {
     
     // En-têtes CSV
     $output = fopen('php://output', 'w');
-    fputcsv($output, array_merge(['Date'], $columns), ';');
+    fputcsv($output, array_merge($columns, ['Date']), ';');
     
     // Données
     foreach($inscriptions as $ins) {
         $data = json_decode($ins['responses'], true);
-        $row = [date('d/m/Y H:i', strtotime($ins['created_at']))];
+        $row = [];
         foreach($columns as $col) {
             $row[] = $data[$col] ?? '-';
         }
+        $row[] = date('d/m/Y H:i', strtotime($ins['created_at']));
         fputcsv($output, $row, ';');
     }
     

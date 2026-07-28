@@ -40,3 +40,14 @@ h3 {
   font-size: 1.5rem;
   margin: 1rem 0 0.8rem; /* marge réduite sous les h3 */
 }
+
+@media (max-width: 768px) {    
+  h1 { 
+        font-size: 2.1rem;
+        margin-bottom: var(--space-md);
+    }
+    
+    h2 { 
+        font-size: 1.8rem;
+    }
+}

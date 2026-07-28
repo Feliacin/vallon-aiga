@@ -61,9 +61,9 @@
                 <i class="fas fa-leaf deco-icon deco-warm size-md pos-top-right"></i>
                 <h3><i class="fas fa-bed"></i>&ensp;Hébergement</h3>
                 <ul class="custom-list">
-                    <li><strong>13 chambres </strong> de 2 à 5 personnes</li>
+                    <li><strong>15 chambres </strong> de 2 à 5 personnes</li>
                     <li><strong>2 dortoirs</strong> de 12 lits</li>
-                    <li>Jusqu'à <strong>61 personnes</strong> en dur</li>
+                    <li>Jusqu'à <strong>78 personnes</strong> en dur</li>
                     <li>Emplacements pour le <strong>camping</strong></li>
                 </ul>
                 <h3><i class="fas fa-utensils"></i>&ensp;Restauration</h3>

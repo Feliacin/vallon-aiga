@@ -120,8 +120,11 @@
 
 .modal-header-img {
     width: 100%;
-    height: 250px;
-    object-fit: cover;
+    height: auto; /* laisser l'image garder ses proportions */
+    max-height: 50vh; /* éviter qu'elle ne devienne trop grande */
+    object-fit: contain; /* affiche l'image entière sans la rogner */
+    object-position: center;
+    background: var(--bg-card); /* couleur de fond pour les zones vides */
 }
 
 .modal-body {

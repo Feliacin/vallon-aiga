@@ -85,7 +85,17 @@
     text-align: justify;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
+    .service-block .text-content h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .service-block .text-content p {
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+
     .services-layout {
         grid-template-columns: 1fr; /* Empile les deux colonnes principales */
         gap: 4rem;

@@ -184,6 +184,13 @@
                     <p>Les Lacets est une association proposant des sorties en montagne pour des enfants ou des adultes en situation de fragilité. Nous les accueillons tout au long de l'année.</p>
                 </a>
 
+                <a class="partner" href="https://hikeandbiketour.fr/" target="_blank">
+                    <div class="logo-wrapper">
+                        <img src="assets/images/partenaires/logo-hikeandbike.avif" alt="Hike & Bike Tour">
+                    </div>
+                    <p>VTT et Randonnée. L'aventure guidée toute l'année.</p>
+                </a>
+
             </div>
         </div>
     </section>

@@ -29,6 +29,11 @@
                 <i class="fas fa-bars"></i>
             </div>
             <div class="nav-container" id="nav-menu">
+                <a href="alert.php" class="header-alert">
+                    <span class="alert-badge">OFFRE D'EMPLOI</span>
+                    <span class="alert-text">Poste de Cuisinier.e</span>
+                </a>
+
                 <h2>Se ressourcer au cœur des Pyrénées</h2>
                 <nav>
                     <ul>
