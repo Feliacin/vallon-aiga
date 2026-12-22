@@ -25,6 +25,9 @@
                         <img src="assets/images/caroussel/paysage.avif" alt="Activités nature">
                     </div>
                     <div class="swiper-slide">
+                        <img src="assets/images/caroussel/parquet.avif" alt="Salle de pratique">
+                    </div>
+                    <div class="swiper-slide">
                         <img src="assets/images/caroussel/ane.avif" alt="Séminaires et événements">
                     </div>
                     <div class="swiper-slide">
