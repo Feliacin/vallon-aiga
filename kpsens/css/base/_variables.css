@@ -1,0 +1,41 @@
+:root {
+  /* --- 1. COULEURS (L'ADN du site) --- */
+  --color-brand:        #1B7285;  /* Eau */
+  --color-brand-light:  #9FD3EA;  /* Bleu clair : départ des dégradés des pastilles */
+  --color-brand-dark:   #1a2e22;  /* Pour le footer et contrastes */
+
+  
+  --color-surface-soft: #E6D8BF;  /* Terre (sable clair) */
+  --color-surface-pale: #F4EDE0;  /* Sable très clair (Bulles, alt) */
+  
+  --text-main:          #3A2618;  /* Texte principal (Brun du logo) */
+  --text-muted:         rgba(58, 38, 24, 0.85); /* Texte secondaire */
+  --text-inverse:       #ffffff;  /* Texte sur fond sombre */
+
+  --bg-body:            #f5f5f5;  /* Fond général */
+  --bg-card:            #ffffff;  /* Fond des cartes */
+
+  --danger:             #991B1B;
+
+  /* --- 2. TYPOGRAPHIE --- */
+  --font-heading:       'Quattrocento', serif;
+  --font-body:          'Sora', sans-serif;
+  --font-artistic:      'Ephesis', cursive;
+
+  /* --- 3. ESPACEMENTS (Rythme) --- */
+  --space-xs:   0.5rem;  /* 8px - Petit détails */
+  --space-sm:   1rem;    /* 16px - Marges standard */
+  --space-gutter: 1.5rem;/* 24px - Espacement interne */
+  --space-md:   2rem;    /* 32px - Séparation de blocs moyens */
+  --space-lg:   3rem;    /* 48px - Séparation de sections */
+  --space-xl:   4rem;    /* 64px - Grands espaces aérés */
+  --space-xxl:  6rem;    /* 96px - Structure majeure */
+
+  /* --- 4. FORMES & OMBRES --- */
+  --radius-sm:  8px;     /* Boutons, petits éléments */
+  --radius-md:  16px;    /* Cartes standard */
+  --radius-lg:  20px;    /* Gros blocs, Slides */
+  
+  --shadow-sm:    0 8px 30px rgba(0,0,0,0.08);
+  --shadow-hover: 0 15px 50px rgba(0,0,0,0.15);
+}

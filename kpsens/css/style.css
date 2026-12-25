@@ -1,0 +1,34 @@
+/* ===== IMPORT POLICES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&family=Sora:wght@300;400;500;600;700&family=Ephesis&display=swap');
+
+/* Copie des styles du Vallon d'Aïga, à adapter pour Kpsens.
+   Les styles propres aux pages du Vallon (css/pages/) n'ont pas été repris. */
+
+/* 1. Configuration de base */
+@import 'base/_variables.css';
+@import 'base/_reset.css';
+
+/* 2. Structure globale (Mise en page) */
+@import 'layout/_grid.css';
+@import 'layout/_header.css';
+@import 'layout/_footer.css';
+@import 'layout/_zigzag.css';
+
+/* 3. Composants réutilisables */
+@import 'components/_titles.css';
+@import 'components/_cards.css';
+@import 'components/_swiper.css';
+@import 'components/_lists.css';
+@import 'components/_notifications.css';
+@import 'components/_quote.css';
+@import 'components/_buttons.css';
+@import 'components/_decorations.css';
+@import 'components/_forms.css';
+@import 'components/_dessins.css';
+@import 'components/_valeurs.css';
+@import 'components/_portail.css';
+@import 'components/_sommaire.css';
+@import 'components/_partenaires.css';
+
+/* 4. Pages (uniquement ce qui est propre à une page) */
+@import 'pages/_activites.css';

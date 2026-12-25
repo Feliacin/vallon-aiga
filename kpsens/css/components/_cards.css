@@ -1,0 +1,204 @@
+/* =========================================
+   1. CARTES SERVICES (Accueil)
+   ========================================= */
+.service-card {
+    background: white; /* Ou var(--bg-card) */
+    border-radius: var(--radius-md);
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    /* Flex pour centrer verticalement si le contenu varie */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none; /* Pour les liens */
+    color: inherit; /* Hérite de la couleur du texte */
+}
+
+.service-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-gutter);
+    background: linear-gradient(135deg, var(--color-brand-light), var(--color-brand));  /* Dégradé du bleu clair au bleu principal */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+}
+
+.service-card h3 {
+    margin-bottom: 0.5rem;
+    /* Ajustement de la taille si nécessaire */
+}
+
+.service-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    opacity: 0.85;
+    margin: 0;
+}
+
+
+/* =========================================
+   2. CARTES VISUELLES (Randos & Événements)
+   ========================================= */
+.visual-card {
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Pour que l'image suive l'arrondi */
+}
+
+.visual-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.visual-card .card-image {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    background-color: var(--color-surface-soft);
+    transition: transform 0.5s ease;
+}
+
+.visual-card:hover .card-image {
+    transform: scale(1.1);
+}
+
+.visual-card .card-content {
+    padding: var(--space-gutter);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Remplit l'espace vide */
+}
+
+/* Métadonnées (Date, Durée...) */
+.visual-card .card-meta {
+    font-size: 0.9rem;
+    color: var(--color-brand);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.visual-card .card-meta i {
+    margin-right: 5px;
+}
+
+.visual-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    margin: 0.5rem 0 0.8rem 0;
+    line-height: 1.3;
+    color: var(--text-main);
+}
+
+.visual-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-grow: 1; 
+}
+
+@media (max-width: 768px) {
+  .service-card {
+    width: 280px;          /* Largeur contenue pour ne pas étouffer l'écran */
+    height: 280px;         /* Hauteur identique pour le carré parfait */
+    aspect-ratio: 1 / 1;
+    padding: 1.5rem;       /* Espace intérieur équilibré */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;        /* Sécurité pour le centrage */
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    /* On limite le texte pour qu'il ne déborde pas du carré */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ========================
+   AJOUTS KPSENS
+   ======================== */
+
+/* Carte illustrée dont l'image est un dessin : montré en entier, sans zoom au survol */
+.visual-card .card-image.is-contain {
+    object-fit: contain;
+    padding: 1.2rem;
+    background: #ffffff;
+}
+
+.visual-card:hover .card-image.is-contain {
+    transform: none;
+}
+
+/* Petites étiquettes dans une carte */
+.tag-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tag-list li {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.75rem;
+    border-radius: 50px;
+    background: var(--color-surface-pale);
+    color: var(--color-brand);
+}
+
+/* Sur mobile, les cartes d'une grille "texte-entier" affichent leur texte en entier
+   (ailleurs, il est coupé à 3 lignes). */
+@media (max-width: 768px) {
+    .cards-grid.texte-entier .service-card {
+        aspect-ratio: auto;
+        height: auto;
+        max-width: 340px;
+    }
+
+    .cards-grid.texte-entier .service-card p {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+    }
+}

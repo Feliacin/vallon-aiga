@@ -1,0 +1,87 @@
+<?php
+    $pageTitle = "Accueil - Kpsens";
+    $metaDesc = "L'association Kpsens s'inscrit dans une dynamique de transition économique, écologique et sociale, au Vallon d'Aïga, en Ariège.";
+    $loadAOS = true; // animations d'apparition au défilement, comme sur le Vallon
+    include 'includes/header.php';
+?>
+
+<main>
+    <!-- Ouverture : l'arc « Cheminons ensemble » puis le mot de bienvenue -->
+    <section>
+        <div class="container">
+            <div class="dessin" role="img" aria-label="Cheminons ensemble ! Observateurs du passé, acteurs du présent, choisissons notre avenir. Contribuer, accompagner, promouvoir.">
+                <!-- Temps 1 : l'arc et le logo -->
+                <img class="temps-1" src="assets/images/slides/slide-3-1.png" alt="">
+                <!-- Temps 2 : les rayons et les textes courbes -->
+                <img class="temps-2" src="assets/images/slides/slide-3-4.png" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-3-3.png" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-3-2.png" alt="">
+                <!-- Temps 3 : les trois missions et leurs flèches -->
+                <img class="temps-3" src="assets/images/slides/slide-3-5.png" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-3-6.png" alt="">
+            </div>
+
+            <div class="text-block intro-fade-in">
+                <h1>Bienvenue sur Kpsens</h1>
+                <p>L'association <strong>Kpsens</strong> s'inscrit dans une dynamique de transition économique, écologique et sociale, nécessaire au développement de modes de vie respectueux de l'Homme et de l'environnement.</p>
+                <p>L'ensemble de ses actions est mu par la valorisation des formes d'intelligence collective et la diffusion d'une information fertile grâce à l'échange et au partage des expériences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Au Vallon d'Aïga : l'épanouissement de l'être humain au cœur des organisations -->
+    <section>
+        <div class="container">
+            <div class="dessin" role="img" aria-label="L'épanouissement de l'être humain au cœur des organisations : connaissance de soi, travail coopératif, facilitation, intelligence collective, connaissance des autres, expérimentation, synergie de groupes. Oser créer pour agir autrement.">
+                <!-- Temps 1 : les personnages et la flèche -->
+                <img class="temps-1" src="assets/images/slides/slide-2-2.png" alt="">
+                <img class="temps-1" src="assets/images/slides/slide-2-1.png" alt="">
+                <!-- Temps 2 : les bulles -->
+                <img class="temps-2" src="assets/images/slides/slide-2-5.png" alt="">
+                <!-- Temps 3 : le feutre, la planète et « Oser créer » -->
+                <img class="temps-3" src="assets/images/slides/slide-2-3.png" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-2-4.png" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-2-6.png" alt="">
+            </div>
+
+            <div class="text-block" data-aos="fade-up">
+                <h2>L'épanouissement de l'être humain</h2>
+                <p>Nous vous accueillons dans un cadre serein à notre centre, <a class="simple-link" href="https://www.vallon-aiga.com/accueil">le Vallon d'Aïga</a>, situé à Ornolac-Ussat-les-Bains en Ariège. Ce lieu, se trouvant au milieu de la nature, permet de s'y reposer, de s'y ressourcer, mais aussi de s'y retrouver.</p>
+                <p>Parce que l'apprentissage de la connaissance de soi est un enjeu majeur dans l'émergence d'un vivre ensemble harmonieux, Kpsens est guidée par une véritable volonté de replacer l'épanouissement de l'être humain au cœur des organisations et de leurs projets.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Semons les idées de demain : pensée globale, action locale -->
+    <section>
+        <div class="container">
+            <div class="dessin" role="img" aria-label="Pensée globale, action locale : le collectif, l'homme, la nature. Cap vers plus de sens.">
+                <!-- L'ordre des images fixe la superposition ; les classes fixent l'ordre d'apparition -->
+                <!-- Temps 2 : la tête et la main avec leurs flèches -->
+                <img class="temps-2" src="assets/images/slides/slide-1-4.png" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-1-3.png" alt="">
+                <!-- Temps 1 : les engrenages, le logo et le ruban -->
+                <img class="temps-1" src="assets/images/slides/slide-1-2.png" alt="">
+                <!-- Temps 3 : le collectif, l'homme, la nature -->
+                <img class="temps-3" src="assets/images/slides/slide-1-5.png" alt="">
+                <img class="temps-1" src="assets/images/slides/slide-1-1.png" alt="">
+            </div>
+
+            <div class="text-block" data-aos="fade-up">
+                <h2>Semons les idées de demain</h2>
+                <p>Expérimenter localement de nouveaux projets, c'est créer l'émergence d'un mouvement de citoyenneté nouveau.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lien vers le portail commun au Vallon d'Aïga et à Kpsens -->
+    <div class="back-to-roots-container">
+        <a href="../index.html" class="whimsical-portal-link">
+            <i class="fas fa-leaf portal-icon left-icon"></i>
+            <span class="portal-text">Une vision, deux visages</span>
+            <i class="fas fa-leaf portal-icon right-icon"></i>
+        </a>
+    </div>
+</main>
+
+<?php include 'includes/footer.php'; ?>

@@ -1,0 +1,59 @@
+/* ===== LOGOS DE PARTENAIRES (même rendu que la page éthique du Vallon) ===== */
+
+/* Les logos se rangent par lignes centrées */
+.partners-text-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-lg) var(--space-xl);
+    max-width: 1000px;
+    margin: var(--space-lg) auto 0;
+}
+
+.partner {
+    display: block;
+    width: 250px;
+    padding: 0 var(--space-xs);
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo-wrapper {
+    height: 120px; /* Hauteur réservée au logo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-gutter);
+}
+
+/* Logo en gris, qui reprend ses couleurs au survol */
+.logo-wrapper img {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.4s ease;
+}
+
+/* Logo fourni sur fond blanc : le blanc se fond dans la page */
+.logo-wrapper img.logo-fond-blanc {
+    mix-blend-mode: multiply;
+}
+
+.partner p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.partner:hover .logo-wrapper img {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.partner:hover p {
+    color: var(--text-main);
+}

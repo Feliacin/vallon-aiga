@@ -1,0 +1,81 @@
+.simple-link {
+    color: var(--color-brand);
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--color-surface-soft); /* Une petite ligne très discrète en bas pour l'accessibilité */
+    transition: all 0.3s ease;
+}
+
+.simple-link:hover {
+    border-bottom: 1px solid var(--color-brand); /* Soulignement qui apparaît doucement au survol */
+    letter-spacing: 0.5px;
+}
+
+.card-btn {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--color-surface-pale);
+    color: var(--color-brand);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.card-btn:hover {
+    background-color: var(--color-surface-soft);
+}
+
+/* Style "Ghost" pour un bouton aérien */
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 30px;
+    
+    background-color: transparent; /* Fond transparent */
+    border: 1px solid var(--color-brand); /* Bordure fine */
+    color: var(--color-brand);
+    
+    border-radius: 50px; /* Arrondi complet pour la douceur */
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    margin-top: 1.5rem;
+}
+
+.btn-ghost.inverted {
+    background-color:var(--color-brand); 
+    color:white;
+}
+
+.btn-ghost:hover {
+    background-color: var(--color-brand);
+    color: white; /* Au survol, il se remplit doucement */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 102, 47, 0.15);
+    cursor: pointer;
+}
+
+/* Optionnel : Icône animée au survol */
+.btn-ghost i {
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+.btn-ghost:hover i {
+    transform: translateX(-3px);
+}
+
+/* --- KPSENS : plusieurs boutons côte à côte, centrés --- */
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: var(--space-sm);
+}

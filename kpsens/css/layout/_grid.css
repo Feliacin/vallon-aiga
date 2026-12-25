@@ -1,0 +1,87 @@
+/* ========================
+   GRILLE & CONTENEURS
+   ======================== */
+
+/* Le conteneur principal centré */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  position: relative;
+  width: 100%;
+}
+
+/* Espacement standard des sections */
+main section {
+  padding: var(--space-lg) 0;
+}
+
+/* --- GRILLE UNIFIÉE POUR CARTES --- */
+/* Utilisée pour : Événements, Randonnées, etc. */
+.cards-grid {
+  display: grid;
+  /* "auto-fill" est mieux pour les catalogues : remplit la ligne autant que possible */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+  gap: var(--space-lg);
+  margin: var(--space-lg) auto;
+  width: 100%;
+}
+
+/* --- VARIANTE : ACCUEIL (SERVICES) --- */
+/* On ajoute cette classe en plus de .cards-grid sur la page d'accueil */
+.cards-grid.layout-services {
+  /* "auto-fit" force les 3 éléments à s'étirer pour centrer le tout proprement */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 1000px; /* On garde le bloc un peu plus étroit comme avant */
+  margin: var(--space-xxl) auto; /* Plus d'espace au dessus sur l'accueil */
+}
+
+
+/* --- TEXTES --- */
+.text-block {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.25rem;
+    line-height: 1.95;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+  main section {
+    padding: var(--space-md) 0;
+  }
+
+  .cards-grid, 
+  .cards-grid.layout-services {
+    grid-template-columns: 1fr; /* Une seule colonne */
+    justify-items: center;      /* Centre les cartes horizontalement */
+    gap: var(--space-md);
+    margin: var(--space-lg) auto;
+  }
+
+  /* Densité des blocs de texte */
+  .text-block {
+    font-size: 1.1rem; /* Texte légèrement plus petit pour une meilleure tenue */
+    line-height: 1.7;   /* Interlignage un poil plus serré */
+  }
+}
+
+/* ========================
+   AJOUTS KPSENS (communs à toutes les pages)
+   ======================== */
+
+/* Défilement doux vers une section (liens du sommaire) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* On arrive un peu au-dessus du titre de la section visée */
+main section[id] {
+    scroll-margin-top: 1rem;
+}
+
+/* Alternance de fonds : ajouter "section-blanche" à une section sur deux */
+.section-blanche {
+    background-color: #ffffff;
+}

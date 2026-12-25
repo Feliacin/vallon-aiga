@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vallon-aiga",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "localhost:8000", "dev/router.php"],
+      "port": 8000
+    }
+  ]
+}

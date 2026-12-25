@@ -1,0 +1,226 @@
+header {
+  background: var(--color-surface-soft);
+}
+
+header .nav-container {
+  text-align:right;
+}
+
+header .container {
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header img {
+  height: 130px;
+}
+
+header h2 {
+  font-size: 1.7rem;
+  border-bottom: 3px solid var(--color-brand);
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+header nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: flex-end;
+}
+
+header nav a {
+  position: relative;
+  text-decoration: none; /* enlève tout soulignement par défaut */
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -6px; /* ou -8px selon ton goût */
+  left: 50%;
+  background: var(--text-main);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+  width: 100%;  /* apparition animée */
+}
+
+/* --- Adaptations pour mobiles et tablettes --- */
+@media (max-width: 768px) {
+  header .container {
+    flex-direction: row; /* Aligne logo et burger sur la même ligne */
+    justify-content: space-between;
+    padding: 0.5rem 1.5rem;
+    align-items: center;
+    position: relative;
+    z-index: 1001;
+  }
+
+  header img {
+    height: 70px;
+  }
+
+  /* Cache le slogan sur mobile pour épurer l'en-tête */
+  header h2 {
+    display: none; 
+  }
+
+  /* Style du bouton burger */
+  .menu-toggle {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--color-brand);
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  /* Le menu caché par défaut */
+  header .nav-container {
+    position: absolute;
+    top: 100%; /* S'affiche juste en dessous du header */
+    left: 0;
+    width: 100%;
+    background: var(--color-surface-soft);
+    overflow: hidden; /* Important pour l'animation */
+    
+    /* État initial pour l'animation */
+    max-height: 0; 
+    transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+    z-index: 1000;
+  }
+
+  /* Classe qui sera ajoutée via JS pour afficher le menu */
+  header .nav-container.active {
+    display: block;
+    text-align: center;
+    max-height: 400px; /* Une valeur supérieure à la taille réelle du menu */
+  }
+
+  header nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  header nav a {
+    font-size: 1rem;
+    padding: 8px 20px;
+    width: 100%;
+    text-align: center;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+
+  header nav a:hover::after {
+    width: 0; /* On désactive l'effet de soulignement sur mobile */
+  }
+
+  header nav a:active {
+    background: rgba(0,0,0,0.03);
+  }
+}
+
+/* Bloc d'alerte */
+.header-alert {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 5rem;    /* Crée l'espace nécessaire avant le h2 */
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.header-alert:hover {
+  opacity: 0.8;
+}
+
+.alert-badge {
+  background-color: var(--danger);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.8px;
+}
+
+.alert-text {
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+
+  .header-alert {
+    align-items: center;
+    padding-bottom: 0;
+    margin-bottom: 1rem;
+  }
+}
+
+/* On cache le bouton burger sur ordinateur */
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* --- Kpsens : taille du logo --- */
+header img.logo {
+  height: auto;
+  max-height: 130px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  header img.logo {
+    max-height: 70px;
+  }
+}
+
+/* --- Kpsens : bandeau de dessins en fond du header ---
+   Le bandeau est calé sur le logo (et non sur la fenêtre) : son halo, situé à 11,5 % de la
+   largeur de l'image, reste ainsi centré sur le logo à toutes les tailles d'écran. */
+header {
+  position: relative;
+  /* Centre du logo depuis le bord gauche de la fenêtre :
+     marge autour du conteneur de 1200px + marge intérieure + demi-largeur du logo */
+  --logo-center: calc(max(0px, (100vw - 1200px) / 2) + var(--space-md) + 65px);
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--logo-center);
+  height: 100%;
+  aspect-ratio: 2000 / 246;            /* proportions de l'image */
+  transform: translateX(-11.5%);       /* amène le centre du halo sur le centre du logo */
+  background: url('../../assets/images/habillage-header.webp') center / 100% 100% no-repeat;
+  opacity: 0.6;                        /* Intensité des dessins : 0 = invisibles, 1 = très présents */
+  mix-blend-mode: multiply;            /* Les traits se fondent dans la couleur terre */
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  header {
+    --logo-center: calc(1.5rem + 35px);
+  }
+}

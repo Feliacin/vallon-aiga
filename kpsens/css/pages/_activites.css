@@ -1,0 +1,35 @@
+/* ===== PAGE « LES ACTIVITÉS » =====
+   Seulement ce qui est propre à cette page. Tout le reste (blocs alternés, sommaire,
+   fonds alternés, logos, étiquettes, boutons…) est dans layout/ et components/. */
+
+/* Les trois séjours côte à côte */
+.cards-grid.layout-sejours {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-md) auto var(--space-lg);
+}
+
+/* Accompagnement : deux listes côte à côte */
+.deux-listes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+    max-width: 900px;
+    margin: var(--space-lg) auto;
+}
+
+.deux-listes h3 {
+    font-size: 1.6rem;
+    margin-bottom: var(--space-sm);
+}
+
+@media (max-width: 768px) {
+    .cards-grid.layout-sejours,
+    .deux-listes {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid.layout-sejours {
+        max-width: 400px;
+    }
+}

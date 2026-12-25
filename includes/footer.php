@@ -62,8 +62,8 @@
         <!-- Colonne 3 : CTA -->
         <div class="footer-column cta-column">
             <p class="cta-text">Faites vivre un projet de transition écologique ancré dans une économie solidaire</p>
-            <a href="adherer">
-                <h2 class="cta-title">Devenez sociétaire</h2>
+            <a class="footer-btn" href="adherer">
+                <i class="fas fa-seedling"></i> Devenez sociétaire
             </a>
             <div class="legal-signature">
                 <span class="copyright">&copy; 2026 Vallon d'Aïga</span>

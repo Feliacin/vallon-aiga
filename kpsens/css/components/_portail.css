@@ -1,0 +1,53 @@
+/* ===== LIEN VERS LE PORTAIL (même style que « Retour au portail » du Vallon) ===== */
+
+.back-to-roots-container {
+    text-align: center;
+    margin: 0 auto var(--space-lg);
+}
+
+.whimsical-portal-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.5s ease;
+    gap: 15px;
+    padding: 10px;
+}
+
+.portal-text {
+    font-family: var(--font-artistic);
+    font-size: 2.5rem;
+    color: var(--color-brand);
+    transition: all 0.5s ease;
+    text-shadow: 0 2px 5px rgba(255,255,255,0.5);
+}
+
+.portal-icon {
+    font-size: 1.4rem;
+    color: var(--color-brand);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* L'icône de droite est le miroir de celle de gauche */
+.right-icon {
+    margin-left: 5px;
+    transform: scaleX(-1);
+}
+
+/* Au survol : les lettres s'écartent et les feuilles s'ouvrent */
+.whimsical-portal-link:hover .portal-text {
+    letter-spacing: 2px;
+}
+
+.whimsical-portal-link:hover .left-icon {
+    transform: translateX(-10px) rotate(-15deg) scale(1.1);
+}
+
+.whimsical-portal-link:hover .right-icon {
+    transform: translateX(10px) scaleX(-1) rotate(-15deg) scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .portal-text { font-size: 1.65rem; white-space: nowrap; }
+    .whimsical-portal-link { gap: 8px; }
+}

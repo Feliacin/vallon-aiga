@@ -1,0 +1,231 @@
+/* ===== FOOTER KPSENS =====
+   Même structure que celui du Vallon (dégradé en diagonale, 3 colonnes),
+   mais dans les tons terre. */
+
+footer {
+  /* Couleurs propres au footer : à ajuster ici */
+  --footer-dark:   #3A2618;  /* Brun du logo (bords du dégradé) */
+  --footer-mid:    #8A6846;  /* Terre (cœur du dégradé) */
+  --footer-accent: #E6D8BF;  /* Sable clair : icônes, titres, bouton */
+
+  background: linear-gradient(135deg, var(--footer-dark) 0%, var(--footer-mid) 50%, var(--footer-dark) 100%);
+  color: var(--text-inverse);
+  padding: var(--space-md) 0 var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+footer .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-xl);
+  align-items: center;   /* Chaque colonne est centrée verticalement */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+footer a {
+  color: var(--text-inverse);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--footer-accent);
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin: 0 0 var(--space-sm);
+}
+
+/* --- Colonne Contact --- */
+.footer-column .contact-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  gap: var(--space-sm);
+  margin-bottom: 0.8rem;
+}
+
+.footer-column .contact-item i {
+  color: var(--footer-accent);
+  font-size: 1.1rem;
+  min-width: 20px;
+  margin-top: 0.2rem;
+}
+
+/* Réseaux sociaux */
+.social-links {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+footer .social-links a:hover {
+  background: var(--footer-accent);
+  color: var(--footer-dark);
+  transform: translateY(-2px);
+}
+
+/* --- Colonne Newsletter --- */
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(230, 216, 191, 0.5);
+  border-radius: 50px;
+  padding: 4px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.newsletter-form:focus-within {
+  border-color: var(--footer-accent);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.newsletter-form input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-inverse);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+  margin: 0;
+}
+
+.newsletter-form input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.newsletter-form button {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--footer-accent);
+  color: var(--footer-dark);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  background: #ffffff;
+  transform: translateX(2px);
+}
+
+/* Élément lisible par les lecteurs d'écran mais invisible à l'œil */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Colonne Adhésion --- */
+.cta-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.cta-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin: 0 0 var(--space-sm);
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  background: var(--footer-accent);
+  color: var(--footer-dark);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-btn i {
+  color: #C8553D; /* Rouge-orangé de la fleur du logo */
+}
+
+footer a.footer-btn:hover {
+  background: #ffffff;
+  color: var(--footer-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+/* Ligne de copyright, sous les trois colonnes, alignée à droite comme sur le Vallon */
+.legal-signature {
+  max-width: 1200px;
+  margin: var(--space-xs) auto 0;
+  padding: 0 var(--space-md);
+  text-align: right;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+/* --- Mobile (écrans < 768px) --- */
+@media (max-width: 768px) {
+  footer {
+    text-align: center;
+  }
+
+  footer .container {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+
+  .footer-column .contact-item {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .newsletter-form {
+    margin: 0 auto;
+  }
+
+  .cta-column {
+    align-items: center;
+    text-align: center;
+  }
+
+  .legal-signature {
+    margin-top: var(--space-md);
+    text-align: center;
+  }
+}
