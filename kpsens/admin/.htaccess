@@ -1,0 +1,7 @@
+# Même protection et même mot de passe que l'administration du Vallon.
+# Le chemin ci-dessous doit désigner le fichier .htpasswd du dossier admin du Vallon :
+# il est à adapter sur le serveur en ligne, comme pour le Vallon.
+AuthName "Acces Reserve au Personnel"
+AuthType Basic
+AuthUserFile "C:/laragon/www/vallon-aiga/admin/.htpasswd"
+Require valid-user

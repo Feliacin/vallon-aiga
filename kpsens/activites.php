@@ -124,6 +124,7 @@
                 <p>Associations et porteurs de projets&nbsp;: nous sommes référencés dans différents dispositifs qui peuvent financer votre accompagnement.</p>
                 <div class="boutons">
                     <a href="mailto:contact@kpsens.com" class="btn-ghost"><i class="fas fa-envelope"></i>&nbsp; Parlons de votre projet</a>
+                    <a href="boite-a-outils.php" class="btn-ghost"><i class="fas fa-toolbox"></i>&nbsp; Notre boîte à outils</a>
                 </div>
             </div>
         </div>

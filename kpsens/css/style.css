@@ -29,6 +29,8 @@
 @import 'components/_portail.css';
 @import 'components/_sommaire.css';
 @import 'components/_partenaires.css';
+@import 'components/_fiches.css';
+@import 'components/_blog.css';
 
 /* 4. Pages (uniquement ce qui est propre à une page) */
 @import 'pages/_activites.css';

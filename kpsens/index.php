@@ -2,6 +2,7 @@
     $pageTitle = "Accueil - Kpsens";
     $metaDesc = "L'association Kpsens s'inscrit dans une dynamique de transition économique, écologique et sociale, au Vallon d'Aïga, en Ariège.";
     $loadAOS = true; // animations d'apparition au défilement, comme sur le Vallon
+    require_once 'includes/blog.php'; // pour afficher les derniers articles
     include 'includes/header.php';
 ?>
 
@@ -70,6 +71,23 @@
             <div class="text-block" data-aos="fade-up">
                 <h2>Semons les idées de demain</h2>
                 <p>Expérimenter localement de nouveaux projets, c'est créer l'émergence d'un mouvement de citoyenneté nouveau.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Les trois derniers articles du blog (pris automatiquement dans data/posts.json) -->
+    <section id="nouvelles">
+        <div class="container">
+            <div class="text-block" data-aos="fade-up">
+                <h2 class="soft-title">Dernières nouvelles</h2>
+            </div>
+
+            <div class="cards-grid layout-blog">
+                <?php foreach (array_slice(load_posts(), 0, 3) as $i => $post) { render_post_card($post, $i * 120); } ?>
+            </div>
+
+            <div class="back-link" data-aos="fade-up">
+                <a href="blog.php" class="btn-ghost"><i class="fas fa-arrow-right"></i>&nbsp; Tous les articles</a>
             </div>
         </div>
     </section>

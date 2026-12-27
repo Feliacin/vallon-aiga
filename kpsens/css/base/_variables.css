@@ -1,7 +1,7 @@
 :root {
   /* --- 1. COULEURS (L'ADN du site) --- */
-  --color-brand:        #1B7285;  /* Eau */
-  --color-brand-light:  #9FD3EA;  /* Bleu clair : départ des dégradés des pastilles */
+  --color-brand:        #126DA3;  /* Eau (bleu franc soutenu) */
+  --color-brand-light:  #A9D8F2;  /* Bleu clair : départ des dégradés des pastilles */
   --color-brand-dark:   #1a2e22;  /* Pour le footer et contrastes */
 
   

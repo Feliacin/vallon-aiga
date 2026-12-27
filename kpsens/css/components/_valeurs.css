@@ -62,3 +62,8 @@
         width: auto;
     }
 }
+
+/* Texte de conclusion placé sous la liste */
+.valeurs-list + .text-block {
+    margin-top: var(--space-lg);
+}

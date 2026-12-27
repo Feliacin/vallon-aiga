@@ -85,3 +85,9 @@ main section[id] {
 .section-blanche {
     background-color: #ffffff;
 }
+
+/* Quand la page se termine par une section blanche, le footer vient s'y coller :
+   sans cela, sa marge laisserait une bande grise entre les deux. */
+main:has(> .section-blanche:last-child) + footer {
+    margin-top: 0;
+}
