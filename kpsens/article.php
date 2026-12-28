@@ -109,10 +109,6 @@
                     </a>
                 <?php endif; ?>
             </nav>
-
-            <div class="back-link" data-aos="fade-up">
-                <a href="blog" class="btn-ghost"><i class="fas fa-arrow-left"></i>&nbsp; Tous les articles</a>
-            </div>
         </div>
     </section>
 </main>

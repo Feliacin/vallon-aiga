@@ -28,7 +28,7 @@
 <body>
     <header<?= !empty($headerClass) ? ' class="' . $headerClass . '"' : '' ?>>
         <div class="container">
-            <img class="logo" id="logo-kpsens" src="assets/images/logo-kpsens.png" alt="Logo de Kpsens">
+            <img class="logo" id="logo-kpsens" src="assets/images/logo-kpsens.avif" alt="Logo de Kpsens">
 
             <div class="menu-toggle" id="mobile-menu-btn">
                 <i class="fas fa-bars"></i>

@@ -299,7 +299,7 @@ a.visual-card {
 /* --- Article précédent / suivant --- */
 .article-nav {
     max-width: 820px;
-    margin: var(--space-xl) auto 0;
+    margin: 0 auto;   /* le brin de feuilles, juste au-dessus, apporte déjà l'espace */
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-md);
@@ -335,10 +335,6 @@ a.visual-card {
     color: var(--color-brand);
 }
 
-.back-link {
-    text-align: center;
-    margin-top: var(--space-lg);
-}
 
 @media (max-width: 768px) {
     .article-header h1 { font-size: 1.9rem; }
@@ -346,4 +342,10 @@ a.visual-card {
     .prose blockquote { font-size: 1.2rem; padding-left: 0; padding-right: 0; }
     .article-nav { grid-template-columns: 1fr; }
     .article-nav .nav-next { grid-column: 1; text-align: left; }
+}
+
+/* Bouton centré sous une liste de cartes (« Tous les articles » sur l'accueil) */
+.back-link {
+    text-align: center;
+    margin-top: var(--space-lg);
 }

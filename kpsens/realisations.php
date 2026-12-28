@@ -28,7 +28,7 @@
     </section>
 
     <!-- Le Vallon d'Aïga : version courte, qui renvoie vers le site du Vallon
-         (texte complet de l'ancien site dans kpsens-brouillon/vallon.php) -->
+         (texte complet sur l'ancien site kpsens.com) -->
     <section id="vallon">
         <?= croquis('montagne', 'croquis-terre taille-md pos-top-right') ?>
         <div class="container">
@@ -51,7 +51,7 @@
         </div>
     </section>
 
-    <!-- L'Oïkos (texte condensé, original dans kpsens-brouillon/oikos.php) -->
+    <!-- L'Oïkos (texte condensé, original sur l'ancien site kpsens.com) -->
     <section id="oikos" class="section-blanche">
         <?= croquis('fleur', 'croquis-terre taille-md pos-top-left') ?>
         <div class="container">
@@ -99,7 +99,7 @@
         </div>
     </section>
 
-    <!-- Le Transi-Jeunes (original dans kpsens-brouillon/transi-jeunes.php) -->
+    <!-- Le Transi-Jeunes (original sur l'ancien site kpsens.com) -->
     <section id="transi-jeunes">
         <?= croquis('vagues', 'croquis-eau taille-lg pos-bottom-left') ?>
         <div class="container">
@@ -121,8 +121,7 @@
                         <p class="lien-discret"><a href="https://padlet.com/atoutdiversite/jh34jba76e5xland" class="simple-link" target="_blank" rel="noopener">Voir le projet en images</a></p>
                     </div>
                     <div class="zigzag-visual">
-                        <!-- Photo provisoire, à remplacer par une photo du Transi-Jeunes -->
-                        <img class="photo-card" src="assets/images/enfants.avif" alt="">
+                        <img class="photo-card is-logo" src="assets/images/transi-jeunes.avif" alt="Dessin : « On a besoin de vous ! » Transition… Jeunesse">
                     </div>
                 </div>
             </div>
@@ -144,7 +143,7 @@
                         <p class="lien-discret"><a href="https://ariegenature.fr/accompagnement-des-territoires/manifestations-vertes/" class="simple-link" target="_blank" rel="noopener">Découvrir le label</a></p>
                     </div>
                     <div class="zigzag-visual">
-                        <img class="photo-card is-logo" src="assets/images/partenaires/logo-manifestations-vertes.jpg" alt="Les quatre logos du label Manifestations vertes, un par niveau d'engagement">
+                        <img class="photo-card is-pastille" src="assets/images/partenaires/manifestation-verte.avif" alt="Pastille du label Manifestation verte Ariège-Pyrénées">
                     </div>
                 </div>
             </div>

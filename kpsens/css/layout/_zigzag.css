@@ -95,3 +95,12 @@
     padding: 1.5rem;
     background: #ffffff;
 }
+
+/* Pastille détourée (fond transparent) : posée telle quelle, sans cadre ni ombre */
+.zigzag-visual img.photo-card.is-pastille {
+    width: 240px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+}

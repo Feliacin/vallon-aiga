@@ -48,7 +48,7 @@
 
             <div class="cards-grid layout-sejours">
                 <div class="visual-card" data-aos="fade-up" data-aos-delay="0">
-                    <img class="card-image is-contain" src="assets/images/sejour-tete.png" alt="">
+                    <img class="card-image is-contain" src="assets/images/sejour-tete.avif" alt="">
                     <div class="card-content">
                         <h3>Séjour «&nbsp;tête&nbsp;»</h3>
                         <ul class="tag-list"><li>Science</li><li>Biodiversité</li><li>Réflexions, débats</li></ul>
@@ -56,7 +56,7 @@
                     </div>
                 </div>
                 <div class="visual-card" data-aos="fade-up" data-aos-delay="150">
-                    <img class="card-image is-contain" src="assets/images/sejour-coeur.png" alt="">
+                    <img class="card-image is-contain" src="assets/images/sejour-coeur.avif" alt="">
                     <div class="card-content">
                         <h3>Séjour «&nbsp;cœur&nbsp;»</h3>
                         <ul class="tag-list"><li>Artistique</li><li>Palette de couleurs</li><li>Émotions</li></ul>
@@ -64,7 +64,7 @@
                     </div>
                 </div>
                 <div class="visual-card" data-aos="fade-up" data-aos-delay="300">
-                    <img class="card-image is-contain" src="assets/images/sejour-main.png" alt="">
+                    <img class="card-image is-contain" src="assets/images/sejour-main.avif" alt="">
                     <div class="card-content">
                         <h3>Séjour «&nbsp;main&nbsp;»</h3>
                         <ul class="tag-list"><li>Patrimoine</li><li>Construction</li><li>Humanités</li></ul>
@@ -84,7 +84,7 @@
         </div>
     </section>
 
-    <!-- Accompagnement de projets (essentiel de l'ancienne page, original dans kpsens-brouillon/accompagnement.php) -->
+    <!-- Accompagnement de projets (essentiel de l'ancienne page, original sur l'ancien site kpsens.com) -->
     <section id="accompagnement" class="section-blanche">
         <?= croquis('montagne', 'croquis-eau taille-md pos-bottom-right') ?>
         <div class="container">
@@ -150,8 +150,8 @@
                         <p>Trois jours hors du temps, rythmés par de nombreux concerts, foisonnant d'ateliers, de rencontres, de partages de savoirs et de spectacles, pour dynamiser nos esprits, grandir et nous mettre en mouvement.</p>
                     </div>
                     <div class="zigzag-visual">
-                        <!-- Photo provisoire, à remplacer par une photo du festival -->
-                        <img class="photo-card" src="assets/images/vue-aerienne.avif" alt="Le Vallon d'Aïga vu d'en haut, entouré de forêt">
+                        <!-- IMAGE DE DÉMONSTRATION (tirée au hasard sur picsum.photos), à remplacer par une photo du festival -->
+                        <img class="photo-card" src="https://picsum.photos/seed/slow-festival/900/600" alt="">
                     </div>
                 </div>
 
@@ -161,8 +161,8 @@
                         <p>Un marché mensuel qui met à l'honneur l'artisanat local, au cœur d'un lieu entouré de nature.</p>
                     </div>
                     <div class="zigzag-visual">
-                        <!-- Photo provisoire, à remplacer par une photo du marché -->
-                        <img class="photo-card" src="assets/images/paysage.avif" alt="Le paysage autour du Vallon d'Aïga">
+                        <!-- IMAGE DE DÉMONSTRATION (tirée au hasard sur picsum.photos), à remplacer par une photo du marché -->
+                        <img class="photo-card" src="https://picsum.photos/seed/marche-lune/900/600" alt="">
                     </div>
                 </div>
             </div>
@@ -209,7 +209,7 @@
                 </a>
                 <a class="partner" href="https://paysdemirepoixentransition.wordpress.com/" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="150">
                     <div class="logo-wrapper">
-                        <img class="logo-fond-blanc" src="assets/images/partenaires/logo-mirepoix-transition.jpg" alt="Pays de Mirepoix en Transition(s)">
+                        <img class="logo-fond-blanc" src="assets/images/partenaires/logo-mirepoix-transition.avif" alt="Pays de Mirepoix en Transition(s)">
                     </div>
                     <p>Collectif citoyen du Pays de Mirepoix.</p>
                 </a>

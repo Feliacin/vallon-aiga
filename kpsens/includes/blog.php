@@ -39,14 +39,20 @@ function fr_date(string $date): string
     return ($d === 1 ? '1er' : $d) . ' ' . $months[$m - 1] . ' ' . $y;
 }
 
+// Image montrée sur la carte d'un article qui n'en a pas
+const DEFAULT_POST_IMAGE = 'assets/images/article-defaut.webp';
+
 /** Carte d'un article. $delay : retard d'apparition en millisecondes. */
 function render_post_card(array $post, int $delay = 0): void
 {
+    // Article sans image : on montre l'image par défaut si elle existe (assets/images/article-defaut.webp)
+    $image = $post['image'] ?? '';
+    if ($image === '' && is_file(__DIR__ . '/../' . DEFAULT_POST_IMAGE)) $image = DEFAULT_POST_IMAGE;
     ?>
     <a href="blog/<?= e($post['slug']) ?>" class="visual-card" data-aos="fade-up" data-aos-delay="<?= $delay ?>">
-        <?php if (!empty($post['image'])): ?>
+        <?php if ($image !== ''): ?>
             <div class="card-image-wrap">
-                <img class="card-image" src="<?= e($post['image']) ?>" alt="" loading="lazy">
+                <img class="card-image" src="<?= e($image) ?>" alt="" loading="lazy">
             </div>
         <?php else: ?>
             <div class="card-placeholder"><i class="fas fa-seedling"></i></div>

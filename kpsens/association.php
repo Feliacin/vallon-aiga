@@ -38,7 +38,7 @@
                 <h2 class="soft-title">Nos valeurs</h2>
                 <p>Les fondations éthiques de l'association Kpsens sont incarnées dans sept valeurs&nbsp;:</p>
             </div>
-            <!-- Versions courtes des sept valeurs (textes d'origine complets conservés dans kpsens-brouillon/association.php) -->
+            <!-- Versions courtes des sept valeurs (textes d'origine complets conservés sur l'ancien site kpsens.com) -->
             <ul class="valeurs-list">
                 <li data-aos="fade-up" data-aos-delay="0">
                     <span class="valeur-icon"><i class="fas fa-hands-helping"></i></span>
@@ -122,7 +122,7 @@
         </div>
     </section>
 
-    <!-- Notre approche : texte simplifié de l'ancienne page « Approche » (original dans kpsens-brouillon/approche.php),
+    <!-- Notre approche : texte simplifié de l'ancienne page « Approche » (original sur l'ancien site kpsens.com),
          en deux blocs alternés, chacun avec une citation -->
     <section id="approche">
         <?= croquis('branche', 'croquis-eau taille-lg pos-bottom-right') ?>

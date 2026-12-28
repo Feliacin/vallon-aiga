@@ -1,6 +1,3 @@
-# Brouillon de travail du site Kpsens (ancien contenu, fichiers audio lourds) : reste en local
-kpsens-brouillon/
-
 # Podcasts du blog Kpsens (120 Mo) : trop lourds pour GitHub, à envoyer à part sur le serveur
 kpsens/assets/audio/
 

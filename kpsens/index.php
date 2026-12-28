@@ -13,14 +13,14 @@
         <div class="container">
             <div class="dessin" role="img" aria-label="Cheminons ensemble ! Observateurs du passé, acteurs du présent, choisissons notre avenir. Contribuer, accompagner, promouvoir.">
                 <!-- Temps 1 : l'arc et le logo -->
-                <img class="temps-1" src="assets/images/slides/slide-3-1.png" alt="">
+                <img class="temps-1" src="assets/images/slides/slide-3-1.avif" alt="">
                 <!-- Temps 2 : les rayons et les textes courbes -->
-                <img class="temps-2" src="assets/images/slides/slide-3-4.png" alt="">
-                <img class="temps-2" src="assets/images/slides/slide-3-3.png" alt="">
-                <img class="temps-2" src="assets/images/slides/slide-3-2.png" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-3-4.avif" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-3-3.avif" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-3-2.avif" alt="">
                 <!-- Temps 3 : les trois missions et leurs flèches -->
-                <img class="temps-3" src="assets/images/slides/slide-3-5.png" alt="">
-                <img class="temps-3" src="assets/images/slides/slide-3-6.png" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-3-5.avif" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-3-6.avif" alt="">
             </div>
 
             <div class="text-block intro-fade-in">
@@ -37,14 +37,14 @@
         <div class="container">
             <div class="dessin" role="img" aria-label="L'épanouissement de l'être humain au cœur des organisations : connaissance de soi, travail coopératif, facilitation, intelligence collective, connaissance des autres, expérimentation, synergie de groupes. Oser créer pour agir autrement.">
                 <!-- Temps 1 : les personnages et la flèche -->
-                <img class="temps-1" src="assets/images/slides/slide-2-2.png" alt="">
-                <img class="temps-1" src="assets/images/slides/slide-2-1.png" alt="">
+                <img class="temps-1" src="assets/images/slides/slide-2-2.avif" alt="">
+                <img class="temps-1" src="assets/images/slides/slide-2-1.avif" alt="">
                 <!-- Temps 2 : les bulles -->
-                <img class="temps-2" src="assets/images/slides/slide-2-5.png" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-2-5.avif" alt="">
                 <!-- Temps 3 : le feutre, la planète et « Oser créer » -->
-                <img class="temps-3" src="assets/images/slides/slide-2-3.png" alt="">
-                <img class="temps-3" src="assets/images/slides/slide-2-4.png" alt="">
-                <img class="temps-3" src="assets/images/slides/slide-2-6.png" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-2-3.avif" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-2-4.avif" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-2-6.avif" alt="">
             </div>
 
             <div class="text-block" data-aos="fade-up">
@@ -62,13 +62,13 @@
             <div class="dessin" role="img" aria-label="Pensée globale, action locale : le collectif, l'homme, la nature. Cap vers plus de sens.">
                 <!-- L'ordre des images fixe la superposition ; les classes fixent l'ordre d'apparition -->
                 <!-- Temps 2 : la tête et la main avec leurs flèches -->
-                <img class="temps-2" src="assets/images/slides/slide-1-4.png" alt="">
-                <img class="temps-2" src="assets/images/slides/slide-1-3.png" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-1-4.avif" alt="">
+                <img class="temps-2" src="assets/images/slides/slide-1-3.avif" alt="">
                 <!-- Temps 1 : les engrenages, le logo et le ruban -->
-                <img class="temps-1" src="assets/images/slides/slide-1-2.png" alt="">
+                <img class="temps-1" src="assets/images/slides/slide-1-2.avif" alt="">
                 <!-- Temps 3 : le collectif, l'homme, la nature -->
-                <img class="temps-3" src="assets/images/slides/slide-1-5.png" alt="">
-                <img class="temps-1" src="assets/images/slides/slide-1-1.png" alt="">
+                <img class="temps-3" src="assets/images/slides/slide-1-5.avif" alt="">
+                <img class="temps-1" src="assets/images/slides/slide-1-1.avif" alt="">
             </div>
 
             <div class="text-block" data-aos="fade-up">
