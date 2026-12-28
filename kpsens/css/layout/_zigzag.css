@@ -87,3 +87,11 @@
 .zigzag-content p {
     margin: 0 0 1rem;
 }
+
+/* Kpsens : un logo à la place de la photo. Montré en entier, sur une carte blanche. */
+.zigzag-visual img.photo-card.is-logo {
+    height: auto;
+    object-fit: contain;
+    padding: 1.5rem;
+    background: #ffffff;
+}

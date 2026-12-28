@@ -79,3 +79,31 @@
     gap: 1rem;
     margin-top: var(--space-sm);
 }
+
+/* Kpsens : lien discret, pour une action secondaire qui ne mérite pas un gros bouton
+   (même style que « Consulter nos statuts » sur la page « Notre éthique » du Vallon) */
+.lien-discret {
+    margin: var(--space-sm) 0 0;
+    font-size: 1rem;
+}
+
+/* Bloc des statuts : une plume, une phrase, un lien */
+.statuts-wrapper {
+    text-align: center;
+    margin-top: var(--space-xl);
+    padding: 2rem 0 0;
+}
+
+.decoration-icon {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--color-surface-soft);
+}
+
+.statuts-text {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--text-main);
+    margin: 0 0 0.5rem 0;
+}

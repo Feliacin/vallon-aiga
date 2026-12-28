@@ -233,7 +233,7 @@ function applyLink() {
     let url = linkUrl.value.trim();
     if (!url) return closeLink();
     // « kpsens.com » → « https://kpsens.com »
-    if (!/^(https?:|mailto:|tel:|#|\/|assets\/|[a-z-]+\.php)/i.test(url)) url = 'https://' + url;
+    if (!/^(https?:|mailto:|tel:|#|\/|assets\/|\.\/|blog\/|(association|activites|realisations|boite-a-outils|mentions|blog)([#?]|$)|[a-z-]+\.php)/i.test(url)) url = 'https://' + url;
 
     const target = linkTarget, range = linkRange;
     closeLink();
@@ -276,7 +276,7 @@ linkUrl.addEventListener('keydown', (e) => {
 document.addEventListener('selectionchange', () => {
     const inLink = !!currentLink();
     linkButton.classList.toggle('is-active', inLink);
-    linkButton.title = inLink ? 'Modifier ou retirer le lien' : 'Lien ou vidéo';
+    linkButton.title = inLink ? 'Modifier ou retirer le lien' : 'Lien sur les mots sélectionnés, ou vidéo YouTube / Vimeo';
 });
 
 // ---------- Enregistrement ----------

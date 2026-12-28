@@ -96,7 +96,7 @@
         <a href="index.html" class="whimsical-portal-link">
             <i class="fas fa-leaf portal-icon left-icon"></i>
             
-            <span class="portal-text">Retour au portail </span>
+            <span class="portal-text">Kpsens &amp; le Vallon d'Aïga</span>
             
             <i class="fas fa-leaf portal-icon right-icon"></i>
         </a>

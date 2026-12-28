@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Adresses propres, comme sur le site du Vallon
+RewriteRule ^association$ association.php [L]
+RewriteRule ^activites$ activites.php [L]
+RewriteRule ^realisations$ realisations.php [L]
+RewriteRule ^boite-a-outils$ boite-a-outils.php [L]
+RewriteRule ^mentions$ mentions.php [L]
+RewriteRule ^blog$ blog.php [L,QSA]
+
+# Un article : blog/son-titre
+RewriteRule ^blog/([a-z0-9-]+)$ article.php?slug=$1 [L,QSA]

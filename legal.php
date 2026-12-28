@@ -34,7 +34,7 @@
         <section class="legal-section" data-aos="fade-up" data-aos-delay="800">
             <h2>Édition du site</h2>
             <p>
-                Le site <strong>vallon-aiga.com</strong> est édité par la <strong>SCIC SARL Vallon d'Aïga</strong>,<br>
+                Le site <strong>vallon-aiga.com</strong> est édité par la <strong>SCIC SARL Kpcentre</strong>,<br>
                 Société Coopérative d'Intérêt Collectif à capital variable.
             </p>
             <p>

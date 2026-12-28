@@ -3,6 +3,7 @@
     $metaDesc = "L'association Kpsens s'inscrit dans une dynamique de transition économique, écologique et sociale, au Vallon d'Aïga, en Ariège.";
     $loadAOS = true; // animations d'apparition au défilement, comme sur le Vallon
     require_once 'includes/blog.php'; // pour afficher les derniers articles
+    require_once 'includes/croquis.php';
     include 'includes/header.php';
 ?>
 
@@ -32,6 +33,7 @@
 
     <!-- Au Vallon d'Aïga : l'épanouissement de l'être humain au cœur des organisations -->
     <section>
+        <?= croquis('soleil', 'croquis-terre taille-md pos-top-left') ?>
         <div class="container">
             <div class="dessin" role="img" aria-label="L'épanouissement de l'être humain au cœur des organisations : connaissance de soi, travail coopératif, facilitation, intelligence collective, connaissance des autres, expérimentation, synergie de groupes. Oser créer pour agir autrement.">
                 <!-- Temps 1 : les personnages et la flèche -->
@@ -55,6 +57,7 @@
 
     <!-- Semons les idées de demain : pensée globale, action locale -->
     <section>
+        <?= croquis('fleur', 'croquis-eau taille-md pos-bottom-left') ?>
         <div class="container">
             <div class="dessin" role="img" aria-label="Pensée globale, action locale : le collectif, l'homme, la nature. Cap vers plus de sens.">
                 <!-- L'ordre des images fixe la superposition ; les classes fixent l'ordre d'apparition -->
@@ -77,26 +80,27 @@
 
     <!-- Les trois derniers articles du blog (pris automatiquement dans data/posts.json) -->
     <section id="nouvelles">
+        <?= croquis('branche', 'croquis-eau taille-lg pos-bottom-right') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Dernières nouvelles</h2>
             </div>
 
             <div class="cards-grid layout-blog">
-                <?php foreach (array_slice(load_posts(), 0, 3) as $i => $post) { render_post_card($post, $i * 120); } ?>
+                <?php foreach (array_slice(load_posts(), 0, 3) as $i => $post) { render_post_card($post, $i * 150); } ?>
             </div>
 
             <div class="back-link" data-aos="fade-up">
-                <a href="blog.php" class="btn-ghost"><i class="fas fa-arrow-right"></i>&nbsp; Tous les articles</a>
+                <a href="blog" class="btn-ghost"><i class="fas fa-arrow-right"></i>&nbsp; Tous les articles</a>
             </div>
         </div>
     </section>
 
     <!-- Lien vers le portail commun au Vallon d'Aïga et à Kpsens -->
-    <div class="back-to-roots-container">
+    <div class="back-to-roots-container" data-aos="fade-up" data-aos-delay="400">
         <a href="../index.html" class="whimsical-portal-link">
             <i class="fas fa-leaf portal-icon left-icon"></i>
-            <span class="portal-text">Une vision, deux visages</span>
+            <span class="portal-text">Kpsens &amp; le Vallon d'Aïga</span>
             <i class="fas fa-leaf portal-icon right-icon"></i>
         </a>
     </div>

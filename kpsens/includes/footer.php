@@ -50,6 +50,8 @@
 
     <div class="legal-signature">
         <span class="copyright">&copy; <?= date('Y') ?> Association Kpsens</span>
+        <span class="separator">&bull;</span>
+        <a href="mentions">Mentions légales</a>
     </div>
 </footer>
 

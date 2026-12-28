@@ -228,12 +228,6 @@ header.admin-header h2 {
 
 .editor-area img { cursor: default; }
 
-.editor-help {
-    display: block;
-    margin-top: 8px;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-}
 
 /* --- Liste des articles --- */
 .admin-list {

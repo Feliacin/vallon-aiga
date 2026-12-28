@@ -29,7 +29,7 @@ section {
 .deco-warm  { 
     /* Code Hex "Terracotta" (#c47c55). 
        Une fois transparent, il deviendra un beau pastel pêche/orange */
-    color: #c47c55; 
+    color: var(--color-accent);
     opacity: 0.18; 
 }
 

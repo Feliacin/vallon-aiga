@@ -1,0 +1,77 @@
+/* =========================================
+   CROQUIS DE FOND
+   Dessins au trait placés derrière le texte, comme les feuilles du Vallon,
+   mais dans l'esprit des dessins du bandeau. Ils se tracent à l'arrivée.
+   Les positions (pos-top-left…) sont celles de _decorations.css.
+   ========================================= */
+
+.croquis {
+    position: absolute;
+    z-index: -1;           /* Derrière le texte */
+    pointer-events: none;  /* On clique à travers */
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.croquis svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Les deux teintes : l'eau et la terre */
+.croquis-eau   { color: var(--color-brand); opacity: 0.14; }
+.croquis-terre { color: var(--color-accent); opacity: 0.32; }
+
+/* Tailles */
+.croquis.taille-lg { width: 20rem; height: 20rem; }
+.croquis.taille-md { width: 13rem; height: 13rem; }
+.croquis.taille-sm { width: 8rem;  height: 8rem; }
+
+/* Dessin posé dans le fil du texte (sous un titre, à la fin d'un article) et non en fond */
+.croquis.en-ligne {
+    position: static;
+    z-index: auto;
+    display: block;
+    margin: var(--space-md) auto 0;
+    color: var(--color-brand);
+    opacity: 0.75;
+    stroke-width: 2;
+}
+
+.croquis.en-ligne.paraphe { width: 15rem; height: 2.5rem; }
+.croquis.en-ligne.brin    { width: 9.5rem; height: 3.5rem; margin: var(--space-lg) auto; color: var(--color-accent); opacity: 0.9; }
+
+/* Le trait se dessine quand la section arrive à l'écran */
+.croquis path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.4s ease-in-out;
+}
+
+.croquis.aos-animate path {
+    stroke-dashoffset: 0;
+}
+
+/* Les traits d'un même dessin se suivent */
+.croquis path:nth-child(2) { transition-delay: 0.3s; }
+.croquis path:nth-child(3) { transition-delay: 0.5s; }
+.croquis path:nth-child(4) { transition-delay: 0.7s; }
+.croquis path:nth-child(5) { transition-delay: 0.9s; }
+.croquis path:nth-child(n+6) { transition-delay: 1.1s; }
+
+/* Pas de tracé animé pour ceux qui préfèrent moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .croquis path { transition: none; stroke-dashoffset: 0; }
+}
+
+/* Sur téléphone, les dessins rapetissent pour ne pas gêner la lecture */
+@media (max-width: 768px) {
+    .croquis.taille-lg { width: 11rem; height: 11rem; }
+    .croquis.taille-md { width: 8rem;  height: 8rem; }
+    .croquis.taille-sm { width: 5.5rem; height: 5.5rem; }
+}

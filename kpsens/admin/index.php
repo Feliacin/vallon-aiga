@@ -21,7 +21,7 @@
 
     $pageTitle = "Administration du blog - Kpsens";
     $baseHref  = '../';            // cette page est dans admin/ : les chemins repartent du site
-    $extraCss  = 'css/admin.css';
+    $extraCss  = 'css/pages/_admin.css';
     $headerClass = 'admin-header';        // en-tête aux couleurs de l'administration
     $headerTitle = "Atelier d'écriture";  // remplace la devise
     include __DIR__ . '/../includes/header.php';
@@ -100,8 +100,8 @@
                             <button type="button" data-block="blockquote" title="Citation"><i class="fas fa-quote-right"></i></button>
                             <button type="button" data-cmd="insertHorizontalRule" title="Trait de séparation"><i class="fas fa-minus"></i></button>
                             <span class="sep"></span>
-                            <button type="button" data-action="link" id="link-button" title="Lien ou vidéo"><i class="fas fa-link"></i></button>
-                            <button type="button" data-action="file" title="Insérer une image, un PDF ou un enregistrement audio"><i class="fas fa-paperclip"></i></button>
+                            <button type="button" data-action="link" id="link-button" title="Lien sur les mots sélectionnés, ou vidéo YouTube / Vimeo"><i class="fas fa-link"></i></button>
+                            <button type="button" data-action="file" title="Insérer une image, un PDF ou un enregistrement audio (<?= e(ini_get('upload_max_filesize')) ?>o au plus)"><i class="fas fa-paperclip"></i></button>
                             <span class="sep"></span>
                             <button type="button" data-cmd="undo" title="Annuler"><i class="fas fa-undo"></i></button>
                             <button type="button" data-cmd="redo" title="Rétablir"><i class="fas fa-redo"></i></button>
@@ -118,7 +118,6 @@
                     </div>
                     <textarea name="content" id="f-content" hidden></textarea>
                     <input type="file" id="attach-file" accept="image/*,.pdf,.mp3,.m4a,.ogg,.wav,application/pdf,audio/*" hidden>
-                    <small class="editor-help">Le trombone insère une image, un PDF (il devient un bouton de téléchargement) ou un enregistrement audio (il devient un lecteur). La chaîne pose un lien sur les mots sélectionnés&nbsp;; sans sélection, l'adresse d'une vidéo YouTube ou Vimeo y devient un lecteur. Limite du serveur&nbsp;: <?= e(ini_get('upload_max_filesize')) ?> par fichier.</small>
                 </div>
 
                 <div class="full-width">
@@ -164,7 +163,7 @@
                     </div>
                     <span class="status-badge status-<?= is_draft($post) ? 'brouillon' : 'publie' ?>"><?= is_draft($post) ? 'Brouillon' : 'Publié' ?></span>
                     <div class="admin-list-actions">
-                        <a class="btn-action" href="article.php?slug=<?= e($post['slug']) ?>" target="_blank" title="<?= is_draft($post) ? 'Aperçu du brouillon' : "Voir l'article" ?>"><i class="fas fa-external-link-alt"></i></a>
+                        <a class="btn-action" href="blog/<?= e($post['slug']) ?>" target="_blank" title="<?= is_draft($post) ? 'Aperçu du brouillon' : "Voir l'article" ?>"><i class="fas fa-external-link-alt"></i></a>
                         <a class="btn-action" href="admin/index.php?edit=<?= e($post['slug']) ?>#formulaire" title="Modifier"><i class="fas fa-edit"></i></a>
                         <form action="admin/actions.php" method="POST" onsubmit="return confirm('Supprimer définitivement cet article ?');">
                             <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">

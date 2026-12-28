@@ -2,6 +2,7 @@
     $pageTitle = "L'association - Kpsens";
     $metaDesc = "Vision, valeurs et missions de l'association Kpsens, créée en 2013 à Ornolac-Ussat-les-Bains (Ariège).";
     $loadAOS = true; // animations d'apparition au défilement, comme sur le Vallon
+    require_once 'includes/croquis.php';
     include 'includes/header.php';
 ?>
 
@@ -19,8 +20,9 @@
 
     <!-- Notre vision -->
     <section>
+        <?= croquis('boucles', 'croquis-eau taille-md pos-top-right') ?>
         <div class="container">
-            <div class="text-block" data-aos="fade-up">
+            <div class="text-block" data-aos="fade-up" data-aos-delay="500">
                 <h2 class="soft-title">Notre vision</h2>
                 <p>Kpsens unit par la nature, pour la nature, et participe à créer une évolution positive, éprise de cœur et d'humanité. Elle s'appuie sur ce qui est déjà là pour avancer ensemble vers une intelligence collective et le respect de soi.</p>
                 <p>Prendre le temps de se ressourcer, de s'alimenter sainement, de vivre simplement en communion avec soi et l'environnement&nbsp;: autant d'éléments essentiels à un vivre ensemble harmonieux. Notre projet&nbsp;: participer à créer une humanité consciente, pour une approche joyeuse de notre futur.</p>
@@ -30,56 +32,57 @@
 
     <!-- Nos valeurs -->
     <section>
+        <?= croquis('coeur', 'croquis-terre taille-md pos-bottom-right') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Nos valeurs</h2>
                 <p>Les fondations éthiques de l'association Kpsens sont incarnées dans sept valeurs&nbsp;:</p>
             </div>
             <!-- Versions courtes des sept valeurs (textes d'origine complets conservés dans kpsens-brouillon/association.php) -->
-            <ul class="valeurs-list" data-aos="fade-up">
-                <li>
+            <ul class="valeurs-list">
+                <li data-aos="fade-up" data-aos-delay="0">
                     <span class="valeur-icon"><i class="fas fa-hands-helping"></i></span>
                     <div>
                         <h3>Coopération bienveillante</h3>
                         <p>Travailler ensemble d'égal à égal, en faisant primer l'intérêt collectif sur les intérêts individuels. Une coopération sans calcul, qui valorise la différence de chacun et prend soin de son environnement, humain comme naturel.</p>
                     </div>
                 </li>
-                <li>
+                <li data-aos="fade-up" data-aos-delay="150">
                     <span class="valeur-icon"><i class="fas fa-leaf"></i></span>
                     <div>
                         <h3>Préservation de l'environnement</h3>
                         <p>L'homme est un produit de la nature&nbsp;: la préserver, c'est se respecter soi et respecter l'autre. Des solutions existent&nbsp;; à nous de les mettre en œuvre, individuellement et collectivement, pour retrouver l'harmonie avec elle.</p>
                     </div>
                 </li>
-                <li>
+                <li data-aos="fade-up" data-aos-delay="0">
                     <span class="valeur-icon"><i class="fas fa-book-open"></i></span>
                     <div>
                         <h3>Apprentissage perpétuel</h3>
                         <p>On apprend de tout et de tous, tout au long de la vie&nbsp;: chacun reçoit autant qu'il transmet. Apprendre, ce n'est pas seulement accumuler des savoir-faire, c'est aussi apprendre à se connaître pour apprendre à être.</p>
                     </div>
                 </li>
-                <li>
+                <li data-aos="fade-up" data-aos-delay="150">
                     <span class="valeur-icon"><i class="fas fa-users"></i></span>
                     <div>
                         <h3>Gouvernance collective</h3>
                         <p>Un mode d'organisation et de décision qui représente réellement toutes les parties prenantes. Chacun s'investit dans la décision et en partage la responsabilité, à l'abri des logiques de pouvoir et de domination.</p>
                     </div>
                 </li>
-                <li>
+                <li data-aos="fade-up" data-aos-delay="0">
                     <span class="valeur-icon"><i class="fas fa-balance-scale"></i></span>
                     <div>
                         <h3>Solidarité équitable</h3>
                         <p>Un devoir moral né de la conscience de notre interdépendance. Elle part d'une perception juste des besoins et vise à rétablir, pour chacun, le droit de disposer de soi-même dignement.</p>
                     </div>
                 </li>
-                <li>
+                <li data-aos="fade-up" data-aos-delay="150">
                     <span class="valeur-icon"><i class="fas fa-lightbulb"></i></span>
                     <div>
                         <h3>Conscience citoyenne</h3>
                         <p>Se connaître et s'accepter comme individu responsable de ses actes et acteur au service de la communauté. Elle ne reste pas une pensée&nbsp;: elle se vit au quotidien, dans le respect des autres et de l'espace commun.</p>
                     </div>
                 </li>
-                <li>
+                <li data-aos="fade-up" data-aos-delay="0">
                     <span class="valeur-icon"><i class="fas fa-feather-alt"></i></span>
                     <div>
                         <h3>Simplicité confortable</h3>
@@ -92,6 +95,7 @@
 
     <!-- Nos missions -->
     <section id="missions">
+        <?= croquis('etoile', 'croquis-terre taille-md pos-top-left') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Nos missions</h2>
@@ -121,6 +125,7 @@
     <!-- Notre approche : texte simplifié de l'ancienne page « Approche » (original dans kpsens-brouillon/approche.php),
          en deux blocs alternés, chacun avec une citation -->
     <section id="approche">
+        <?= croquis('branche', 'croquis-eau taille-lg pos-bottom-right') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Notre approche</h2>
@@ -159,8 +164,11 @@
             </div>
             </div>
 
-            <div class="text-block" data-aos="fade-up">
-                <a href="assets/docs/statuts-kpsens.pdf" class="btn-ghost" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>&nbsp; Télécharger les statuts de l'association</a>
+            <!-- Les statuts : un lien discret, comme sur la page « Notre éthique » du Vallon -->
+            <div class="statuts-wrapper" data-aos="fade-up">
+                <i class="fas fa-feather-alt decoration-icon"></i>
+                <p class="statuts-text">Notre association est transparente par nature.</p>
+                <a href="assets/docs/statuts-kpsens.pdf" target="_blank" rel="noopener" class="simple-link">Consulter nos statuts</a>
             </div>
         </div>
     </section>

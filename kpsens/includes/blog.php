@@ -43,7 +43,7 @@ function fr_date(string $date): string
 function render_post_card(array $post, int $delay = 0): void
 {
     ?>
-    <a href="article.php?slug=<?= e($post['slug']) ?>" class="visual-card" data-aos="fade-up" data-aos-delay="<?= $delay ?>">
+    <a href="blog/<?= e($post['slug']) ?>" class="visual-card" data-aos="fade-up" data-aos-delay="<?= $delay ?>">
         <?php if (!empty($post['image'])): ?>
             <div class="card-image-wrap">
                 <img class="card-image" src="<?= e($post['image']) ?>" alt="" loading="lazy">
@@ -62,4 +62,15 @@ function render_post_card(array $post, int $delay = 0): void
         </div>
     </a>
     <?php
+}
+
+// Marque le premier paragraphe de texte d'un article (pas une image seule) : il porte la lettrine
+function with_lead(string $html): string
+{
+    return preg_replace_callback('#<p>(.*?)</p>#s', function ($m) {
+        static $done = false;
+        if ($done || trim(strip_tags($m[1])) === '') return $m[0];
+        $done = true;
+        return '<p class="lead">' . $m[1] . '</p>';
+    }, $html);
 }

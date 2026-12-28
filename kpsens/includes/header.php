@@ -28,9 +28,7 @@
 <body>
     <header<?= !empty($headerClass) ? ' class="' . $headerClass . '"' : '' ?>>
         <div class="container">
-            <a href="index.php" id="logo-link">
-                <img class="logo" src="assets/images/logo-kpsens.png" alt="Logo de Kpsens">
-            </a>
+            <img class="logo" id="logo-kpsens" src="assets/images/logo-kpsens.png" alt="Logo de Kpsens">
 
             <div class="menu-toggle" id="mobile-menu-btn">
                 <i class="fas fa-bars"></i>
@@ -39,11 +37,11 @@
                 <h2><?= $headerTitle ?? 'Contribuer, Accompagner, Promouvoir' ?></h2>
                 <nav>
                     <ul>
-                        <li><a href="index.php">Accueil</a></li>
-                        <li><a href="association.php">L'association</a></li>
-                        <li><a href="activites.php">Les activités</a></li>
-                        <li><a href="realisations.php">Les réalisations</a></li>
-                        <li><a href="blog.php">Le blog</a></li>
+                        <li><a href="./">Accueil</a></li>
+                        <li><a href="association">L'association</a></li>
+                        <li><a href="activites">Les activités</a></li>
+                        <li><a href="realisations">Les réalisations</a></li>
+                        <li><a href="blog">Le blog</a></li>
                     </ul>
                 </nav>
             </div>
@@ -62,19 +60,11 @@
             icon.classList.toggle('fa-times');
         });
 
-        // Accès discret à l'écriture des articles : double-clic sur le logo.
-        // Un simple clic mène à l'accueil, après un court instant qui laisse le temps du second clic.
-        const logoLink = document.getElementById('logo-link');
-        let logoTimer = null;
-
-        logoLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (logoTimer) return;
-            logoTimer = setTimeout(() => { window.location.href = logoLink.href; }, 300);
+        // Accès discret à l'atelier d'écriture : double-clic sur le logo (comme sur le Vallon).
+        const logo = document.getElementById('logo-kpsens');
+        logo.addEventListener('dblclick', () => {
+            window.location.href = new URL('admin/', document.baseURI).href;
         });
-        logoLink.addEventListener('dblclick', (e) => {
-            e.preventDefault();
-            clearTimeout(logoTimer);
-            window.location.href = new URL('admin/', logoLink.href).href;
-        });
+        // Évite que le double-clic ne sélectionne l'image
+        logo.addEventListener('mousedown', (e) => e.preventDefault());
     </script>

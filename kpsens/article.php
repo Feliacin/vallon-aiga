@@ -1,8 +1,18 @@
 <?php
     require_once 'includes/blog.php';
+    require_once 'includes/croquis.php';
 
-    // Recherche de l'article demandé (?slug=...)
+    // Recherche de l'article demandé : l'adresse est blog/son-titre (réécrite par .htaccess en ?slug=son-titre)
     $slug  = $_GET['slug'] ?? '';
+
+    // Ancienne forme d'adresse (article.php?slug=...) : on renvoie vers la nouvelle
+    if (is_string($slug) && $slug !== '' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'article.php')) {
+        header('Location: blog/' . rawurlencode($slug), true, 301);
+        exit;
+    }
+
+    // La page est servie depuis blog/… : les liens et les images repartent de la racine du site
+    $baseHref = '../';
     $posts = load_posts(true);
     $index = is_string($slug) ? array_search($slug, array_column($posts, 'slug'), true) : false;
 
@@ -29,7 +39,7 @@
                     <div class="text-block intro-fade-in">
                         <h1>Article introuvable</h1>
                         <p>Cet article n'existe pas ou a été déplacé.</p>
-                        <a href="blog.php" class="btn-ghost"><i class="fas fa-arrow-left"></i>&nbsp; Retour au blog</a>
+                        <a href="blog" class="btn-ghost"><i class="fas fa-arrow-left"></i>&nbsp; Retour au blog</a>
                     </div>
                 </div>
             </section>
@@ -67,7 +77,7 @@
                 <h1><?= e($post['title']) ?></h1>
             </div>
 
-            <div class="separator-horizontal"></div>
+            <?= croquis('paraphe', 'en-ligne paraphe') ?>
 
             <?php if ($showCover): ?>
                 <div class="article-cover" data-aos="fade-up">
@@ -79,27 +89,29 @@
 
     <section>
         <div class="container">
-            <article class="prose">
-                <?= $post['content'] /* HTML repris de l'ancien site, déjà nettoyé */ ?>
+            <article class="prose" data-aos="fade-up" data-aos-delay="500">
+                <?= str_replace('href="#', 'href="blog/' . e($post['slug']) . '#', with_lead($post['content'])) /* HTML déjà nettoyé ; le premier paragraphe de texte reçoit la lettrine */ ?>
             </article>
 
-            <nav class="article-nav" aria-label="Autres articles">
+            <?= croquis('brin', 'en-ligne brin') ?>
+
+            <nav class="article-nav" aria-label="Autres articles" data-aos="fade-up">
                 <?php if ($older): ?>
-                    <a class="nav-prev" href="article.php?slug=<?= e($older['slug']) ?>">
+                    <a class="nav-prev" href="blog/<?= e($older['slug']) ?>">
                         <small><i class="fas fa-arrow-left"></i> Article précédent</small>
                         <strong><?= e($older['title']) ?></strong>
                     </a>
                 <?php endif; ?>
                 <?php if ($newer): ?>
-                    <a class="nav-next" href="article.php?slug=<?= e($newer['slug']) ?>">
+                    <a class="nav-next" href="blog/<?= e($newer['slug']) ?>">
                         <small>Article suivant <i class="fas fa-arrow-right"></i></small>
                         <strong><?= e($newer['title']) ?></strong>
                     </a>
                 <?php endif; ?>
             </nav>
 
-            <div class="back-link">
-                <a href="blog.php" class="btn-ghost"><i class="fas fa-arrow-left"></i>&nbsp; Tous les articles</a>
+            <div class="back-link" data-aos="fade-up">
+                <a href="blog" class="btn-ghost"><i class="fas fa-arrow-left"></i>&nbsp; Tous les articles</a>
             </div>
         </div>
     </section>

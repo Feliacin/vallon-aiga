@@ -1,10 +1,9 @@
 :root {
   /* --- 1. COULEURS (L'ADN du site) --- */
-  --color-brand:        #126DA3;  /* Eau (bleu franc soutenu) */
-  --color-brand-light:  #A9D8F2;  /* Bleu clair : départ des dégradés des pastilles */
-  --color-brand-dark:   #1a2e22;  /* Pour le footer et contrastes */
+  --color-brand:        #1A6080;  /* Eau (bleu profond) */
+  --color-brand-light:  #9FD3EA;  /* Bleu clair : départ des dégradés des pastilles */
+  --color-accent:       #c47c55;  /* Terre cuite : croquis, guillemets, petites touches chaudes */
 
-  
   --color-surface-soft: #E6D8BF;  /* Terre (sable clair) */
   --color-surface-pale: #F4EDE0;  /* Sable très clair (Bulles, alt) */
   
@@ -21,6 +20,7 @@
   --font-heading:       'Quattrocento', serif;
   --font-body:          'Sora', sans-serif;
   --font-artistic:      'Ephesis', cursive;
+  --font-article:       'Newsreader', Georgia, serif;  /* Texte des articles du blog */
 
   /* --- 3. ESPACEMENTS (Rythme) --- */
   --space-xs:   0.5rem;  /* 8px - Petit détails */

@@ -2,12 +2,13 @@
     $pageTitle = "Les activités - Kpsens";
     $metaDesc = "Séjours d'éducation au développement durable, accompagnement de projets, événements culturels, soin à la nature et réseaux solidaires : les activités de Kpsens.";
     $loadAOS = true; // animations d'apparition au défilement, comme sur le Vallon
+    require_once 'includes/croquis.php';
     include 'includes/header.php';
 ?>
 
 <main>
     <!-- Les sections alternent fond blanc (classe "section-blanche") et fond gris (par défaut) -->
-    <section class="section-blanche">
+    <section>
         <div class="container">
             <div class="text-block intro-fade-in">
                 <h1>Les activités</h1>
@@ -18,17 +19,18 @@
 
             <!-- Sommaire : chaque pastille renvoie à sa section plus bas ; elles apparaissent l'une après l'autre -->
             <ul class="sommaire">
-                <li data-aos="fade-up" data-aos-delay="300" data-aos-offset="0"><a href="#sejours"><span class="sommaire-icone"><i class="fas fa-child"></i></span>Séjours EDD</a></li>
-                <li data-aos="fade-up" data-aos-delay="450" data-aos-offset="0"><a href="#accompagnement"><span class="sommaire-icone"><i class="fas fa-route"></i></span>Accompagnement de projets</a></li>
-                <li data-aos="fade-up" data-aos-delay="600" data-aos-offset="0"><a href="#evenements"><span class="sommaire-icone"><i class="fas fa-music"></i></span>Événements culturels</a></li>
-                <li data-aos="fade-up" data-aos-delay="750" data-aos-offset="0"><a href="#nature"><span class="sommaire-icone"><i class="fas fa-seedling"></i></span>Soin à la nature</a></li>
-                <li data-aos="fade-up" data-aos-delay="900" data-aos-offset="0"><a href="#reseaux"><span class="sommaire-icone"><i class="fas fa-hands-helping"></i></span>Réseaux solidaires</a></li>
+                <li data-aos="fade-up" data-aos-delay="300"><a href="#sejours"><span class="sommaire-icone"><i class="fas fa-child"></i></span>Séjours EDD</a></li>
+                <li data-aos="fade-up" data-aos-delay="450"><a href="#accompagnement"><span class="sommaire-icone"><i class="fas fa-route"></i></span>Accompagnement de projets</a></li>
+                <li data-aos="fade-up" data-aos-delay="600"><a href="#evenements"><span class="sommaire-icone"><i class="fas fa-music"></i></span>Événements culturels</a></li>
+                <li data-aos="fade-up" data-aos-delay="750"><a href="#nature"><span class="sommaire-icone"><i class="fas fa-seedling"></i></span>Soin à la nature</a></li>
+                <li data-aos="fade-up" data-aos-delay="900"><a href="#reseaux"><span class="sommaire-icone"><i class="fas fa-hands-helping"></i></span>Réseaux solidaires</a></li>
             </ul>
         </div>
     </section>
 
     <!-- Séjours EDD (texte de l'ancienne page « Séjours EDD ») -->
     <section id="sejours">
+        <?= croquis('avion', 'croquis-terre taille-lg pos-top-right') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Séjours EDD</h2>
@@ -75,15 +77,16 @@
                 <p><strong>Séjour «&nbsp;YES&nbsp;!&nbsp;»</strong>&nbsp;: découverte des principales thématiques EDD en anglais.</p>
                 <p>Nous vous envoyons un devis sur demande.</p>
                 <div class="boutons">
-                    <a href="assets/docs/dossier-pedagogique-sejours-edd.pdf" class="btn-ghost" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>&nbsp; Le dossier pédagogique</a>
                     <a href="mailto:contact@kpsens.com" class="btn-ghost"><i class="fas fa-envelope"></i>&nbsp; Demander un devis</a>
                 </div>
+                <p class="lien-discret"><a href="assets/docs/dossier-pedagogique-sejours-edd.pdf" class="simple-link" target="_blank" rel="noopener">Consulter le dossier pédagogique</a></p>
             </div>
         </div>
     </section>
 
     <!-- Accompagnement de projets (essentiel de l'ancienne page, original dans kpsens-brouillon/accompagnement.php) -->
     <section id="accompagnement" class="section-blanche">
+        <?= croquis('montagne', 'croquis-eau taille-md pos-bottom-right') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Accompagnement de projets</h2>
@@ -101,8 +104,8 @@
                 <p>L'autonomie compte beaucoup pour nous&nbsp;: notre objectif est d'apporter des clés et des balises sur le chemin de la transformation, pour que vous vous les appropriiez durablement.</p>
             </div>
 
-            <div class="deux-listes" data-aos="fade-up">
-                <div>
+            <div class="deux-listes">
+                <div data-aos="fade-up">
                     <h3>Ce que nous garantissons</h3>
                     <ul class="custom-list">
                         <li>Un accompagnement sur mesure, adapté à vos besoins</li>
@@ -110,7 +113,7 @@
                         <li>Un espace d'échange et de dialogue privilégié</li>
                     </ul>
                 </div>
-                <div>
+                <div data-aos="fade-up" data-aos-delay="150">
                     <h3>Nos services complémentaires</h3>
                     <ul class="custom-list">
                         <li>La facilitation de vos réunions, séminaires et ateliers de travail</li>
@@ -124,14 +127,15 @@
                 <p>Associations et porteurs de projets&nbsp;: nous sommes référencés dans différents dispositifs qui peuvent financer votre accompagnement.</p>
                 <div class="boutons">
                     <a href="mailto:contact@kpsens.com" class="btn-ghost"><i class="fas fa-envelope"></i>&nbsp; Parlons de votre projet</a>
-                    <a href="boite-a-outils.php" class="btn-ghost"><i class="fas fa-toolbox"></i>&nbsp; Notre boîte à outils</a>
                 </div>
+                <p class="lien-discret"><a href="boite-a-outils" class="simple-link">Découvrir notre boîte à outils</a></p>
             </div>
         </div>
     </section>
 
     <!-- Événements culturels -->
     <section id="evenements">
+        <?= croquis('etoile', 'croquis-eau taille-md pos-top-left') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Événements culturels</h2>
@@ -167,6 +171,7 @@
 
     <!-- Soin à la nature : texte à gauche, photo à droite -->
     <section id="nature" class="section-blanche">
+        <?= croquis('fleur', 'croquis-terre taille-md pos-top-right') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Soin à la nature</h2>
@@ -188,38 +193,39 @@
 
     <!-- Réseaux solidaires : logos cliquables, comme sur la page éthique du Vallon -->
     <section id="reseaux">
+        <?= croquis('vagues', 'croquis-terre taille-md pos-bottom-right') ?>
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Réseaux solidaires</h2>
                 <p>L'association est membre active de plusieurs réseaux et contribue à la création d'un réseau départemental porté par l'ANA.</p>
             </div>
 
-            <div class="partners-text-grid" data-aos="fade-up">
-                <a class="partner" href="https://colibris-lemouvement.org/" target="_blank" rel="noopener">
+            <div class="partners-text-grid">
+                <a class="partner" href="https://colibris-lemouvement.org/" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="0">
                     <div class="logo-wrapper">
                         <img src="assets/images/partenaires/logo-colibris.svg" alt="Mouvement Colibris">
                     </div>
                     <p>Mouvement citoyen pour une société écologique et solidaire.</p>
                 </a>
-                <a class="partner" href="https://paysdemirepoixentransition.wordpress.com/" target="_blank" rel="noopener">
+                <a class="partner" href="https://paysdemirepoixentransition.wordpress.com/" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="150">
                     <div class="logo-wrapper">
                         <img class="logo-fond-blanc" src="assets/images/partenaires/logo-mirepoix-transition.jpg" alt="Pays de Mirepoix en Transition(s)">
                     </div>
                     <p>Collectif citoyen du Pays de Mirepoix.</p>
                 </a>
-                <a class="partner" href="https://graine-occitanie.org/" target="_blank" rel="noopener">
+                <a class="partner" href="https://graine-occitanie.org/" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="300">
                     <div class="logo-wrapper">
                         <img src="assets/images/partenaires/logo-graine.avif" alt="GRAINE Occitanie">
                     </div>
                     <p>Réseau régional d'éducation à l'environnement.</p>
                 </a>
-                <a class="partner" href="https://www.le-mes.org/" target="_blank" rel="noopener">
+                <a class="partner" href="https://www.le-mes.org/" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="0">
                     <div class="logo-wrapper">
                         <img src="assets/images/partenaires/logo-MES.avif" alt="Mouvement pour l'Économie Solidaire">
                     </div>
                     <p>Mouvement pour l'Économie Solidaire.</p>
                 </a>
-                <a class="partner" href="https://ariegenature.fr/" target="_blank" rel="noopener">
+                <a class="partner" href="https://ariegenature.fr/" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="150">
                     <div class="logo-wrapper">
                         <img src="assets/images/partenaires/logo-Ana.avif" alt="ANA - Conservatoire d'espaces naturels Ariège">
                     </div>
