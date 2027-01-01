@@ -60,37 +60,30 @@
                 <p>«&nbsp;Oïkos&nbsp;»&nbsp;: en grec, l'ensemble des biens et des humains rattachés à un même lieu d'habitation et de production. Au Vallon d'Aïga, cette ferme pédagogique veut contribuer à une ceinture alimentaire autour de Tarascon-sur-Ariège&nbsp;: une alimentation locale, saine et créatrice de liens.</p>
             </div>
 
-            <!-- Les quatre projets de la ferme, présentés comme les valeurs de l'association -->
-            <ul class="valeurs-list">
-                <li data-aos="fade-up" data-aos-delay="0">
-                    <span class="valeur-icon"><i class="fas fa-bread-slice"></i></span>
-                    <div>
+            <!-- Les deux projets de la ferme, en blocs alternés : texte à gauche puis texte à droite -->
+            <div class="blocs-alternes">
+                <div class="zigzag-row" data-aos="fade-up">
+                    <div class="zigzag-content">
                         <h3>Un four à pain</h3>
                         <p>Construit en matériaux naturels, pour des pains, brioches et pizzas cuits au feu de bois, vendus sur place et livrés dans le village.</p>
                     </div>
-                </li>
-                <li data-aos="fade-up" data-aos-delay="150">
-                    <span class="valeur-icon"><i class="fas fa-store"></i></span>
-                    <div>
-                        <h3>Un espace boutique</h3>
-                        <p>Un kiosque au milieu des tilleuls, pour les produits de l'éco-lieu et des producteurs locaux partenaires.</p>
+                    <div class="zigzag-visual">
+                        <!-- IMAGE DE DÉMONSTRATION (tirée au hasard sur picsum.photos), à remplacer par une photo du four -->
+                        <img class="photo-card" src="https://picsum.photos/seed/four-a-pain/900/600" alt="">
                     </div>
-                </li>
-                <li data-aos="fade-up" data-aos-delay="0">
-                    <span class="valeur-icon"><i class="fas fa-carrot"></i></span>
-                    <div>
-                        <h3>Un atelier de transformation</h3>
-                        <p>Pour transformer et conserver les fruits et légumes cultivés sur place, et confectionner des produits artisanaux.</p>
-                    </div>
-                </li>
-                <li data-aos="fade-up" data-aos-delay="150">
-                    <span class="valeur-icon"><i class="fas fa-horse"></i></span>
-                    <div>
+                </div>
+
+                <div class="zigzag-row" data-aos="fade-up">
+                    <div class="zigzag-content">
                         <h3>Balades et soin aux animaux</h3>
                         <p>Deux ânes et un poney shetland, pour transmettre les gestes du soin et découvrir la nature le temps d'une balade.</p>
                     </div>
-                </li>
-            </ul>
+                    <div class="zigzag-visual">
+                        <!-- IMAGE DE DÉMONSTRATION (tirée au hasard sur picsum.photos), à remplacer par une photo des ânes -->
+                        <img class="photo-card" src="https://picsum.photos/seed/anes-oikos/900/600" alt="">
+                    </div>
+                </div>
+            </div>
 
             <div class="text-block" data-aos="fade-up">
                 <p>Ces projets sont participatifs&nbsp;: ils associent les écoles, les centres de loisirs, les personnes âgées et les habitants du village.</p>

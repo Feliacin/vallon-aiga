@@ -23,7 +23,7 @@
                 <img class="temps-3" src="assets/images/slides/slide-3-6.avif" alt="">
             </div>
 
-            <div class="text-block intro-fade-in">
+            <div class="text-block intro-fade-in apres-dessin">
                 <h1>Bienvenue sur Kpsens</h1>
                 <p>L'association <strong>Kpsens</strong> s'inscrit dans une dynamique de transition économique, écologique et sociale, nécessaire au développement de modes de vie respectueux de l'Homme et de l'environnement.</p>
                 <p>L'ensemble de ses actions est mu par la valorisation des formes d'intelligence collective et la diffusion d'une information fertile grâce à l'échange et au partage des expériences.</p>

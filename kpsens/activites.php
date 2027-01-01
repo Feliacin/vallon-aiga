@@ -34,7 +34,7 @@
         <div class="container">
             <div class="text-block" data-aos="fade-up">
                 <h2 class="soft-title">Séjours EDD</h2>
-                <p>L'association Kpsens propose des classes découvertes au Vallon d'Aïga pour sensibiliser les enfants au développement durable, à travers des ateliers théoriques et pratiques au cœur des montagnes. De la grande section à la 6<sup>e</sup>, à partir de 53&nbsp;€ par jour et par enfant (animations et pension complète).</p>
+                <p>EDD, pour <strong>éducation au développement durable</strong>&nbsp;: l'association Kpsens propose des classes découvertes au Vallon d'Aïga pour y sensibiliser les enfants, à travers des ateliers théoriques et pratiques au cœur des montagnes. De la grande section à la 6<sup>e</sup>, à partir de 53&nbsp;€ par jour et par enfant (animations et pension complète).</p>
             </div>
 
             <div class="text-block" data-aos="fade-up">
